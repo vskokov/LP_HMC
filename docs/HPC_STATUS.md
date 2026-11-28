@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-11-28 12:08 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-11-28 13:08 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -42,7 +42,7 @@ Generated 2026-11-28 12:08 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: none
+Running GPUs: rtx_6000_pro 3
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -244,9 +244,9 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm0p95/L40/m2m2p491_s2050_disordered | PD l40s | not started | | | | | | | 0 |
 | Zm0p95/L40/m2m2p491_s3050_ordered | PD h100 | not started | | | | | | | 0 |
 | Zm0p95/L48/m2m2p482_s2048_disordered | PD h200 | not started | | | | | | | 0 |
-| Zm0p95/L48/m2m2p482_s3048_ordered | PD rtx_6000_pro | not started | | | | | | | 0 |
-| Zm0p95/L48/m2m2p492_s2058_disordered | PD rtx_6000_pro | not started | | | | | | | 0 |
-| Zm0p95/L48/m2m2p492_s3058_ordered | PD rtx_6000_pro | not started | | | | | | | 0 |
+| Zm0p95/L48/m2m2p482_s3048_ordered | R rtx_6000_pro | therm | 4000 | 0 | 0.800 / 0.783 | 0.359 | 0 | 0.013 | 0 |
+| Zm0p95/L48/m2m2p492_s2058_disordered | R rtx_6000_pro | therm | 3000 | 0 | 0.800 / 0.783 | 0.379 | 0 | 0.01326 | 0 |
+| Zm0p95/L48/m2m2p492_s3058_ordered | R rtx_6000_pro | therm | 3000 | 0 | 0.800 / 0.780 | 0.369 | 0 | 0.013 | 0 |
 | Zm1/L40/m2m2p59_s2140_disordered | PD rtx_6000_pro | not started | | | | | | | 0 |
 | Zm1/L40/m2m2p59_s3140_ordered | PD h100 | not started | | | | | | | 0 |
 | Zm1/L40/m2m2p6_s2150_disordered | PD h200 | not started | | | | | | | 0 |
