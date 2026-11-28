@@ -49,6 +49,7 @@ from paper_style import OKABE_ITO, figsize, save, use_prd  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 C_UNI, C_MOD, C_UM, C_MOAT = OKABE_ITO[0], OKABE_ITO[1], "0.25", OKABE_ITO[2]
 Z8 = -8 * np.sin(np.pi / 8) ** 2
+M2_FLOOR = -6.0  # the diagram is only mapped down to m2 = -6
 
 
 def uniform_line() -> pd.DataFrame:
@@ -92,6 +93,8 @@ def ulam_brackets() -> list[tuple[float, float | None, float | None]]:
         hi = cand.max() if not cand.empty else None
         if lo is None and hi is None:
             continue
+        if (lo if lo is not None else hi) < M2_FLOOR - 1e-9:
+            continue  # diagram restricted to m2 >= M2_FLOOR
         out.append((round(Z, 4), lo, hi))
     return out
 
@@ -229,7 +232,7 @@ def main() -> int:
     draw(ax, U, lam, H, UL=UL, MO=MO, SL=SL)
     MB = moat_bounds()
     ax.set_xlim(-3.15, 2.1)
-    ax.set_ylim(-8.7, 0.25)
+    ax.set_ylim(-6.3, 0.25)
     ax.set_xlabel(r"$Z$")
     ax.set_ylabel(r"$m^2$")
     ax.text(1.2, -0.4, "symmetric", ha="center", fontsize=8)
@@ -238,7 +241,7 @@ def main() -> int:
     ax.text(-0.75, -3.4, "uniform", ha="center", fontsize=8)
     ax.text(-2.5, -3.7, "lamellar", ha="center", fontsize=8)
     ax.annotate("MF LP", (0, 0), (0.2, -0.2), fontsize=6.5, arrowprops=dict(arrowstyle="-", lw=0.5))
-    ax.text(0.02, 0.02, "PRELIMINARY", transform=ax.transAxes, ha="left", va="bottom", fontsize=6.5, color="0.5")
+    ax.text(0.98, 0.45, "PRELIMINARY", transform=ax.transAxes, ha="right", va="bottom", fontsize=6.5, color="0.5")
     ax.text(0.02, 0.98, "(a)", transform=ax.transAxes, va="top", fontsize=8)
 
     zx, zy = (-1.45, -0.25), (-3.0, -1.40)
