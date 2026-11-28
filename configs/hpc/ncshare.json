@@ -1,0 +1,19 @@
+{
+  "_comment": "NCShare (login.ncshare.org). Use the gpu partition only (H200, 8 concurrent GPUs per user, 48 h max). Jobs must keep the GPU busy (time-weighted GPU Eff > 50%, check with `slurm-gpu report -r gpu-hp -S <date> -E <date> -u $USER`), so only large batched runs go here (uline48 L40/L48 umbrellas). Repo clone and runs live in /work/vskokov1/LP_HMC; julia from juliaup in $HOME.",
+  "partition": "gpu",
+  "qos": "",
+  "gpu_type": "h200",
+  "time": "47:00:00",
+  "runtime_minutes": 2760,
+  "mem": "32G",
+  "cpus_per_task": 2,
+  "max_continuations": 20,
+  "module_init": "",
+  "modules": [],
+  "julia": "/hpc/home/vskokov1/.juliaup/bin/julia",
+  "julia_depot_path": "/work/vskokov1/LP_HMC/julia_depot",
+  "account": "",
+  "exclude": "",
+  "extra_sbatch": [],
+  "julia_cpu_target": ""
+}

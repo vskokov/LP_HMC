@@ -548,15 +548,19 @@ def stage_rows(stage: str) -> list[dict]:
         # extrapolated from L=24/32 (Z=-0.95) and L=20/24 (Z=-1.0).
         grid = [(-0.95, 40, (-2.481, -2.491)), (-0.95, 48, (-2.482, -2.492)),
                 (-1.0, 40, (-2.590, -2.600)), (-0.9, 48, (-2.382, -2.390))]
-        cap = {40: 1000000, 48: 1400000}
+        # r14: runs on NCShare H200s (~1 sweep/s at L48).  The 30 % round-trip gate would
+        # need millions of sweeps here (uline L32 needed ~0.74M, uline_ext L24 >0.9M), so
+        # the warm-up is fixed instead (min_rt 0); each stiff window relaxes locally, and the
+        # ordered/disordered starts plus first-/second-half comparisons check equilibration.
+        therm = {40: 150000, 48: 200000}
         rows = []
         for Z, L, ms in grid:
             for k, m2 in enumerate(ms):
                 for init in ("disordered", "ordered"):
                     seed = 2000 + L + 10 * k + 1000 * (init == "ordered") + 100 * (Z < -0.97) + 200 * (Z > -0.92)
-                    r = umbrella_row(stage, Z, 0.0, L, m2, seed, smax=0.55, min_rt=0.3,
-                                     max_therm=cap[L], samples=8000, kind="M2", init=init,
-                                     therm=20000)
+                    r = umbrella_row(stage, Z, 0.0, L, m2, seed, smax=0.55, min_rt=0.0,
+                                     max_therm=therm[L] + 200000, samples=8000, kind="M2",
+                                     init=init, therm=therm[L])
                     r.pop("CVU_SHELL_Q")
                     r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
                     rows.append(r)
