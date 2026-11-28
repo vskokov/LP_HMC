@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-11-28 11:07 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-11-28 12:08 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -40,9 +40,9 @@ Generated 2026-11-28 11:07 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `validate` | 1/1 | 0 | 0 |
 | `zeff` | 171/171 | 0 | 0 |
 | `zeff2` | 11/11 | 0 | 0 |
-| `zeffL` | 16/17 | 1 | 0 |
+| `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: h200 1
+Running GPUs: none
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -483,7 +483,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p1716/L48/m2m2p35_s6510 | complete | collect | 40000 | 4000 | 0.796 / 0.744 | nan |  | 0.01366 | 0 |
 | Zm1p1716/L48/m2m2p45_s6511 | complete | collect | 40000 | 4000 | 0.792 / 0.743 | nan |  | 0.01366 | 0 |
 
-### `zeffL` (16/17 complete)
+### `zeffL` (17/17 complete)
 
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
@@ -501,18 +501,12 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm0p9/L96/m2m2p378_s7812 | complete | collect | 40000 | 4000 | 0.795 / 0.751 | nan |  | 0.007958 | 1 |
 | Zm0p9/L96/m2m2p383_s7813 | complete | collect | 40000 | 4000 | 0.800 / 0.740 | nan |  | 0.00757 | 1 |
 | Zm0p95/L96/m2m2p48_s7814 | complete | collect | 40000 | 4000 | 0.803 / 0.750 | nan |  | 0.007646 | 1 |
-| Zm0p95/L96/m2m2p485_s7815 | R h200 | collect | 27500 | 1500 | 0.788 / 0.715 | nan |  | 0.008039 | 1 |
+| Zm0p95/L96/m2m2p485_s7815 | complete | collect | 40000 | 4000 | 0.785 / 0.721 | nan |  | 0.008039 | 1 |
 | Zm0p6/L128/m2m1p857_s7816 | complete | collect | 40000 | 4000 | 0.826 / 0.773 | nan |  | 0.005738 | 2 |
 | Zm0p6/L128/m2m1p862_s7817 | complete | collect | 40000 | 4000 | 0.813 / 0.767 | nan |  | 0.006032 | 2 |
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-
-## 2026-11-27 16:53 UTC
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/uline/Zm0p95/L32/m2m2p51_s701_ordered
-
-## 2026-11-27 17:53 UTC
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/zeffL/Zm0p8/L96/m2m2p189_s7804
 
 ## 2026-11-27 19:06 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/zeffL/Zm0p6/L128/m2m1p862_s7817
@@ -566,4 +560,10 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## 2026-11-28 10:26 UTC
 - A100 trial: job 2119951 still pending past Slurm estimate 2026-11-28T05:13; moved back to gpu_partners/h200.
+
+## 2026-11-28 11:56 UTC
+- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/zeffL/Zm0p95/L96/m2m2p485_s7815
+
+## 2026-11-28 11:57 UTC
+- STAGE zeffL COMPLETE (17/17). Analysed on the workstation (r12).
 
