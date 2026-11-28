@@ -25,6 +25,9 @@ Symbols
 * symmetric -> moat crossover: Z_eff = 0 (curvature of 1/S at k = 0 changes sign), from
   reports/sk_symmetric/moat_line.csv (scripts/moat_line.py).  For -1.05 <= Z <= -0.6 the
   moat persists to within ~0.02 of the uniform transition (no separate line visible).
+* symmetric <-> lamellar brackets: L = 48 direct coexistence (half disordered, half lamellar;
+  stages slam, slam2; reports/slam/summary.csv, scripts/analyze_slam.py), voted by the
+  layers-perpendicular replicas; arrow = open end (lamellar up to the highest m2 tried).
 * Open circle at the origin: mean-field Lifshitz point (theory lines: fig_theory.py).  Grey band (near the transition only): Z range where the
   renormalized S(k) peak moves to k -> 0 at the transition.
 
@@ -93,6 +96,34 @@ def ulam_brackets() -> list[tuple[float, float | None, float | None]]:
     return out
 
 
+def slam_brackets() -> list[tuple[float, float | None, float | None]]:
+    """Symmetric <-> lamellar direct coexistence (stages slam*, reports/slam/summary.csv).
+
+    (Z, highest m2 where the lamellar phase wins, lowest m2 above it where the symmetric phase
+    wins).  Votes from the layers-perpendicular replicas (parallel interfaces pin, see
+    analyze_slam.py); a tie falls back to all replicas.  None marks an open end.
+    """
+    f = ROOT / "reports" / "slam" / "summary.csv"
+    if not f.is_file():
+        return []
+    t = pd.read_csv(f)
+    t = t[t.complete.astype(bool)]
+    out = []
+    for Z, g in t.groupby("Z"):
+        lp, sp = g.lamellar_perp, g.symmetric_perp
+        la, sa = lp + g.lamellar_parallel, sp + g.symmetric_parallel
+        lamwin = (lp > sp) | ((lp == sp) & (la > sa))
+        symwin = (sp > lp) | ((lp == sp) & (sa > la))
+        lam, sym = g[lamwin].m2, g[symwin].m2
+        lo = lam.max() if not lam.empty else None
+        cand = sym[sym > lo] if lo is not None else sym
+        hi = cand.min() if not cand.empty else None
+        if lo is None and hi is None:
+            continue
+        out.append((round(Z, 4), lo, hi))
+    return out
+
+
 # unbiased L=48 chains: (Z, last fully symmetric m2, first m2 with nucleated order, state)
 NUCLEATION = [(-1.3, -2.30, -2.40, "lamellae"), (Z8, -2.25, -2.35, "lamellae"),
               (-1.1, -2.40, -2.50, "lamellae"), (-1.0, -2.50, -2.60, "slabs")]
@@ -115,8 +146,20 @@ def moat_bounds() -> pd.DataFrame:
     return t[(t.kind == "below") & (t.Z >= -0.95) & (t.Z <= -0.6) & (t.L >= 64)].sort_values("Z")
 
 
-def draw(ax, U, lam, H, inset=False, UL=(), MO=None):
+def draw(ax, U, lam, H, inset=False, UL=(), MO=None, SL=()):
     ms = 3.2 if not inset else 3.6
+    slmid = []
+    for Z, lo, hi in SL:
+        if hi is None:
+            ax.annotate("", (Z, lo + 0.25), (Z, lo), arrowprops=dict(arrowstyle="->", lw=0.8, color=C_MOD))
+            ax.plot([Z], [lo], "_", ms=5, mew=1.0, color=C_MOD)
+        elif lo is None:
+            ax.annotate("", (Z, hi - 0.25), (Z, hi), arrowprops=dict(arrowstyle="->", lw=0.8, color=C_MOD))
+            ax.plot([Z], [hi], "_", ms=5, mew=1.0, color=C_MOD)
+        else:
+            ax.plot([Z, Z], [lo, hi], "-", lw=1.4, color=C_MOD, solid_capstyle="butt", zorder=3)
+            ax.plot([Z, Z], [lo, hi], "_", ms=5, mew=1.0, color=C_MOD, zorder=3)
+            slmid.append((Z, 0.5 * (lo + hi)))
     if MO is not None and len(MO):
         cr, sh = MO[MO.kind == "crossing"], MO[MO.kind == "shift"]
         ax.plot(MO.Z, MO.m2_moat, "-.", lw=0.9, color=C_MOAT, zorder=4)
@@ -155,8 +198,8 @@ def draw(ax, U, lam, H, inset=False, UL=(), MO=None):
     for Z, hi, lo, state in NUCLEATION:
         c = C_MOD if state == "lamellae" else C_UNI
         ax.plot([Z, Z], [lo, hi], "-", lw=2.2, color=c, alpha=0.35, solid_capstyle="butt", zorder=1)
-    zl = [p["Z"] for p in lam] + [-1.1]
-    ml = [p["m2"] for p in lam] + [-2.45]
+    zl = [p["Z"] for p in lam] + [-1.1] + [z for z, _ in slmid if all(abs(z - p["Z"]) > 1e-3 for p in lam)]
+    ml = [p["m2"] for p in lam] + [-2.45] + [m for z, m in slmid if all(abs(z - p["Z"]) > 1e-3 for p in lam)]
     o = np.argsort(zl)
     ax.plot(np.array(zl)[o], np.array(ml)[o], "--", lw=1.0, color=C_MOD, zorder=2)
     if not inset:
@@ -169,6 +212,8 @@ def main() -> int:
     U = uniform_line()
     lam = lamellar_points()
     UL = ulam_brackets()
+    SL = slam_brackets()
+    print("symmetric-lamellar brackets", SL)
     MO = moat_points()
     print("uniform-lamellar brackets", UL)
     H = pd.read_csv(ROOT / "reports" / "hartree" / "hartree_lines.csv")
@@ -181,25 +226,25 @@ def main() -> int:
     use_prd()
     fig, (ax, bx) = plt.subplots(2, 1, figsize=figsize("single", 1.75),
                                  gridspec_kw={"height_ratios": [1.45, 1]})
-    draw(ax, U, lam, H, UL=UL, MO=MO)
+    draw(ax, U, lam, H, UL=UL, MO=MO, SL=SL)
     MB = moat_bounds()
-    ax.set_xlim(-2.25, 2.1)
-    ax.set_ylim(-7.6, 0.25)
+    ax.set_xlim(-3.15, 2.1)
+    ax.set_ylim(-8.7, 0.25)
     ax.set_xlabel(r"$Z$")
     ax.set_ylabel(r"$m^2$")
     ax.text(1.2, -0.4, "symmetric", ha="center", fontsize=8)
-    ax.text(-1.6, -0.6, "symmetric\n(moat)", ha="center", fontsize=7, color="0.3")
+    ax.text(-2.2, -0.45, "symmetric\n(moat)", ha="center", fontsize=7, color="0.3")
     ax.text(0.9, -1.6, "uniform", ha="center", fontsize=8)
     ax.text(-0.75, -3.4, "uniform", ha="center", fontsize=8)
-    ax.text(-1.8, -3.7, "lamellar", ha="center", fontsize=8)
+    ax.text(-2.5, -3.7, "lamellar", ha="center", fontsize=8)
     ax.annotate("MF LP", (0, 0), (0.2, -0.2), fontsize=6.5, arrowprops=dict(arrowstyle="-", lw=0.5))
-    ax.text(0.98, 0.98, "PRELIMINARY", transform=ax.transAxes, ha="right", va="top", fontsize=6.5, color="0.5")
+    ax.text(0.02, 0.02, "PRELIMINARY", transform=ax.transAxes, ha="left", va="bottom", fontsize=6.5, color="0.5")
     ax.text(0.02, 0.98, "(a)", transform=ax.transAxes, va="top", fontsize=8)
 
     zx, zy = (-1.45, -0.25), (-3.0, -1.40)
     from matplotlib.patches import Rectangle
     ax.add_patch(Rectangle((zx[0], zy[0]), zx[1] - zx[0], zy[1] - zy[0], fill=False, ec="0.5", lw=0.5, ls="--"))
-    draw(bx, U, lam, H, inset=True, UL=UL, MO=MO)
+    draw(bx, U, lam, H, inset=True, UL=UL, MO=MO, SL=SL)
     for a, ms in ((ax, 3.2), (bx, 3.6)):
         if len(MB) and len(MO):
             x0 = MO[MO.kind == "crossing"].sort_values("Z").iloc[0]
@@ -220,6 +265,7 @@ def main() -> int:
          Line2D([], [], marker="D", ls="--", color=C_MOD, ms=3, label="sym–lam, 1st order"),
          Line2D([], [], marker="s", ls="", color=C_UNI, mfc="white", ms=3, label=r"sym–uni, mixed CV ($Z_9$)"),
          Line2D([], [], lw=2.2, color=C_MOD, alpha=0.35, label="ordering onset ($L=48$)"),
+         Line2D([], [], marker="_", ls="-", lw=1.4, color=C_MOD, ms=5, label="sym–lam bracket ($L=48$)"),
          Line2D([], [], marker="_", ls="-", lw=1.4, color=C_UM, ms=5, label="uni–lam bracket ($L=48$, 64)"),
          Line2D([], [], marker="^", ls="-.", color=C_MOAT, ms=3, label=r"moat crossover ($Z_{\rm eff}=0$)"),
          Line2D([], [], marker="^", ls="", color=C_MOAT, mfc="white", ms=3, label=r"moat to within $0.005$ of $m^2_c$")]
