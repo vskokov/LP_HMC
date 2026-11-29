@@ -62,7 +62,7 @@ BASE = Path(os.environ.get("LP_HMC_RUNS", ROOT / "runs")) / "cv_umbrella"
 SCRIPT = ROOT / "scripts" / "cv_umbrella.jl"
 SK_SCRIPT = ROOT / "scripts" / "sk_symmetric.jl"
 SCRIPT_OF = {"zeff": SK_SCRIPT, "zeff2": SK_SCRIPT, "ulam": SK_SCRIPT, "ulam2": SK_SCRIPT, "zeff3": SK_SCRIPT, "zeff4": SK_SCRIPT,
-             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT,
+             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT,
              "zeffL": SK_SCRIPT, "ulamL": SK_SCRIPT}          # stages not driven by cv_umbrella.jl
 Z_P8 = -8 * math.sin(math.pi / 8) ** 2           # -1.171573
 Q_P8 = 4 * math.sin(math.pi / 8) ** 2            # 0.585786
@@ -483,6 +483,22 @@ def stage_rows(stage: str) -> list[dict]:
         rows.append(sk_row(stage, -2.0, 48, -8.0, seed, samples=12000, skip=25, therm=2000,
                            init=("slab", 8)))
         return rows
+    if stage == "ulam7":
+        # LOCAL: more points on the uniform<->lamellar line (L=48 slab direct coexistence, as
+        # ulam..ulam6).  Brackets so far: Z=-1.1 (-2.9,-2.8), -1.3 (-3.5,-3.4), -1.45
+        # (-4.45,-4.3), -1.5 (-4.7,-4.5), -1.6 (-6.0,-5.5).  New Z between them, at m2 ~ -3.1,
+        # -3.8 and -5.2, plus the midpoint of the wide Z=-1.6 bracket.  n: commensurate wave
+        # number nearest the bare moat at L=48.  Fourier-accelerated HMC.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        grid = {-1.2: (6, (-3.05, -3.2)), -1.375: (6, (-3.7, -3.85, -4.0)),
+                -1.55: (7, (-5.0, -5.25, -5.5)), -1.6: (7, (-5.75,))}
+        rows, seed = [], 9200
+        for Z, (n, ms) in grid.items():
+            for m2 in ms:
+                seed += 1
+                rows.append(sk_row(stage, Z, 48, m2, seed, samples=4000, skip=25, therm=2000,
+                                   init=("slab", n), fa=FA))
+        return rows
     if stage == "junc2":
         # LOCAL: brackets on both sides of the junc rows (Z=-1.05, L=48) and a box-size check.
         # Z=-1.0: symmetric|lamellar above the sym-uni m_eq -2.584; Z=-1.075: both pairs;
@@ -707,7 +723,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "uline48", "uline40", "b15")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "ulam7", "uline48", "uline40", "b15")
 
 
 def manifest(stage: str) -> Path:
