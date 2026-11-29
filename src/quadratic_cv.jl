@@ -150,6 +150,7 @@ mutable struct CVWorkspace{A}
     grad::A
     masses::Vector{Float64}
     bias::Any          # BiasBuffers (built lazily on first use)
+    fa::Any            # FourierMass (Fourier-accelerated HMC) or nothing (plain HMC)
 end
 
 function make_cv_workspace(batch, masses)
@@ -157,7 +158,81 @@ function make_cv_workspace(batch, masses)
     length(masses) == nrep || throw(ArgumentError("one mass per replica"))
     base = cpu ? nothing : make_batched_workspace(batch, masses)
     return CVWorkspace(base, similar(batch), similar(batch), similar(batch), similar(batch),
-                       similar(batch), Float64.(masses), nothing)
+                       similar(batch), Float64.(masses), nothing, nothing)
+end
+
+# ------------------------------------------------------- Fourier acceleration
+#
+# Fourier-accelerated HMC (Batrouni et al., PRD 32, 2736 (1985); preconditioned HMC):
+# the momenta get a constant, translation-invariant mass matrix that is diagonal in k,
+#
+#     K = ½ π·M⁻¹π,   M = F⁻¹ diag(M_k) F,   π ~ N(0, M),   φ̇ = M⁻¹π,   π̇ = F[φ].
+#
+# Any positive M_k (with M_k = M_{-k}) leaves exp(-S) invariant; the choice only sets
+# the speed.  With M_k ≈ ω_k² (the curvature of S along mode k) every harmonic mode
+# oscillates with unit frequency, removing the k̂⁴ stiffness that limits plain HMC.
+# Default choice: M_k = max(c + Z_fa k̂² + k̂⁴, floor), k̂² = Σ 4 sin²(k_μ/2).
+# M_k ≡ 1 reproduces plain HMC exactly.
+
+"""Fourier mass matrix and its work buffers (shared by all replicas of a batch)."""
+mutable struct FourierMass
+    Minv::Any          # (L,L,L) FloatType, 1/M_k (backend array)
+    sqrtM::Any         # (L,L,L) FloatType, √M_k
+    buf::Any           # (L,L,L,n) complex work array
+    forward::Any
+    inverse::Any
+    tmp::Any           # (L,L,L,n) real: M⁻¹π
+    label::String
+end
+
+"""M_k = max(c + Zfa k̂² + k̂⁴, floor) on the L³ lattice (host Float64 array)."""
+function fourier_mass_table(Lsize::Int; c::Float64, Zfa::Float64, floor::Float64)
+    k2 = [4 * sin(pi * (i - 1) / Lsize)^2 for i in 1:Lsize]
+    M = [max(c + Zfa * (k2[a] + k2[b] + k2[d]) + (k2[a] + k2[b] + k2[d])^2, floor)
+         for a in 1:Lsize, b in 1:Lsize, d in 1:Lsize]
+    minimum(M) > 0 || throw(ArgumentError("Fourier mass must be positive"))
+    return M
+end
+
+"""
+    enable_fourier_acceleration!(ws, batch; c, Zfa, floor=c)   or   (ws, batch, Mk)
+
+Attach a Fourier mass matrix to the workspace; `hmc_step_cv!` then runs FA-HMC.
+`Mk` (L,L,L, host) overrides the default table.  ε is now in units where the
+harmonic modes have unit frequency: ε n_lf ≈ 1 is a natural trajectory length.
+"""
+function enable_fourier_acceleration!(ws::CVWorkspace, batch, Mk::AbstractArray{<:Real,3};
+                                      label::String="custom")
+    size(Mk) == (L, L, L) || throw(ArgumentError("mass table must be (L,L,L)"))
+    all(Mk .> 0) || throw(ArgumentError("Fourier mass must be positive"))
+    buf = similar(batch, Complex{FloatType})
+    ws.fa = FourierMass(_to_dev(FloatType.(1 ./ Mk)), _to_dev(FloatType.(sqrt.(Mk))), buf,
+                        plan_fft!(buf, (1, 2, 3)), plan_ifft!(buf, (1, 2, 3)),
+                        similar(batch), label)
+    return ws
+end
+
+function enable_fourier_acceleration!(ws::CVWorkspace, batch; c::Real, Zfa::Real, floor::Real=c)
+    Mk = fourier_mass_table(L; c=Float64(c), Zfa=Float64(Zfa), floor=Float64(floor))
+    return enable_fourier_acceleration!(ws, batch, Mk;
+                                        label=@sprintf("FA(c=%.6g,Z=%.6g,floor=%.6g)", c, Zfa, floor))
+end
+
+"""dest = Re IFFT(table · FFT(src)) for every replica (table symmetric in k → real)."""
+function _fourier_apply!(dest, src, table, fa::FourierMass)
+    fa.buf .= src
+    fa.forward * fa.buf
+    fa.buf .*= table
+    fa.inverse * fa.buf
+    dest .= real.(fa.buf)
+    return dest
+end
+
+"""Kinetic energy ½ π·M⁻¹π per replica (Float64 vector)."""
+function _fa_kinetic(π_field, fa::FourierMass)
+    _fourier_apply!(fa.tmp, π_field, fa.Minv, fa)
+    k = sum(Float64.(π_field) .* Float64.(fa.tmp); dims=(1, 2, 3))
+    return 0.5 .* Float64.(vec(Array(k)))
 end
 
 _is_m2(cv::QuadraticCV) = cv.label == "M2"
@@ -343,6 +418,7 @@ keeps every window's kernel exact.
 """
 function hmc_step_cv!(batch, Z_value, eps, nlf, ws::CVWorkspace, cv, centers, kappas;
                       rng=Random.default_rng())
+    ws.fa === nothing || return _hmc_step_cv_fa!(batch, Z_value, eps, nlf, ws, cv, centers, kappas; rng=rng)
     randn!(ws.momentum)
     H_old, _ = cv_hamiltonians(batch, ws.momentum, ws, Z_value, cv, centers, kappas)
     copyto!(ws.proposal, batch)
@@ -360,6 +436,42 @@ function hmc_step_cv!(batch, Z_value, eps, nlf, ws::CVWorkspace, cv, centers, ka
     cv_force!(F, ϕ, ws, Z_value, cv, centers, kappas)
     _axpy!(π_field, h, F)
     H_new, _ = cv_hamiltonians(ϕ, π_field, ws, Z_value, cv, centers, kappas)
+    ΔH = H_new .- H_old
+    accepted = [d < 0 || rand(rng) < exp(-d / Float64(T)) for d in ΔH]
+    _accept_copy!(batch, ws.proposal, accepted)
+    return accepted, ΔH
+end
+
+"""
+Fourier-accelerated trajectory (see `FourierMass`): π ~ N(0, M), drift φ += ε M⁻¹π,
+kick π += ε F, Metropolis on S + bias + ½ π·M⁻¹π.  Same leapfrog order as the plain step.
+"""
+function _hmc_step_cv_fa!(batch, Z_value, eps, nlf, ws::CVWorkspace, cv, centers, kappas;
+                          rng=Random.default_rng())
+    fa = ws.fa
+    randn!(ws.momentum)
+    _fourier_apply!(ws.momentum, copy(ws.momentum), fa.sqrtM, fa)     # π = M^{1/2} η
+    zero_p = fill!(similar(ws.force), zero(FloatType))
+    H_old, _ = cv_hamiltonians(batch, zero_p, ws, Z_value, cv, centers, kappas)
+    H_old .+= _fa_kinetic(ws.momentum, fa)
+    copyto!(ws.proposal, batch)
+    ϕ, π_field, F = ws.proposal, ws.momentum, ws.force
+    e = _step(eps, size(batch, 4))
+    h = e isa Real ? e / 2 : e ./ 2
+    cv_force!(F, ϕ, ws, Z_value, cv, centers, kappas)
+    _axpy!(π_field, h, F)
+    for _ in 1:(nlf - 1)
+        _fourier_apply!(fa.tmp, π_field, fa.Minv, fa)
+        _axpy!(ϕ, e, fa.tmp)
+        cv_force!(F, ϕ, ws, Z_value, cv, centers, kappas)
+        _axpy!(π_field, e, F)
+    end
+    _fourier_apply!(fa.tmp, π_field, fa.Minv, fa)
+    _axpy!(ϕ, e, fa.tmp)
+    cv_force!(F, ϕ, ws, Z_value, cv, centers, kappas)
+    _axpy!(π_field, h, F)
+    H_new, _ = cv_hamiltonians(ϕ, zero_p, ws, Z_value, cv, centers, kappas)
+    H_new .+= _fa_kinetic(π_field, fa)
     ΔH = H_new .- H_old
     accepted = [d < 0 || rand(rng) < exp(-d / Float64(T)) for d in ΔH]
     _accept_copy!(batch, ws.proposal, accepted)

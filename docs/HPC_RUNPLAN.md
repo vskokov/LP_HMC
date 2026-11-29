@@ -1,6 +1,6 @@
 # Hazel run plan — which stages to run
 
-**Revision:** 14 (2026-11-28). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
+**Revision:** 15 (2026-11-29). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
 
 **GPU budget:** unlimited. Throughput is limited only by the queue, so keep every ACTIVE stage fully submitted. Escalation for failures, wrong-looking data, or a run hitting its caps still applies.
 
@@ -36,7 +36,8 @@ Submit ACTIVE stages in the order listed. When the queue is congested, earlier r
 | — | `s2_zm1172_prod` | DONE (4 of 6); **L=32 rows CANCELLED (r5)** | 6 | — | L=16/24 complete. The two L=32 rows (m² = −2.51, −2.57) sit above the transition (r5 log): `scancel` their jobs, do not resubmit them, keep their checkpoints. Superseded by `p8_shift`. |
 | — | `p9_pilot` | DONE (2 of 4) | 4 | — | m² = −2.20, −2.35 complete; −2.50/−2.65 superseded by `p9_mixed`. Keep checkpoints, do not resubmit. |
 | — | `p9_mixed` | DONE | 4 | — | complete 2026-11-21; analysed on the workstation (r5 log). |
-| — | `p8_mixed`, `p8_shift` | **SUPERSEDED (r8)** | 11 | — | On hold since r6; replaced by `b8` / `b8_mixed`. Do not resubmit; keep checkpoints and data. |
+| 5k | `p8_shift` | **ACTIVE again (r15)** | 5 | shell-coordinate (bare q, p = 8) coexistence at Z = −1.1716 below the band-CV line: L24 (m² −2.75, −2.85), L32 (−2.78, −2.86, −2.94) | Already prepared (r5); **do not prepare again**. Resume the existing checkpoints: remove its 5 rows from `ops/cancelled_rows.txt` if listed, add it to `submit`/`status`. Same profile, gate and caps as when held. Priority: just before `b8_mixed`. |
+| — | `p8_mixed` | **SUPERSEDED (r8)** | 6 | — | On hold since r6; replaced by `b8_mixed`. Do not resubmit; keep checkpoints and data. |
 | — | `s2_zm2` | LOCAL / DONE | 3 | — | L=18/24/30 complete on the workstation |
 | — | `lro` | LOCAL / DONE | 11 | — | L ≥ 24 rows invalid (frozen HMC with fixed ε); superseded by `lro2` |
 | — | `lro2` | LOCAL / DONE | 6 | — | reruns of the L ≥ 24 `lro` points with ε adaptation; complete |
@@ -51,9 +52,9 @@ python3 scripts/cv_campaign.py prepare --stage zeff2 b8 b13 uline_ext b8_mixed  
 python3 scripts/cv_campaign.py prepare --stage bline                                 # once (r10)
 python3 scripts/cv_campaign.py prepare --stage bline2                                # once (r11)
 python3 scripts/cv_campaign.py prepare --stage zeffL ulamL                           # once (r12)
-python3 scripts/cv_campaign.py submit  --stage bline bline2 zeffL ulamL s2_zm2_ext b8 b13 uline_ext
+python3 scripts/cv_campaign.py submit  --stage bline bline2 zeffL ulamL s2_zm2_ext b8 b13 uline_ext p8_shift   # p8_shift: r15
 python3 scripts/cv_campaign.py --lmax 20 submit --stage b8_mixed          # r9: L=20 rows only
-python3 scripts/cv_campaign.py status  --stage uline bline bline2 zeffL ulamL s2_zm2_ext b8 b13 uline_ext b8_mixed
+python3 scripts/cv_campaign.py status  --stage uline bline bline2 zeffL ulamL s2_zm2_ext b8 b13 uline_ext p8_shift b8_mixed
 ```
 
 `prepare` must not be rerun for a stage that already has runs (HPC_AGENT.md §3). When a later revision adds rows to an existing stage, the revision says explicitly how to add them.
@@ -69,6 +70,8 @@ Report in `$LP_HMC_RUNS/OPS_JOURNAL.md`, and to the user when asked, in these ca
 
 ## Revision log
 
+- **r15 (2026-11-29):** approved by the user. `p8_shift` comes off hold (it was superseded in r8, never cancelled for good): resume its 5 rows from their checkpoints (L24 at 194k–208k sweeps, L32 at 44k–100k). Nothing else changes. The uniform↔lamellar boundary is settled by direct coexistence (no thermodynamic integration stage will be added); `p8_mixed` stays superseded.
+  - **Hazel:** `git pull`; do **not** run `prepare` for `p8_shift`; take its rows out of `ops/cancelled_rows.txt` if they are there and out of any hold list in the ops scripts; `submit --stage ... p8_shift` as in the command block; journal it.
 - **r14 (2026-11-28):** approved by the user. `uline48` moves to NCShare: none of its Hazel chains had started (all pending, no GPUs free), and at L48 the 30 % round-trip gate would need millions of sweeps (~1 sweep/s on an H200). On NCShare it runs with a fixed warm-up (150k sweeps at L40, 200k at L48, min_rt 0) instead of the transport gate.
   - **Hazel:** `scancel` every `uline48` job, add the 16 rows to ops/cancelled_rows.txt, do not resubmit, keep the directories. Undo the Nice=1000 set on the other pending jobs for r13 if possible.
   - Nothing else changes; priority returns to `bline`, `bline2`, `s2_zm2_ext`, `b8`, `b13`, `uline_ext`, `b8_mixed`.

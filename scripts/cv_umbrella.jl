@@ -14,6 +14,10 @@
 #   CVU_EPS, CVU_NLF                     HMC integrator (CVU_EPS = initial step size)
 #   CVU_EPS_ADAPT=true|false             per-window ε adaptation during thermalisation
 #   CVU_ACC_TARGET, CVU_ADAPT_EVERY      target HMC acceptance (0.8), sweeps per update (50)
+#   CVU_FA="c,Zfa,floor"                 Fourier-accelerated HMC, mass matrix
+#                                        M_k = max(c + Zfa k̂² + k̂⁴, floor) (src/quadratic_cv.jl);
+#                                        unset = plain HMC.  CVU_EPS is then in FA units (≈ 0.1-0.3).
+#                                        Stored in the checkpoint: a run never switches sampler.
 #   CVU_THERM, CVU_MAX_THERM             minimum / maximum thermalisation sweeps
 #   CVU_MIN_RT, CVU_MIN_SWAP             transport gate: walker round-trip fraction, edge acceptance
 #   CVU_SAMPLES, CVU_SKIP                production samples per window, sweeps between samples
@@ -77,6 +81,7 @@ const TAU = Float64(ε) * n_lf                # trajectory length kept for the m
 const NLF_MAX = 8 * n_lf
 
 mkpath(OUT)
+const FA = env("CVU_FA", "")
 const CKPT = joinpath(OUT, "checkpoint.jld2")
 const STATS = joinpath(OUT, "statistics.csv")
 const DIAG = joinpath(OUT, "diagnostics.json")
@@ -139,7 +144,7 @@ function save_state(st::RunState)
             trips=st.trips, swap_att=st.swap_att, swap_acc=st.swap_acc, hmc_att=st.hmc_att,
             hmc_acc=st.hmc_acc, sweeps=st.sweeps, phase=st.phase, collected=st.collected,
             phase_flip=st.phase_flip, eps=st.eps, nlf=st.nlf, centers=centers, kappas=kappas, L=L, Z=Float64(Z),
-            m2=M2_VALUE, kind=KIND, cv_label=CV.label, seed=SEED)
+            m2=M2_VALUE, kind=KIND, cv_label=CV.label, seed=SEED, fa=FA)
     mv(tmp, CKPT; force=true)
 end
 
@@ -147,6 +152,7 @@ function load_state()
     d = load(CKPT)
     d["centers"] == centers && d["kappas"] == kappas || error("checkpoint ladder mismatch")
     d["m2"] == M2_VALUE && d["cv_label"] == CV.label || error("checkpoint parameter mismatch")
+    get(d, "fa", "") == FA || error("checkpoint sampler mismatch: checkpoint CVU_FA=\"$(get(d, "fa", ""))\", now \"$FA\"")
     # Checkpoints written before ε adaptation existed carry no "eps": start from CVU_EPS.
     # A collect-phase run keeps the ε it was sampling with (scalar CVU_EPS in that case).
     eps = haskey(d, "eps") ? Float64.(d["eps"]) : fill(Float64(ε), NW)
@@ -223,7 +229,8 @@ function diagnostics(st, t0)
                 "eps_median" => median(st.eps), "eps_max" => maximum(st.eps), "n_lf" => st.nlf,
                 "eps_adapt" => EPS_ADAPT && st.phase == "therm",
                 "hmc_recent_min" => minimum(st.chk_acc) / max(st.chk_att, 1),
-                "hmc_recent_mean" => mean(st.chk_acc) / max(st.chk_att, 1))
+                "hmc_recent_mean" => mean(st.chk_acc) / max(st.chk_att, 1),
+                "fa" => isempty(FA) ? "none" : FA)
 end
 
 function write_json(path, d)
@@ -238,7 +245,7 @@ function header(io, st)
                    ("lambda", Float64(λ)), ("temperature", Float64(T)), ("cv", CV.label),
                    ("cv_kind", KIND), ("shell_q", CV.shell_q), ("mix", MIX), ("band", join(BAND, ";")),
                    ("epsilon", median(st.eps)), ("epsilons", join(st.eps, ";")),
-                   ("eps_adapted", EPS_ADAPT), ("n_lf", st.nlf), ("windows", NW),
+                   ("eps_adapted", EPS_ADAPT), ("n_lf", st.nlf), ("windows", NW), ("fa", isempty(FA) ? "none" : FA),
                    ("samples_per_window", SAMPLES), ("skip", SKIP), ("seed", SEED),
                    ("float_type", string(FloatType)), ("device", cpu ? "cpu" : "cuda"),
                    ("centers", join(centers, ";")), ("kappas", join(kappas, ";")))
@@ -264,6 +271,11 @@ function main()
     rng = MersenneTwister(hash((SEED, st.sweeps, st.collected)))
     Random.seed!(hash((SEED, st.sweeps, 1))); !cpu && CUDA.seed!(rand(rng, UInt32))
     ws = make_cv_workspace(st.batch, fill(M2_VALUE, NW))
+    if !isempty(FA)
+        c, zf, fl = parse.(Float64, split(FA, ","))
+        enable_fourier_acceleration!(ws, st.batch; c=c, Zfa=zf, floor=fl)
+        println("Fourier acceleration: ", ws.fa.label)
+    end
     buffer = similar(st.batch, L, L, L)
     @printf("cv_umbrella L=%d Z=%.6g m2=%.6g cv=%s windows=%d device=%s phase=%s sweeps=%d\n",
             L, Z, M2_VALUE, CV.label, NW, cpu ? "cpu" : "cuda", st.phase, st.sweeps)

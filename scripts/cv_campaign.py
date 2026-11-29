@@ -62,7 +62,7 @@ BASE = Path(os.environ.get("LP_HMC_RUNS", ROOT / "runs")) / "cv_umbrella"
 SCRIPT = ROOT / "scripts" / "cv_umbrella.jl"
 SK_SCRIPT = ROOT / "scripts" / "sk_symmetric.jl"
 SCRIPT_OF = {"zeff": SK_SCRIPT, "zeff2": SK_SCRIPT, "ulam": SK_SCRIPT, "ulam2": SK_SCRIPT, "zeff3": SK_SCRIPT, "zeff4": SK_SCRIPT,
-             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "slam": SK_SCRIPT,
+             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT,
              "zeffL": SK_SCRIPT, "ulamL": SK_SCRIPT}          # stages not driven by cv_umbrella.jl
 Z_P8 = -8 * math.sin(math.pi / 8) ** 2           # -1.171573
 Q_P8 = 4 * math.sin(math.pi / 8) ** 2            # 0.585786
@@ -91,7 +91,9 @@ def ladder(L: int) -> dict:
 
 
 def umbrella_row(stage, Z, q, L, m2, seed, smax=0.5, min_rt=0.3, max_therm=None, samples=4000,
-                 kind="shell", init="umbrella", therm=16000, min_swap=0.2):
+                 kind="shell", init="umbrella", therm=16000, min_swap=0.2, fa=None):
+    """fa: None (plain HMC) or (c, Zfa, floor, eps, nlf) for Fourier-accelerated HMC
+    (CVU_FA; benchmark Z=-1.0 L24: (1, -1, 0.5) adapts to eps ~ 0.12, nlf ~ 13)."""
     suffix = "" if init == "umbrella" else f"_{init}"
     out = BASE / stage / f"Z{tag(round(Z, 4))}" / f"L{L}" / f"m2{tag(m2)}_s{seed}{suffix}"
     row = {"stage": stage, "L": L, "Z": f"{Z:.6f}", "m2": m2, "seed": seed, "out": str(out),
@@ -102,6 +104,9 @@ def umbrella_row(stage, Z, q, L, m2, seed, smax=0.5, min_rt=0.3, max_therm=None,
            "CVU_CHECK_EVERY": 1000, "CVU_SEED": seed, "CVU_OUT": str(out)}
     row.update(hmc(L))
     row.update(ladder(L))
+    if fa is not None:
+        c, zf, fl, eps, nlf = fa
+        row.update({"CVU_FA": f"{c:g},{zf:g},{fl:g}", "CVU_EPS": f"{eps:.4f}", "CVU_NLF": int(nlf)})
     return row
 
 
@@ -471,12 +476,65 @@ def stage_rows(stage: str) -> list[dict]:
         rows.append(sk_row(stage, -2.0, 48, -8.0, seed, samples=12000, skip=25, therm=2000,
                            init=("slab", 8)))
         return rows
+    if stage == "junc":
+        # LOCAL: the junction.  At Z=-1.0 the symmetric->uniform line (uline_ext L24 m_eq -2.584)
+        # meets the uniform<->lamellar brackets (-2.6..-2.7); at Z=-1.1 the lamellar phase still
+        # separates them (sym-lam above -2.5, u-l -2.85).  Direct coexistence at Z=-1.05:
+        # symmetric|lamellar (symslab) above and uniform|lamellar (slab) below the M^2-umbrella
+        # m_eq -2.700.  n=5: between the bare (5.6) and renormalized (~4) wave numbers at L=48.
+        rows, seed = [], 9000
+        for m2 in (-2.55, -2.62, -2.68):
+            seed += 1
+            rows.append(sk_row(stage, -1.05, 48, m2, seed, samples=4000, skip=25, therm=2000,
+                               init=("symslab", 5)))
+        for m2 in (-2.66, -2.72, -2.8, -2.9):
+            seed += 1
+            rows.append(sk_row(stage, -1.05, 48, m2, seed, samples=4000, skip=25, therm=2000,
+                               init=("slab", 5)))
+        return rows
+    if stage == "zeff11":
+        # LOCAL: follow the S(k) peak at Z=-1.05 down to the transition (uline_ext L24 m_eq
+        # -2.700; zeff stopped at -2.6 with k2* ~ 0.15) to show it reaches k -> 0 (Fig. sk).
+        rows, seed = [], 8900
+        for m2 in (-2.63, -2.66, -2.68, -2.70):
+            seed += 1
+            rows.append(sk_row(stage, -1.05, 64, m2, seed, samples=8000))
+        return rows
     if stage == "zeff10":
         # LOCAL: volume check of the moat zero next to Z=0: L=64 at Z=-0.03 around -0.68(2).
         rows, seed = [], 8500
         for m2 in (-0.6, -0.75):
             seed += 1
             rows.append(sk_row(stage, -0.03, 64, m2, seed, samples=8000))
+        return rows
+    if stage == "slam3":
+        # LOCAL: narrow the widest symslab brackets (slam/slam2, L=48) at the cubic-fit crossing
+        # (fig_phase_diagram.symlam_fit), and test the Z8 L=20 band-CV point (-2.301) at L=48
+        # (p=8 lamellae are commensurate: n=6).
+        Z8 = -8 * math.sin(math.pi / 8) ** 2
+        grid = {-3.0: (10, (-0.7,)), -2.5: (9, (-1.40,)), -2.25: (9, (-1.68,)), -2.0: (8, (-1.91,)),
+                -1.25: (6, (-2.33,)), -1.1: (6, (-2.45,)), Z8: (6, (-2.30, -2.38))}
+        rows, seed = [], 8800
+        for Z, (n, ms) in grid.items():
+            for m2 in ms:
+                seed += 1
+                rows.append(sk_row(stage, Z, 48, m2, seed, samples=4000, skip=25, therm=2000,
+                                   init=("symslab", n)))
+        return rows
+    if stage == "slam2":
+        # LOCAL: second symslab pass (slam, L=48: Z=-2.5 line in (-1.45,-1.30), Z=-2 at -1.86,
+        # Z=-1.75 near -2.05 (7:1 lamellar), Z=-1.5 in (-2.25,-2.10), Z=-3 lamellar up to -0.8).
+        # Extends the line toward the meeting region (Z=-1.25, -1.1; uniform side from ulam at
+        # Z=-1.1 below -2.85) and adds Z=-2.25.
+        grid = {-3.0: (10, (-0.6, -0.45, -0.3)), -2.25: (9, (-1.5, -1.62, -1.75)),
+                -1.75: (7, (-1.95, -2.0)), -1.5: (7, (-2.17, -2.2)),
+                -1.25: (6, (-2.25, -2.4, -2.55)), -1.1: (6, (-2.5, -2.6, -2.7))}
+        rows, seed = [], 8700
+        for Z, (n, ms) in grid.items():
+            for m2 in ms:
+                seed += 1
+                rows.append(sk_row(stage, Z, 48, m2, seed, samples=4000, skip=25, therm=2000,
+                                   init=("symslab", n)))
         return rows
     if stage == "slam":
         # LOCAL: direct coexistence for the symmetric <-> lamellar line (half disordered, half
@@ -597,7 +655,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "uline48")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "uline48")
 
 
 def manifest(stage: str) -> Path:
