@@ -62,7 +62,7 @@ BASE = Path(os.environ.get("LP_HMC_RUNS", ROOT / "runs")) / "cv_umbrella"
 SCRIPT = ROOT / "scripts" / "cv_umbrella.jl"
 SK_SCRIPT = ROOT / "scripts" / "sk_symmetric.jl"
 SCRIPT_OF = {"zeff": SK_SCRIPT, "zeff2": SK_SCRIPT, "ulam": SK_SCRIPT, "ulam2": SK_SCRIPT, "zeff3": SK_SCRIPT, "zeff4": SK_SCRIPT,
-             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT,
+             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT,
              "zeffL": SK_SCRIPT, "ulamL": SK_SCRIPT}          # stages not driven by cv_umbrella.jl
 Z_P8 = -8 * math.sin(math.pi / 8) ** 2           # -1.171573
 Q_P8 = 4 * math.sin(math.pi / 8) ** 2            # 0.585786
@@ -471,6 +471,22 @@ def stage_rows(stage: str) -> list[dict]:
         rows.append(sk_row(stage, -2.0, 48, -8.0, seed, samples=12000, skip=25, therm=2000,
                            init=("slab", 8)))
         return rows
+    if stage == "junc":
+        # LOCAL: the junction.  At Z=-1.0 the symmetric->uniform line (uline_ext L24 m_eq -2.584)
+        # meets the uniform<->lamellar brackets (-2.6..-2.7); at Z=-1.1 the lamellar phase still
+        # separates them (sym-lam above -2.5, u-l -2.85).  Direct coexistence at Z=-1.05:
+        # symmetric|lamellar (symslab) above and uniform|lamellar (slab) below the M^2-umbrella
+        # m_eq -2.700.  n=5: between the bare (5.6) and renormalized (~4) wave numbers at L=48.
+        rows, seed = [], 9000
+        for m2 in (-2.55, -2.62, -2.68):
+            seed += 1
+            rows.append(sk_row(stage, -1.05, 48, m2, seed, samples=4000, skip=25, therm=2000,
+                               init=("symslab", 5)))
+        for m2 in (-2.66, -2.72, -2.8, -2.9):
+            seed += 1
+            rows.append(sk_row(stage, -1.05, 48, m2, seed, samples=4000, skip=25, therm=2000,
+                               init=("slab", 5)))
+        return rows
     if stage == "zeff11":
         # LOCAL: follow the S(k) peak at Z=-1.05 down to the transition (uline_ext L24 m_eq
         # -2.700; zeff stopped at -2.6 with k2* ~ 0.15) to show it reaches k -> 0 (Fig. sk).
@@ -634,7 +650,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "uline48")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "uline48")
 
 
 def manifest(stage: str) -> Path:

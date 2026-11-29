@@ -37,7 +37,8 @@ def classify(p1: float, pref: float) -> str:
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     reps, runs = [], []
-    for obs in sorted(RUNS.glob("slam*/Z*/L*/*/obs.csv")):
+    # junc rows s9001-9003 are symmetric|lamellar starts (s9004+ are uniform|lamellar: analyze_ulam)
+    for obs in sorted([*RUNS.glob("slam*/Z*/L*/*/obs.csv"), *RUNS.glob("junc/Z*/L*/*_s900[123]/obs.csv")]):
         run = obs.parent
         d = pd.read_csv(obs, comment="#")
         if d.empty:
