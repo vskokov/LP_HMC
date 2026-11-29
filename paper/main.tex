@@ -1342,7 +1342,28 @@ the winning phase is the stable one, and the brackets agree at $L=48$ and
 $64$, so we do not pursue thermodynamic integration.
 
 \subsection{Junction of the three lines}
-\pending{CEP vs triple point; mixed-coordinate runs at $Z_9$.}
+\label{sec:junction}
+The three lines approach each other between $Z=-1.1$ and $-1.0$
+(Fig.~\ref{fig:pd-prelim}b).  At $Z=-1.1$ the lamellar phase still
+separates the other two: lowering $m^2$ at fixed $Z$ takes the system from
+the symmetric phase into lamellae between $m^2=-2.40$ and $-2.50$, and from
+lamellae into the uniform phase between $-2.80$ and $-2.90$, a lamellar
+window of width $\approx0.4$.  In none of the symmetric--lamellar boxes at
+this $Z$ does uniform order appear ($\langle M^2\rangle\lesssim2\times10^{-4}$).
+At $Z=-1.0$ the window has closed or nearly closed: the symmetric--uniform
+transition is at $m^2_{\rm eq}=-2.584$ ($L=24$), while in uniform--lamellar
+boxes both phases win in some replicas at $m^2=-2.60$ and the uniform phase
+wins at $-2.70$ and below.  At $Z_9=-0.936$ the mixed coordinate
+$s=M^2-2P_*$ ($L=18$) finds a direct symmetric--uniform transition at
+$m^2_{\rm eq}=-2.449(2)$ with a barrier of $5.1\,T$ and no lamellar minimum
+for $-2.8\le m^2\le-2.2$.  The junction therefore lies at
+$Z_J\approx-1.05\pm0.05$, $m^2_J\approx-2.6$ to $-2.7$, just beyond the
+point where the moat of the renormalized dispersion closes at the
+transition (grey band in Fig.~\ref{fig:pd-prelim}).
+\pending{Direct coexistence at $Z=-1.05$ (running): position of $Z_J$.
+Order of the symmetric--uniform transition at $Z_J$ from the $L\ge32$
+barriers, which decides between the critical endpoint and the
+triple point of Fig.~\ref{fig:scenarios}.}
 
 %======================================================================
 \section{Discussion}
@@ -1425,6 +1446,23 @@ The bending term comes from the second derivative of the phase.  From
 \]
 the square of the second term averages to $\frac{A^2\qs^2}{2}(\nabla^2u)^2$.
 The coefficient of $\frac12(\nabla_\perp^2u)^2$ is therefore $K=A^2\qs^2/2$.
+
+\section{Cross-checks}
+\label{app:checks}
+Besides the unit tests of the integrator and of the replica exchange
+(Sec.~\ref{sec:methods}), the following independent determinations agree.
+(i) The same umbrella run ($Z=-2$, $L=12$) repeated on a different cluster
+and GPU type gives $m^2_{\rm eq}=-1.7280(40)$ against $-1.7297(39)$, barrier
+$1.114(55)$ against $1.261(56)\,T$ ($1.9\sigma$) and latent
+$\Delta Q/V=0.0288(6)$ against $0.0297(4)$.  (ii) Two independent sets of
+$M^2$-umbrella runs at $Z=-1.0$, $L=24$, with different seeds, ladders and
+run lengths, give the same equal-weight mass ($-2.584$) and barrier
+($4.85\,T$).  (iii) At $Z=-2$ the direct-coexistence bracket
+$(-1.97,-1.86)$ at $L=48$ contains the umbrella value $-1.8608(4)$ at
+$L=30$.  (iv) Uniform--lamellar brackets at $L=48$ and $64$ have the same
+winners at $Z=-1.0$, $-1.1$, $-1.3$, $-1.45$ and $-1.6$.  (v) For every
+$M^2$-umbrella point the ordered and disordered starts give the position of
+$\chi_{\max}$ to within $0.004$ in $m^2$.
 
 \section{Hartree approximation on the lattice}
 \label{app:hartree}
