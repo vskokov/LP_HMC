@@ -12,6 +12,9 @@
 #   SK_BLOCK                     samples per written block (default 100)
 #   SK_KMAX                      largest k̂² recorded (default 3.0)
 #   SK_SEED, SK_OUT, SK_GPU, SK_RUNTIME (s, then checkpoint and exit 75)
+#   SK_FA                        "c,Zfa,floor": Fourier-accelerated HMC with the mass matrix
+#                                M_k = max(c + Zfa k̂² + k̂⁴, floor) (src/quadratic_cv.jl);
+#                                unset = plain HMC.  SK_EPS is then in FA units (≈ 0.2-0.4).
 #   SK_INIT                      random (default, small noise) | uniform | lamellar | slab |
 #                                symslab (x <= L/2 disordered noise, x > L/2 lamellar)
 #   SK_INIT_N                    lamellar start: n wavelengths across L, k = 2πn/L
@@ -66,6 +69,7 @@ const EPS_MIN, EPS_MAX = Float64(ε) / 50, 1.5 * Float64(ε)
 const TAU = Float64(ε) * n_lf
 const INIT = env("SK_INIT", "random")
 const INIT_N = parse(Int, env("SK_INIT_N", "0"))
+const FA = env("SK_FA", "")
 INIT in ("random", "uniform", "lamellar", "slab", "symslab") || error("SK_INIT must be random|uniform|lamellar|slab|symslab")
 SAMPLES % BLOCK == 0 || error("SK_SAMPLES must be a multiple of SK_BLOCK")
 
@@ -151,6 +155,11 @@ function main()
     rng = MersenneTwister(hash((SEED, sweeps, collected)))
     !cpu && CUDA.seed!(rand(rng, UInt32))
     ws = make_cv_workspace(batch, fill(M2_VALUE, NR))
+    if !isempty(FA)
+        c, zf, fl = parse.(Float64, split(FA, ","))
+        enable_fourier_acceleration!(ws, batch; c=c, Zfa=zf, floor=fl)
+        println("Fourier acceleration: ", ws.fa.label)
+    end
     save(ph) = (jldsave(CKPT * ".tmp", true; fields=Array(batch), sweeps=sweeps, collected=collected,
                         phase=ph, eps=eps, nlf=nlf, acc=acc_all, att=att_all, m2=M2_VALUE, L=L,
                         Z=Float64(Z), seed=SEED);
@@ -159,7 +168,8 @@ function main()
                   "Z" => Float64(Z), "m2" => M2_VALUE, "replicas" => NR, "init" => INIT, "init_n" => INIT_N,
                   "hmc_acceptance_mean" => mean(acc_all) / max(att_all, 1),
                   "hmc_acceptance_min" => minimum(acc_all) / max(att_all, 1),
-                  "eps_median" => median(eps), "n_lf" => nlf, "elapsed_s" => time() - t0)
+                  "eps_median" => median(eps), "n_lf" => nlf, "elapsed_s" => time() - t0,
+                  "fa" => isempty(FA) ? "none" : FA)
     function write_json(path, d)
         open(path * ".tmp", "w") do io
             println(io, "{", join(("\"$k\": " * (v isa AbstractString ? "\"$v\"" : string(v)) for (k, v) in d), ", "), "}")
