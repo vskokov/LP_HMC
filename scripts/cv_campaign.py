@@ -621,6 +621,35 @@ def stage_rows(stage: str) -> list[dict]:
                 seed += 1
                 rows.append(sk_row(stage, Z, 48, m2, seed))
         return rows
+    if stage == "uline40":
+        # Run plan r16 (Hazel, 2 h jobs, scavenger_gpu when granted).  Gate G1 at the Z where
+        # the L=24 data look most first order (uline_ext Z=-1.05 L24: barrier 6.1 T, U4_min
+        # -3.6, m_eq -2.700); complements uline_ext L32 (Hazel) and uline48 L40/48 (NCShare).
+        # Same profile as uline48: fixed warm-up, no round-trip gate.
+        rows = []
+        for k, m2 in enumerate((-2.700, -2.710)):
+            for init in ("disordered", "ordered"):
+                seed = 2340 + 10 * k + 1000 * (init == "ordered")
+                r = umbrella_row(stage, -1.05, 0.0, 40, m2, seed, smax=0.55, min_rt=0.0,
+                                 max_therm=350000, samples=8000, kind="M2", init=init, therm=150000)
+                r.pop("CVU_SHELL_Q")
+                r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
+                rows.append(r)
+        return rows
+    if stage == "b15":
+        # Run plan r16 (Hazel).  Symmetric->lamellar barrier vs L at Z=-1.5, between Z=-2
+        # (first order, barrier ~ L^2) and the junction; band CV around the renormalized peak
+        # (S(k): k2* 0.59-0.70 at Z=-1.5).  L=48 direct coexistence puts the line in
+        # (-2.25,-2.20); small L sits higher (Z=-2: +0.024 from L30 to L18).
+        pts = ((20, -2.17), (20, -2.23), (28, -2.20), (32, -2.19), (32, -2.23))
+        caps = {20: 400000, 28: 900000, 32: 1300000}
+        rows = []
+        for i, (L, m2) in enumerate(pts):
+            r = umbrella_row(stage, -1.5, 0.6, L, m2, 1900 + 10 * i + L, smax=0.5,
+                             max_therm=caps[L], kind="band")
+            r.update({"CVU_BAND_LO": 0.45, "CVU_BAND_HI": 0.85})
+            rows.append(r)
+        return rows
     if stage == "uline48":
         # Run plan r13 (user-approved 2026-11-28): G1 at larger L.  At L <= 32 the equal-weight
         # barrier stops shrinking for Z <= -0.9 (3.6-4.1 kT) with the ordered peak fixed at
@@ -678,7 +707,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "uline48")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "uline48", "uline40", "b15")
 
 
 def manifest(stage: str) -> Path:

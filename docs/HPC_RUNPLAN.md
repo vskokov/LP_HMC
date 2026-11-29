@@ -1,6 +1,6 @@
 # Hazel run plan — which stages to run
 
-**Revision:** 15 (2026-11-29). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
+**Revision:** 16 (2026-11-29). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
 
 **GPU budget:** unlimited. Throughput is limited only by the queue, so keep every ACTIVE stage fully submitted. Escalation for failures, wrong-looking data, or a run hitting its caps still applies.
 
@@ -36,6 +36,8 @@ Submit ACTIVE stages in the order listed. When the queue is congested, earlier r
 | — | `s2_zm1172_prod` | DONE (4 of 6); **L=32 rows CANCELLED (r5)** | 6 | — | L=16/24 complete. The two L=32 rows (m² = −2.51, −2.57) sit above the transition (r5 log): `scancel` their jobs, do not resubmit them, keep their checkpoints. Superseded by `p8_shift`. |
 | — | `p9_pilot` | DONE (2 of 4) | 4 | — | m² = −2.20, −2.35 complete; −2.50/−2.65 superseded by `p9_mixed`. Keep checkpoints, do not resubmit. |
 | — | `p9_mixed` | DONE | 4 | — | complete 2026-11-21; analysed on the workstation (r5 log). |
+| 5l | `uline40` | **ACTIVE (new, r16)** | 4 | G1 at Z = −1.05, L = 40 (where L24 looks most first order) | M² CV like `uline48`: m² −2.700, −2.710 × disordered/ordered; 484 windows; fixed warm-up 150k sweeps, `min_rt` 0, cap 350k; 8000 samples. Submit with `--config configs/hpc/hazel_scavenger.json` once scavenger_gpu works (else the default short_gpu config). Priority right after `uline_ext`. |
+| 5m | `b15` | **ACTIVE (new, r16)** | 5 | symmetric→lamellar barrier vs L at Z = −1.5 | Band CV k̂² ∈ [0.45, 0.85]; L20 (m² −2.17, −2.23), L28 (−2.20), L32 (−2.19, −2.23); caps as `bline`. Same submission rule as `uline40`. Priority after `bline2`. |
 | 5k | `p8_shift` | **ACTIVE again (r15)** | 5 | shell-coordinate (bare q, p = 8) coexistence at Z = −1.1716 below the band-CV line: L24 (m² −2.75, −2.85), L32 (−2.78, −2.86, −2.94) | Already prepared (r5); **do not prepare again**. Resume the existing checkpoints: remove its 5 rows from `ops/cancelled_rows.txt` if listed, add it to `submit`/`status`. Same profile, gate and caps as when held. Priority: just before `b8_mixed`. |
 | — | `p8_mixed` | **SUPERSEDED (r8)** | 6 | — | On hold since r6; replaced by `b8_mixed`. Do not resubmit; keep checkpoints and data. |
 | — | `s2_zm2` | LOCAL / DONE | 3 | — | L=18/24/30 complete on the workstation |
@@ -52,9 +54,11 @@ python3 scripts/cv_campaign.py prepare --stage zeff2 b8 b13 uline_ext b8_mixed  
 python3 scripts/cv_campaign.py prepare --stage bline                                 # once (r10)
 python3 scripts/cv_campaign.py prepare --stage bline2                                # once (r11)
 python3 scripts/cv_campaign.py prepare --stage zeffL ulamL                           # once (r12)
+python3 scripts/cv_campaign.py prepare --stage uline40 b15                          # once (r16)
+python3 scripts/cv_campaign.py --config configs/hpc/hazel_scavenger.json submit --stage uline40 b15   # r16 (short_gpu config if scavenger is not granted)
 python3 scripts/cv_campaign.py submit  --stage bline bline2 zeffL ulamL s2_zm2_ext b8 b13 uline_ext p8_shift   # p8_shift: r15
 python3 scripts/cv_campaign.py --lmax 20 submit --stage b8_mixed          # r9: L=20 rows only
-python3 scripts/cv_campaign.py status  --stage uline bline bline2 zeffL ulamL s2_zm2_ext b8 b13 uline_ext p8_shift b8_mixed
+python3 scripts/cv_campaign.py status  --stage uline uline40 b15 bline bline2 zeffL ulamL s2_zm2_ext b8 b13 uline_ext p8_shift b8_mixed
 ```
 
 `prepare` must not be rerun for a stage that already has runs (HPC_AGENT.md §3). When a later revision adds rows to an existing stage, the revision says explicitly how to add them.
@@ -70,6 +74,11 @@ Report in `$LP_HMC_RUNS/OPS_JOURNAL.md`, and to the user when asked, in these ca
 
 ## Revision log
 
+- **r16 (2026-11-29):** under the user's standing approval. Hazel **scavenger_gpu** (pilot, expected to be granted 2026-11-30): `--partition=gpu_partners --qos=scavenger_gpu`, one named GPU model per job, preemptable after 30 min with a 5 min grace, then requeued with the same job ID and the batch script re-run from line 1 (our `job.sh` resumes from the checkpoint and exits at once if the run is complete). Long jobs are not scheduled, so keep **2 h jobs with self-continuation**: new config `configs/hpc/hazel_scavenger.json` = `hazel.json` with `qos=scavenger_gpu`.
+  - **First:** `sqos` to confirm access and read the per-model ceilings; submit one test chain (`uline40` disordered −2.700) with the scavenger config; journal whether it starts, its GPU, and any preemption/requeue (check that the requeued run resumes from its checkpoint and that no duplicate chain appears).
+  - **Then:** submit `uline40` and `b15` with the scavenger config. Rows of ACTIVE stages that are IDLE or have pended > 2 h on short_gpu may be regenerated with the scavenger config (`prepare` not rerun; re-write `job.sh` through the normal submit path) — a QOS change is an operations choice, not a physics change.
+  - **Never** add `--no-requeue` (preemption would cancel instead of requeue). If a requeued job does not resume correctly, stop using scavenger and escalate.
+  - If scavenger_gpu is not granted: submit `uline40` and `b15` with the default short_gpu config.
 - **r15 (2026-11-29):** approved by the user. `p8_shift` comes off hold (it was superseded in r8, never cancelled for good): resume its 5 rows from their checkpoints (L24 at 194k–208k sweeps, L32 at 44k–100k). Nothing else changes. The uniform↔lamellar boundary is settled by direct coexistence (no thermodynamic integration stage will be added); `p8_mixed` stays superseded.
   - **Hazel:** `git pull`; do **not** run `prepare` for `p8_shift`; take its rows out of `ops/cancelled_rows.txt` if they are there and out of any hold list in the ops scripts; `submit --stage ... p8_shift` as in the command block; journal it.
 - **r14 (2026-11-28):** approved by the user. `uline48` moves to NCShare: none of its Hazel chains had started (all pending, no GPUs free), and at L48 the 30 % round-trip gate would need millions of sweeps (~1 sweep/s on an H200). On NCShare it runs with a fixed warm-up (150k sweeps at L40, 200k at L48, min_rt 0) instead of the transport gate.

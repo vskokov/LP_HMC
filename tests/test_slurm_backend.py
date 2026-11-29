@@ -66,6 +66,32 @@ class SlurmBackendTest(unittest.TestCase):
                 os.environ["PATH"] = old
             self.assertEqual((wd / "slurm" / "continuations").read_text().strip(), "4")
 
+    def test_lock_blocks_second_job_of_chain(self):
+        """A requeued job and an already-submitted continuation never run together."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp); bindir = tmp / "bin"; bindir.mkdir()
+            fake = bindir / "sbatch"; fake.write_text('#!/bin/bash\ntrue\n')   # submit only
+            fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+            wd = tmp / "run"; ran = tmp / "ran"
+            cfg = sb.load_config(Path("/nonexistent"), {"modules": [], "max_continuations": 4})
+            old = os.environ["PATH"]; os.environ["PATH"] = f"{bindir}:{old}"
+            try:
+                sb.submit_rows_slurm([{}], env_of=lambda r: {}, command=["bash", "-c", f"echo x >> {ran}"],
+                                     workdir_of=lambda r: wd, done_of=lambda r: wd / "done",
+                                     label=lambda r: "j", cfg=cfg)
+                job = wd / "slurm" / "job.sh"
+                runs_before = ran.read_text().count("x") if ran.exists() else 0
+                holder = subprocess.Popen(["flock", "-x", str(wd / "slurm" / "chain.lock"),
+                                           "sleep", "3"])          # another job of the chain runs
+                import time; time.sleep(0.5)
+                out = subprocess.run(["bash", str(job)], capture_output=True, text=True)
+                holder.wait()
+            finally:
+                os.environ["PATH"] = old
+            self.assertEqual(out.returncode, 0)
+            self.assertIn("holds the lock", out.stdout)
+            self.assertEqual(ran.read_text().count("x") if ran.exists() else 0, runs_before)   # not started
+
 
 if __name__ == "__main__":
     unittest.main()
