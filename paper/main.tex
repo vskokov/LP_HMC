@@ -1092,13 +1092,144 @@ the dashed ones).}
 
 \subsection{Symmetric--uniform line}
 \label{sec:uline}
-\pending{Binder crossings, $\chi_{\max}$ and $\Delta F$ vs $L$ for
-$-0.95\le Z\le2$; small-$L$ three-peak structure that vanishes with $L$;
-termination bracket $Z_*$.}
+We locate the symmetric--uniform transition with umbrella sampling in
+$M^2$ combined with reweighting in $m^2$, which gives $P(M)$, $\Ufour$ and
+$\chi$ as continuous functions of $m^2$ for each $L$, with ordered and
+disordered starts analyzed separately as a check of equilibration.
+Table~\ref{tab:uline} summarizes the finite-size behavior along the line.
+
+For $Z\ge1$ the transition is 3D Ising.  The cumulant curves of successive
+sizes cross at $\Ufour=0.39$--$0.48$, drifting up toward the Ising value
+$0.465$ with $L$, the slopes at the crossing give $y_\eff=1.4$--$1.6$
+($1/\nu=1.587$), and $\chi_{\max}\propto L^{1.75\text{--}1.99}$
+($\gamma/\nu=1.964$).  As $Z$ decreases the crossing value rises above the
+Ising value, to $\Ufour^*\approx0.59$ at $Z=0$ and $0.62$--$0.66$ for
+$-0.75\le Z\le-0.25$, and the effective exponents grow: $y_\eff\approx2$--$2.5$
+and $\chi_{\max}\propto L^{2.4\text{--}2.9}$.  These values do not signal a
+first-order transition.  At $Z=-0.6$, where we reach $L=32$, the minimum of
+the cumulant moves from $-0.24$ ($L=12$) to $+0.02$ ($L=32$), the barrier
+between the disordered and ordered peaks of $P(|M|)$ falls from $1.7$ to
+$0.2\,T$, and the crossing value decreases with $L$ ($0.65\to0.62$).  The
+large effective exponents reflect the soft dispersion at the transition:
+the renormalized stiffness $Z_\eff$ nearly vanishes there for
+$-0.95\le Z\le-0.6$ (Sec.~\ref{sec:moat-line}), so on the scale of our
+boxes the critical fluctuations follow the quartic Lifshitz dispersion,
+for which already the Gaussian susceptibility grows as $L^4$.  The
+asymptotic Ising behavior is reached only on scales beyond
+$\xi_Z\sim|Z_\eff|^{-1/2}$, which exceeds our boxes near the line.  The
+exponents of Table~\ref{tab:fss} therefore cannot by themselves separate a
+first-order transition ($\chi_{\max}\propto L^3$) from this crossover; the
+barrier can.
+
+\begin{table}[t]
+\caption{Symmetric--uniform transition.  $m^2_*$ and $\Ufour^*$: crossing of
+the cumulant curves of the two largest sizes $(L_1,L_2)$; $y_\eff$: slope
+exponent at that crossing; $\gamma/\nu|_\eff$: from $\chi_{\max}$ of the two
+largest sizes.  3D Ising: $\Ufour^*=0.465$, $1/\nu=1.587$, $\gamma/\nu=1.964$.}
+\label{tab:uline}
+\begin{ruledtabular}
+\begin{tabular}{rcccccc}
+$Z$ & $(L_1,L_2)$ & $m^2_*$ & $\Ufour^*$ & $y_\eff$ & $\gamma/\nu|_\eff$\\
+\hline
+$2$     & $(20,24)$ & $-0.597$ & $0.417$ & $1.42$ & $1.75$\\
+$1$     & $(20,24)$ & $-0.788$ & $0.478$ & $1.54$ & $1.99$\\
+$0.5$   & $(16,20)$ & $-0.950$ & $0.520$ & $1.58$ & $2.16$\\
+$0$     & $(16,20)$ & $-1.231$ & $0.590$ & $1.82$ & $2.36$\\
+$-0.25$ & $(20,24)$ & $-1.450$ & $0.620$ & $2.04$ & $2.64$\\
+$-0.5$  & $(16,20)$ & $-1.745$ & $0.644$ & $1.78$ & $2.48$\\
+$-0.6$  & $(24,32)$ & $-1.877$ & $0.618$ & $2.05$ & $2.52$\\
+$-0.75$ & $(20,24)$ & $-2.115$ & $0.626$ & $2.47$ & $2.72$\\
+$-0.8$  & $(24,32)$ & $-2.201$ & $0.620$ & $2.38$ & $2.90$\\
+$-0.85$ & $(24,32)$ & $-2.291$ & $0.584$ & $2.38$ & $2.87$\\
+$-0.9$  & $(24,32)$ & $-2.387$ & $0.581$ & $2.51$ & $2.92$\\
+$-0.95$ & $(24,32)$ & $-2.488$ & $0.538$ & $2.44$ & $2.90$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:barrier} gives the equal-weight barrier for $Z\le-0.6$.  At
+small $L$ the distribution $P(M)$ has three peaks for all $Z\le-0.8$, and
+the cumulant minimum is strongly negative ($\Ufour^{\min}=-1.5$ to $-4.9$ at
+$L=12$).  This structure weakens with $L$: between $L=12$ and $20$ the
+barrier drops by about $30\%$ at every $Z$.  Between $L=20$ and $32$ it
+keeps decreasing slowly at $Z=-0.8$ and $-0.85$ (by $0.6\,T$) and levels off
+at $Z=-0.9$ and $-0.95$ (by $0.1$ and $0.24\,T$), while the ordered peak
+stays at $|M|\approx0.62$--$0.70$.  For a continuous
+Ising transition the barrier would vanish and the ordered peak would move in
+as $L^{-\beta/\nu}=L^{-0.52}$, as it does at $Z\ge0$; for a first-order one
+the barrier would grow as $L^2$.  Up to $L=32$ we see neither, which means
+that the correlation length at the transition is comparable to or larger
+than our largest boxes.  At $Z=-1.0$ and $-1.05$ the barrier at $L=24$ is
+$4.9$ and $6.1\,T$, and the cumulant minimum at $Z=-1.05$ is $-3.6$,
+compared with $-0.5$ at $Z=-1.0$.  Ordered and disordered starts agree on
+the position of $\chi_{\max}$ to within $0.004$ in $m^2$ at every $Z$ and $L$
+(within $0.0013$ for $L\ge24$).
+\pending{$L=40$ and $48$ at $Z=-0.9$, $-0.95$, $-1.0$ and $L=32$ at
+$Z=-1.0$, $-1.05$: does the barrier grow?  Verdict on gate G1 and the
+tricritical point.}
+
+\begin{table}[t]
+\caption{Equal-weight barrier $\Delta F/T$ between the disordered and
+ordered peaks of $P(|M|)$ at the symmetric--uniform transition.}
+\label{tab:barrier}
+\begin{ruledtabular}
+\begin{tabular}{rccccc}
+$Z$ & $L=12$ & $16$ & $20$ & $24$ & $32$\\
+\hline
+$-0.6$  & $1.67$ & $1.39$ & $1.13$ & $0.82$ & $0.21$\\
+$-0.8$  & $4.00$ & $3.03$ & $2.84$ & $2.56$ & $2.28$\\
+$-0.85$ & $4.73$ & $3.67$ & $3.33$ & $3.17$ & $2.74$\\
+$-0.9$  & $5.37$ & $4.19$ & $3.67$ & $3.68$ & $3.57$\\
+$-0.95$ & $6.26$ & $4.86$ & $4.31$ & $4.20$ & $4.07$\\
+$-1.0$  & $7.03$ & $5.37$ & $4.89$ & $4.85$ & \\
+$-1.05$ &        &        &        & $6.06$ & \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
 
 \subsection{Symmetric--lamellar transition}
-\pending{Shell-CV coexistence at $Z=-2$ ($L=12,18,24,30,36$) and $Z_8$; barrier
-scaling; latent $Q/V$; comparison with Hartree.}
+At $Z=-2$ the shell-power umbrella ($p=6$ lamellae, commensurate with
+$L=12$, $18$, $24$, $30$) shows two peaks of $P(P_*)$, one at $P_*\approx0.01$
+(symmetric) and one at $P_*\approx0.31$ (lamellar), separated by a barrier
+that grows rapidly with the volume: $\Delta F/T=1.16(5)$, $5.18(10)$,
+$11.84(13)$ and $19.32(11)$ for $L=12$, $18$, $24$ and $30$.  The ratio
+$\Delta F/L^2$ approaches a constant, $0.0206$ and $0.0215$ at $L=24$ and
+$30$, as expected for two interfaces of tension $\sigma\approx0.011\,T$ per
+unit area.  The equal-weight mass converges quickly, $m^2_{\rm eq}=-1.7298(32)$,
+$-1.8368(14)$, $-1.8584(7)$ and $-1.8608(4)$, and the jump of
+$\langle\phi^2\rangle$ between the phases approaches
+$\Delta Q/V=0.0427(1)$.  The symmetric--lamellar transition is therefore
+first order, as predicted by the Brazovskii mechanism
+(Sec.~\ref{sec:braz}), with a barrier that is large already at moderate $L$.
+\pending{$L=36$ at $Z=-2$ (running).}
+
+Umbrella sampling in the shell power requires the lamellar wavevector to be
+commensurate with the lattice, and a fixed shell can lock the system into a
+period that differs from the renormalized one (Sec.~\ref{sec:sk}): at $Z_8$
+the fixed shell $\hat k^2=0.586$ gives $m^2_{\rm eq}=-2.65$ at $L=16$,
+whereas the peak of $S(k)$ at the transition sits at $\hat k^2\approx0.45$.
+A band of shells removes the constraint and gives $m^2_{\rm eq}=-2.301(6)$
+at $Z_8$ and $-2.342$ at $Z=-1.3$ ($L=20$), with barriers below $0.4\,T$ at
+this size.  To map the line over a wide range of $Z$ we therefore use
+direct coexistence, as for the uniform--lamellar boundary: an $L=48$ box
+starts half disordered and half lamellar, with the wave number closest to
+the moat, and plain HMC decides which phase grows.  The brackets are
+$-0.8<m^2<-0.6$ at $Z=-3$, $(-1.45,-1.30)$ at $-2.5$, $(-1.75,-1.62)$ at
+$-2.25$, $(-1.97,-1.86)$ at $-2$, $(-2.05,-2.00)$ at $-1.75$, $(-2.25,-2.20)$ at
+$-1.5$ and $(-2.40,-2.25)$ at $-1.25$; at $Z=-1.1$ lamellae win at
+$m^2=-2.5$, while unbiased $L=48$ chains stay symmetric at $-2.40$.  At $Z=-2$
+the bracket contains the umbrella value $-1.861$, which validates the
+method.  The line is shown in Fig.~\ref{fig:pd-prelim}, with a smooth fit
+through the large-box data.
+
+Compared with the Hartree line (Fig.~\ref{fig:theory}) the transition lies
+lower by $0.2$ at $Z=-3$, $0.5$ at $Z=-2$ and $0.65$--$0.8$ for
+$-1.5\le Z\le-1.1$.  The growing offset follows the Brazovskii parameter $b$
+of Eq.~\eqref{eq:bpar}, which increases from $0.4$ to $0.9$ over this range:
+the self-consistent shell picture becomes quantitatively unreliable as the
+moat flattens.  Qualitatively the Hartree treatment is right: the
+transition is first order and the line bends down as $|Z|$ decreases, away
+from the mean-field line $m^2=Z^2/4$.
 
 \subsection{Rank and long-range order of the modulated phase}
 \label{sec:lro}
