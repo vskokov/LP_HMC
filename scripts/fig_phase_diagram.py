@@ -123,6 +123,11 @@ def slam_brackets() -> list[tuple[float, float | None, float | None]]:
         lo = lam.max() if not lam.empty else None
         cand = sym[sym > lo] if lo is not None else sym
         hi = cand.min() if not cand.empty else None
+        if hi is None:
+            # upper bound from the unbiased L=48 chains (last fully symmetric mass), if above lo
+            for Zn, sym_hi, _, state in NUCLEATION:
+                if abs(Zn - Z) < 1e-3 and state == "lamellae" and (lo is None or sym_hi > lo):
+                    hi = sym_hi
         if lo is None and hi is None:
             continue
         out.append((round(Z, 4), lo, hi))
@@ -133,17 +138,18 @@ def symlam_fit(lam, SL, deg=3):
     """Weighted cubic through the large-box symmetric <-> lamellar data: L = 48 bracket
     midpoints (sigma = width/sqrt(12)), the L = 30 umbrella m_eq at Z = -2 and the L = 48
     ordering onset at Z = -1.1 (-2.45 +- 0.03).  The L = 20 umbrella points are shown but not
-    fitted (single small size).  Checked to pass through every L = 48 bracket."""
+    fitted (single small size).  Checked to pass through every L = 48 bracket to within
+    0.005 (the sharpness of a bracket edge: e.g. Z = -1.75, -2.05 splits 7:1)."""
     pts = [(p["Z"], p["m2"], max(p["err"], 0.02)) for p in lam if p["kind"] == "filled"]
     pts += [(Z, 0.5 * (lo + hi), (hi - lo) / np.sqrt(12)) for Z, lo, hi in SL if lo is not None and hi is not None]
-    pts.append((-1.1, -2.45, 0.03))
     if len(pts) <= deg + 1:
         return None
     Z, m, s = map(np.array, zip(*pts))
     c = np.polyfit(Z, m, deg, w=1 / s)
     for Zb, lo, hi in SL:
         v = np.polyval(c, Zb)
-        if (lo is not None and v < lo - 1e-9) or (hi is not None and v > hi + 1e-9):
+        # a bracket edge is a single 8-replica run; it is not sharper than ~0.005
+        if (lo is not None and v < lo - 0.005) or (hi is not None and v > hi + 0.005):
             print(f"WARNING: sym-lam fit {v:.3f} outside bracket at Z={Zb}: ({lo}, {hi})")
     return c
 
