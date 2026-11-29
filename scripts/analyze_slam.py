@@ -34,11 +34,22 @@ def classify(p1: float, pref: float) -> str:
     return "slab"
 
 
+def _junc_runs(init: str):
+    """junc* rows record their start in diagnostics.json ("init"): symslab rows belong here,
+    slab (uniform|lamellar) rows to analyze_ulam.py."""
+    out = []
+    for obs in RUNS.glob("junc*/Z*/L*/*/obs.csv"):
+        d = obs.parent / "diagnostics.json"
+        if d.is_file() and json.loads(d.read_text()).get("init") == init:
+            out.append(obs)
+    return out
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     reps, runs = [], []
     # junc rows s9001-9003 are symmetric|lamellar starts (s9004+ are uniform|lamellar: analyze_ulam)
-    for obs in sorted([*RUNS.glob("slam*/Z*/L*/*/obs.csv"), *RUNS.glob("junc/Z*/L*/*_s900[123]/obs.csv")]):
+    for obs in sorted([*RUNS.glob("slam*/Z*/L*/*/obs.csv"), *_junc_runs("symslab")]):
         run = obs.parent
         d = pd.read_csv(obs, comment="#")
         if d.empty:

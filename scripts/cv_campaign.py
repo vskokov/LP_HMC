@@ -62,7 +62,7 @@ BASE = Path(os.environ.get("LP_HMC_RUNS", ROOT / "runs")) / "cv_umbrella"
 SCRIPT = ROOT / "scripts" / "cv_umbrella.jl"
 SK_SCRIPT = ROOT / "scripts" / "sk_symmetric.jl"
 SCRIPT_OF = {"zeff": SK_SCRIPT, "zeff2": SK_SCRIPT, "ulam": SK_SCRIPT, "ulam2": SK_SCRIPT, "zeff3": SK_SCRIPT, "zeff4": SK_SCRIPT,
-             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT,
+             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT,
              "zeffL": SK_SCRIPT, "ulamL": SK_SCRIPT}          # stages not driven by cv_umbrella.jl
 Z_P8 = -8 * math.sin(math.pi / 8) ** 2           # -1.171573
 Q_P8 = 4 * math.sin(math.pi / 8) ** 2            # 0.585786
@@ -75,9 +75,16 @@ def hmc(L: int) -> dict:
     return {"CVU_EPS": f"{eps:.4f}", "CVU_NLF": str(max(10, round(1.0 / eps)))}
 
 
-def sk_row(stage, Z, L, m2, seed, samples=4000, skip=5, therm=20000, reps=8, kmax=3.0, init=None):
+def sk_row(stage, Z, L, m2, seed, samples=4000, skip=5, therm=20000, reps=8, kmax=3.0, init=None,
+           fa=None):
+    """fa: None (plain HMC) or (c, Zfa, floor, eps, nlf) for Fourier-accelerated HMC (SK_FA)."""
     out = BASE / stage / f"Z{tag(round(Z, 4))}" / f"L{L}" / f"m2{tag(m2)}_s{seed}"
     eps = 0.039 * (12 / L) ** 0.75
+    if fa is not None:
+        row = sk_row(stage, Z, L, m2, seed, samples, skip, therm, reps, kmax, init)
+        c, zf, fl, e, n = fa
+        row.update({"SK_FA": f"{c:g},{zf:g},{fl:g}", "SK_EPS": f"{e:.4f}", "SK_NLF": int(n)})
+        return row
     return {"stage": stage, "L": L, "Z": f"{Z:.6f}", "m2": m2, "seed": seed, "out": str(out),
             "SK_L": L, "SK_Z": f"{Z:.6f}", "SK_M2": m2, "SK_REPS": reps, "SK_EPS": f"{eps:.4f}",
             "SK_NLF": max(10, round(1.0 / eps)), "SK_THERM": therm, "SK_SAMPLES": samples,
@@ -476,6 +483,22 @@ def stage_rows(stage: str) -> list[dict]:
         rows.append(sk_row(stage, -2.0, 48, -8.0, seed, samples=12000, skip=25, therm=2000,
                            init=("slab", 8)))
         return rows
+    if stage == "junc2":
+        # LOCAL: brackets on both sides of the junc rows (Z=-1.05, L=48) and a box-size check.
+        # Z=-1.0: symmetric|lamellar above the sym-uni m_eq -2.584; Z=-1.075: both pairs;
+        # Z=-1.05 at L=64 (n=7).  Fourier-accelerated HMC (exact; benchmark fa71c58).
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        rows = []
+        spec = [(-1.0, 48, 5, "symslab", (-2.50, -2.56), 9101),
+                (-1.075, 48, 5, "symslab", (-2.55, -2.62, -2.70), 9111),
+                (-1.075, 48, 5, "slab", (-2.75, -2.85), 9121),
+                (-1.05, 64, 7, "symslab", (-2.62,), 9131),
+                (-1.05, 64, 7, "slab", (-2.72, -2.8), 9141)]
+        for Z, L, n, init, ms, s0 in spec:
+            for k, m2 in enumerate(ms):
+                rows.append(sk_row(stage, Z, L, m2, s0 + k, samples=4000, skip=25, therm=2000,
+                                   init=(init, n), fa=FA))
+        return rows
     if stage == "junc":
         # LOCAL: the junction.  At Z=-1.0 the symmetric->uniform line (uline_ext L24 m_eq -2.584)
         # meets the uniform<->lamellar brackets (-2.6..-2.7); at Z=-1.1 the lamellar phase still
@@ -655,7 +678,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "uline48")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "uline48")
 
 
 def manifest(stage: str) -> Path:
