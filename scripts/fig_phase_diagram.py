@@ -28,6 +28,8 @@ Symbols
 * symmetric <-> lamellar brackets: L = 48 direct coexistence (half disordered, half lamellar;
   stages slam, slam2; reports/slam/summary.csv, scripts/analyze_slam.py), voted by the
   layers-perpendicular replicas; arrow = open end (lamellar up to the highest m2 tried).
+  Dashed orange: weighted cubic through the large-box data (symlam_fit), not a point-to-point
+  connector.
 * Open circle at the origin: mean-field Lifshitz point (theory lines: fig_theory.py).  Grey band (near the transition only): Z range where the
   renormalized S(k) peak moves to k -> 0 at the transition.
 
@@ -127,6 +129,25 @@ def slam_brackets() -> list[tuple[float, float | None, float | None]]:
     return out
 
 
+def symlam_fit(lam, SL, deg=3):
+    """Weighted cubic through the large-box symmetric <-> lamellar data: L = 48 bracket
+    midpoints (sigma = width/sqrt(12)), the L = 30 umbrella m_eq at Z = -2 and the L = 48
+    ordering onset at Z = -1.1 (-2.45 +- 0.03).  The L = 20 umbrella points are shown but not
+    fitted (single small size).  Checked to pass through every L = 48 bracket."""
+    pts = [(p["Z"], p["m2"], max(p["err"], 0.02)) for p in lam if p["kind"] == "filled"]
+    pts += [(Z, 0.5 * (lo + hi), (hi - lo) / np.sqrt(12)) for Z, lo, hi in SL if lo is not None and hi is not None]
+    pts.append((-1.1, -2.45, 0.03))
+    if len(pts) <= deg + 1:
+        return None
+    Z, m, s = map(np.array, zip(*pts))
+    c = np.polyfit(Z, m, deg, w=1 / s)
+    for Zb, lo, hi in SL:
+        v = np.polyval(c, Zb)
+        if (lo is not None and v < lo - 1e-9) or (hi is not None and v > hi + 1e-9):
+            print(f"WARNING: sym-lam fit {v:.3f} outside bracket at Z={Zb}: ({lo}, {hi})")
+    return c
+
+
 # unbiased L=48 chains: (Z, last fully symmetric m2, first m2 with nucleated order, state)
 NUCLEATION = [(-1.3, -2.30, -2.40, "lamellae"), (Z8, -2.25, -2.35, "lamellae"),
               (-1.1, -2.40, -2.50, "lamellae"), (-1.0, -2.50, -2.60, "slabs")]
@@ -201,10 +222,10 @@ def draw(ax, U, lam, H, inset=False, UL=(), MO=None, SL=()):
     for Z, hi, lo, state in NUCLEATION:
         c = C_MOD if state == "lamellae" else C_UNI
         ax.plot([Z, Z], [lo, hi], "-", lw=2.2, color=c, alpha=0.35, solid_capstyle="butt", zorder=1)
-    zl = [p["Z"] for p in lam] + [-1.1] + [z for z, _ in slmid if all(abs(z - p["Z"]) > 1e-3 for p in lam)]
-    ml = [p["m2"] for p in lam] + [-2.45] + [m for z, m in slmid if all(abs(z - p["Z"]) > 1e-3 for p in lam)]
-    o = np.argsort(zl)
-    ax.plot(np.array(zl)[o], np.array(ml)[o], "--", lw=1.0, color=C_MOD, zorder=2)
+    c = symlam_fit(lam, SL)
+    if c is not None:
+        zz = np.linspace(-3.05, -1.08, 200)
+        ax.plot(zz, np.polyval(c, zz), "--", lw=1.0, color=C_MOD, zorder=2)
     if not inset:
         ax.plot([0], [0], "o", ms=3.5, mfc="white", mec="k", mew=0.8)
 
@@ -265,7 +286,7 @@ def main() -> int:
     from matplotlib.lines import Line2D
     h = [Line2D([], [], marker="o", ls="-", color=C_UNI, ms=3, label="sym–uni, continuous"),
          Line2D([], [], marker="o", ls="-", color=C_UNI, mfc="white", ms=3, label="sym–uni, order open"),
-         Line2D([], [], marker="D", ls="--", color=C_MOD, ms=3, label="sym–lam, 1st order"),
+         Line2D([], [], marker="D", ls="--", color=C_MOD, ms=3, label="sym–lam, 1st order (fit)"),
          Line2D([], [], marker="s", ls="", color=C_UNI, mfc="white", ms=3, label=r"sym–uni, mixed CV ($Z_9$)"),
          Line2D([], [], lw=2.2, color=C_MOD, alpha=0.35, label="ordering onset ($L=48$)"),
          Line2D([], [], marker="_", ls="-", lw=1.4, color=C_MOD, ms=5, label="sym–lam bracket ($L=48$)"),

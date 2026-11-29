@@ -62,7 +62,7 @@ BASE = Path(os.environ.get("LP_HMC_RUNS", ROOT / "runs")) / "cv_umbrella"
 SCRIPT = ROOT / "scripts" / "cv_umbrella.jl"
 SK_SCRIPT = ROOT / "scripts" / "sk_symmetric.jl"
 SCRIPT_OF = {"zeff": SK_SCRIPT, "zeff2": SK_SCRIPT, "ulam": SK_SCRIPT, "ulam2": SK_SCRIPT, "zeff3": SK_SCRIPT, "zeff4": SK_SCRIPT,
-             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT,
+             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT,
              "zeffL": SK_SCRIPT, "ulamL": SK_SCRIPT}          # stages not driven by cv_umbrella.jl
 Z_P8 = -8 * math.sin(math.pi / 8) ** 2           # -1.171573
 Q_P8 = 4 * math.sin(math.pi / 8) ** 2            # 0.585786
@@ -478,6 +478,20 @@ def stage_rows(stage: str) -> list[dict]:
             seed += 1
             rows.append(sk_row(stage, -0.03, 64, m2, seed, samples=8000))
         return rows
+    if stage == "slam3":
+        # LOCAL: narrow the widest symslab brackets (slam/slam2, L=48) at the cubic-fit crossing
+        # (fig_phase_diagram.symlam_fit), and test the Z8 L=20 band-CV point (-2.301) at L=48
+        # (p=8 lamellae are commensurate: n=6).
+        Z8 = -8 * math.sin(math.pi / 8) ** 2
+        grid = {-3.0: (10, (-0.7,)), -2.5: (9, (-1.40,)), -2.25: (9, (-1.68,)), -2.0: (8, (-1.91,)),
+                -1.25: (6, (-2.33,)), -1.1: (6, (-2.45,)), Z8: (6, (-2.30, -2.38))}
+        rows, seed = [], 8800
+        for Z, (n, ms) in grid.items():
+            for m2 in ms:
+                seed += 1
+                rows.append(sk_row(stage, Z, 48, m2, seed, samples=4000, skip=25, therm=2000,
+                                   init=("symslab", n)))
+        return rows
     if stage == "slam2":
         # LOCAL: second symslab pass (slam, L=48: Z=-2.5 line in (-1.45,-1.30), Z=-2 at -1.86,
         # Z=-1.75 near -2.05 (7:1 lamellar), Z=-1.5 in (-2.25,-2.10), Z=-3 lamellar up to -0.8).
@@ -612,7 +626,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "uline48")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "uline48")
 
 
 def manifest(stage: str) -> Path:
