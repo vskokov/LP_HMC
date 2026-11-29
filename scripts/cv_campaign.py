@@ -91,7 +91,9 @@ def ladder(L: int) -> dict:
 
 
 def umbrella_row(stage, Z, q, L, m2, seed, smax=0.5, min_rt=0.3, max_therm=None, samples=4000,
-                 kind="shell", init="umbrella", therm=16000, min_swap=0.2):
+                 kind="shell", init="umbrella", therm=16000, min_swap=0.2, fa=None):
+    """fa: None (plain HMC) or (c, Zfa, floor, eps, nlf) for Fourier-accelerated HMC
+    (CVU_FA; benchmark Z=-1.0 L24: (1, -1, 0.5) adapts to eps ~ 0.12, nlf ~ 13)."""
     suffix = "" if init == "umbrella" else f"_{init}"
     out = BASE / stage / f"Z{tag(round(Z, 4))}" / f"L{L}" / f"m2{tag(m2)}_s{seed}{suffix}"
     row = {"stage": stage, "L": L, "Z": f"{Z:.6f}", "m2": m2, "seed": seed, "out": str(out),
@@ -102,6 +104,9 @@ def umbrella_row(stage, Z, q, L, m2, seed, smax=0.5, min_rt=0.3, max_therm=None,
            "CVU_CHECK_EVERY": 1000, "CVU_SEED": seed, "CVU_OUT": str(out)}
     row.update(hmc(L))
     row.update(ladder(L))
+    if fa is not None:
+        c, zf, fl, eps, nlf = fa
+        row.update({"CVU_FA": f"{c:g},{zf:g},{fl:g}", "CVU_EPS": f"{eps:.4f}", "CVU_NLF": int(nlf)})
     return row
 
 

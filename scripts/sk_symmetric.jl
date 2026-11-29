@@ -143,6 +143,7 @@ function main()
     if isfile(CKPT)
         d = load(CKPT)
         d["m2"] == M2_VALUE && d["L"] == L && d["Z"] == Float64(Z) || error("checkpoint parameter mismatch")
+        get(d, "fa", "") == FA || error("checkpoint sampler mismatch (SK_FA)")
         batch = cpu ? FloatType.(d["fields"]) : CuArray(FloatType.(d["fields"]))
         sweeps, collected, phase = d["sweeps"], d["collected"], d["phase"]
         eps, nlf, acc_all, att_all = Float64.(d["eps"]), d["nlf"], d["acc"], d["att"]
@@ -162,7 +163,7 @@ function main()
     end
     save(ph) = (jldsave(CKPT * ".tmp", true; fields=Array(batch), sweeps=sweeps, collected=collected,
                         phase=ph, eps=eps, nlf=nlf, acc=acc_all, att=att_all, m2=M2_VALUE, L=L,
-                        Z=Float64(Z), seed=SEED);
+                        Z=Float64(Z), seed=SEED, fa=FA);
                 mv(CKPT * ".tmp", CKPT; force=true))
     diag() = Dict("sweeps" => sweeps, "collected" => collected, "phase" => phase, "L" => L,
                   "Z" => Float64(Z), "m2" => M2_VALUE, "replicas" => NR, "init" => INIT, "init_n" => INIT_N,
