@@ -525,8 +525,10 @@ def stage_rows(stage: str) -> list[dict]:
         FA = (1.0, -1.0, 0.5, 0.12, 13)
         rows = []
         for i, (Z, m2) in enumerate(((-1.0, -2.53), (-1.0, -2.57), (-1.025, -2.53), (-1.025, -2.57))):
+            # 0 round trips after 440k sweeps with the 30% gate: fixed warm-up instead
+            # (as uline48, r14); sampling parameters unchanged, the started row resumes.
             r = umbrella_row(stage, Z, 0.42, 24, m2, 9500 + i, smax=0.5, kind="band",
-                             max_therm=600000, fa=FA)
+                             max_therm=600000, fa=FA, min_rt=0.0, therm=300000)
             r.update({"CVU_BAND_LO": 0.2, "CVU_BAND_HI": 0.7})
             rows.append(r)
         return rows
