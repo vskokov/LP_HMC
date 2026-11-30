@@ -15,6 +15,8 @@
 % Drafting aid: remove before submission.
 \newcommand{\pending}[1]{\par\noindent{\color{gray}\small[\emph{Pending:} #1]}\par}
 
+\newcommand{\nm}[1]{\textcolor{red}{[NM: #1]}}
+
 \begin{document}
 
 \title{Fate of the Lifshitz point and competing uniform and lamellar order\\
@@ -210,7 +212,14 @@ surface the inverse propagator takes the form
  \label{eq:moat}
 \end{equation}
 where $r_0$ measures the distance from the mean-field instability toward
-modulated order.
+modulated order.  For $Z<-24$ the would-be moat radius exceeds the edge of the
+Brillouin zone, $-Z/2>12$, and the minimum of Eq.~\eqref{eq:disp} sits at the
+single corner point $\mathbf k=(\pi,\pi,\pi)$, with
+$\varepsilon_{\min}=12Z+144$.  The softest mode is then the staggered field
+$\phi_x\propto(-1)^{x_1+x_2+x_3}$, whose ordering is an Ising transition of
+the staggered magnetization, a lattice artifact with no continuum
+counterpart.  All values of $Z$ studied here satisfy $Z\ge-4$, far from this
+regime.
 
 \paragraph*{Bare and renormalized couplings.}
 The statements above concern the \emph{bare} dispersion, i.e., the quadratic
@@ -250,10 +259,7 @@ uniform phase only for $Z\ge0$.  Already in the Hartree approximation the
 junction of the ordering lines moves to $Z\simeq-0.81$
 [Eq.~\eqref{eq:hartree-meet}], and in the simulations a direct
 symmetric--uniform transition persists down to $Z\approx-0.95$
-(Sec.~\ref{sec:results}).  Statements such as ``$Z<0$ gives a moat'' should
-therefore be read as statements about the bare theory; the boundaries in the
-interacting theory are determined in Secs.~\ref{sec:fluct}
-and~\ref{sec:results}.
+(Sec.~\ref{sec:results}).  
 
 \paragraph*{Commensurate lattices.}
 In a finite periodic box only the discrete momenta $k_\mu=2\pi n_\mu/L$, with
@@ -889,7 +895,8 @@ relative free energies of the windows are obtained with the weighted
 histogram analysis method (WHAM)~\cite{Kumar1992}, which determines them
 self-consistently from the overlap of the histograms of neighboring windows.
 Runs at different $m^2$ are then combined with the multistate Bennett
-acceptance ratio (MBAR) estimator~\cite{Shirts2008,Ferrenberg1989}.  Since
+acceptance ratio (MBAR) estimator~\cite{Shirts2008,Ferrenberg1989}
+(Appendix~\ref{app:reweight}).  Since
 $m^2$ couples to $Q=\sum_x\phi_x^2$, with $\partial H/\partial m^2=Q/2$, a
 configuration sampled at one $m^2$ can be reweighted to a nearby value
 $m'^2$ with the factor $e^{-(m'^2-m^2)Q/2}$.  All observables and
@@ -942,7 +949,7 @@ smallest momenta of the box ($\khat_*\simeq0.04$) close to the transition,
 and $1/S$ becomes nearly flat at small $k$ [Fig.~\ref{fig:sk}(b)].  At
 $Z=-1.05$ ($L=64$) the peak is at $\khat_*=0.15$ for $m^2=-2.63$, at the
 second-smallest box momentum ($0.086$) for $-2.66$ and $-2.68$, and at $k=0$
-for $-2.70$, the equal-weight mass of the symmetric--uniform transition at
+for $-2.70$, the equal-height mass of the symmetric--uniform transition at
 this $Z$; none of the replicas orders.  The same
 happens at $Z=-0.6$ and $-0.4$, where the peak moves from
 $\khat_*\simeq0.25$ and $0.18$ far from the transition to $k=0$ at it.  A
@@ -1100,7 +1107,8 @@ We locate the symmetric--uniform transition with umbrella sampling in
 $M^2$ combined with reweighting in $m^2$, which gives $P(M)$, $\Ufour$ and
 $\chi$ as continuous functions of $m^2$ for each $L$, with ordered and
 disordered starts analyzed separately as a check of equilibration.
-Table~\ref{tab:uline} summarizes the finite-size behavior along the line.
+Table~\ref{tab:uline} and Fig.~\ref{fig:binder} summarize the finite-size
+behavior along the line.
 
 For $Z\ge1$ the transition is 3D Ising.  The cumulant curves of successive
 sizes cross at $\Ufour=0.39$--$0.48$, drifting up toward the Ising value
@@ -1124,6 +1132,22 @@ $\xi_Z\sim|Z_\eff|^{-1/2}$, which exceeds our boxes near the line.  The
 exponents of Table~\ref{tab:fss} therefore cannot by themselves separate a
 first-order transition ($\chi_{\max}\propto L^3$) from this crossover; the
 barrier can.
+
+\begin{figure*}[t]
+ \includegraphics[width=\textwidth]{figures/binder}
+ \caption{Binder cumulant along the symmetric--uniform line.  (a) $\Ufour$
+ versus $m^2$ at $Z=1$ for $L=8$--$24$: the curves cross near the 3D Ising
+ value (dotted).  (b) The same at $Z=-0.9$, $L=12$--$32$: deep negative minima
+ at small $L$, which become shallower with $L$, and crossings well above the
+ Ising value (inset).  Shaded bands: bootstrap errors.  (c) Crossing value
+ $\Ufour^*$ versus $Z$ for all pairs of successive sizes (open) and the two
+ largest sizes (filled), with the 3D Ising, mean-field tricritical and
+ ordered-phase values.  (d) Effective exponents from the two largest sizes:
+ $y_\eff$ from the slopes at the crossing and $\gamma/\nu|_\eff$ from
+ $\chi_{\max}$, compared with the Ising values and the first-order value
+ $3$.}
+ \label{fig:binder}
+\end{figure*}
 
 \begin{table}[t]
 \caption{Symmetric--uniform transition.  $m^2_*$ and $\Ufour^*$: crossing of
@@ -1151,7 +1175,7 @@ $-0.95$ & $(24,32)$ & $-2.488$ & $0.538$ & $2.44$ & $2.90$\\
 \end{ruledtabular}
 \end{table}
 
-Table~\ref{tab:barrier} and Fig.~\ref{fig:barriers} give the equal-weight barrier for $Z\le-0.6$.  At
+Table~\ref{tab:barrier} and Fig.~\ref{fig:barriers} give the equal-height barrier for $Z\le-0.6$.  At
 small $L$ the distribution $P(M)$ has three peaks for all $Z\le-0.8$, and
 the cumulant minimum is strongly negative ($\Ufour^{\min}=-1.5$ to $-4.9$ at
 $L=12$).  This structure weakens with $L$: between $L=12$ and $20$ the
@@ -1165,7 +1189,9 @@ the barrier would grow as $L^2$.  Up to $L=32$ we see neither, which means
 that the correlation length at the transition is comparable to or larger
 than our largest boxes.  At $Z=-1.0$ and $-1.05$ the barrier at $L=24$ is
 $4.9$ and $6.1\,T$, and the cumulant minimum at $Z=-1.05$ is $-3.6$,
-compared with $-0.5$ at $Z=-1.0$.  Ordered and disordered starts agree on
+compared with $-0.5$ at $Z=-1.0$.  The point $Z=-1.05$ lies beyond the junction
+(Sec.~\ref{sec:junction}): there the disordered peak of $P(|M|)$ contains the
+lamellar phase, and the transition seen in $M^2$ is uniform--lamellar.  Ordered and disordered starts agree on
 the position of $\chi_{\max}$ to within $0.004$ in $m^2$ at every $Z$ and $L$
 (within $0.0013$ for $L\ge24$).
 \pending{$L=40$ and $48$ at $Z=-0.9$, $-0.95$, $-1.0$ and $L=32$ at
@@ -1174,19 +1200,19 @@ tricritical point.}
 
 \begin{figure*}[t]
  \includegraphics[width=\textwidth]{figures/barriers}
- \caption{(a) Equal-weight barrier versus $L$.  Symmetric--uniform transition
+ \caption{(a) Equal-height barrier versus $L$.  Symmetric--uniform transition
  (barrier between the disordered and ordered peaks of $P(|M|)$, $M^2$
  umbrella) for $-1.05\le Z\le-0.6$, and symmetric--lamellar transition at
  $Z=-2$ (shell-power umbrella), with the first-order law $\Delta F\propto
  L^2$ through the $L=30$ point (dotted).  (b) $-\ln P(|M|)$ at the
- equal-weight mass for $Z=-0.95$, $L=12$--$32$; the three-peak structure
+ equal-height mass for $Z=-0.95$, $L=12$--$32$; the three-peak structure
  of the small boxes flattens and the barrier saturates near $4\,T$ while the
  ordered peak stays at $|M|\approx0.68$.}
  \label{fig:barriers}
 \end{figure*}
 
 \begin{table}[t]
-\caption{Equal-weight barrier $\Delta F/T$ between the disordered and
+\caption{Equal-height barrier $\Delta F/T$ between the disordered and
 ordered peaks of $P(|M|)$ at the symmetric--uniform transition.}
 \label{tab:barrier}
 \begin{ruledtabular}
@@ -1209,33 +1235,45 @@ At $Z=-2$ the shell-power umbrella ($p=6$ lamellae, commensurate with
 $L=12$, $18$, $24$, $30$) shows two peaks of $P(P_*)$, one at $P_*\approx0.01$
 (symmetric) and one at $P_*\approx0.31$ (lamellar), separated by a barrier
 that grows rapidly with the volume: $\Delta F/T=1.16(5)$, $5.18(10)$,
-$11.84(13)$ and $19.32(11)$ for $L=12$, $18$, $24$ and $30$.  The ratio
-$\Delta F/L^2$ approaches a constant, $0.0206$ and $0.0215$ at $L=24$ and
+$11.92(13)$ and $20.08(10)$ for $L=12$, $18$, $24$ and $30$.  The ratio
+$\Delta F/L^2$ approaches a constant, $0.0207$ and $0.0223$ at $L=24$ and
 $30$, as expected for two interfaces of tension $\sigma\approx0.011\,T$ per
-unit area.  The equal-weight mass converges quickly, $m^2_{\rm eq}=-1.7298(32)$,
-$-1.8368(14)$, $-1.8584(7)$ and $-1.8608(4)$, and the jump of
+unit area.  The equal-height mass converges quickly, $m^2_{\rm eq}=-1.7298(32)$,
+$-1.8369(14)$, $-1.8588(7)$ and $-1.8629(3)$, and the jump of
 $\langle\phi^2\rangle$ between the phases approaches
-$\Delta Q/V=0.0427(1)$.  The symmetric--lamellar transition is therefore
+$\Delta Q/V=0.0429(1)$ (Fig.~\ref{fig:symlam}).  The symmetric--lamellar transition is therefore
 first order, as predicted by the Brazovskii mechanism
 (Sec.~\ref{sec:braz}), with a barrier that is large already at moderate $L$.
 \pending{$L=36$ at $Z=-2$ (running).}
 
+\begin{figure}[t]
+ \includegraphics[width=\columnwidth]{figures/symlam_profiles}
+ \caption{Symmetric--lamellar coexistence at $Z=-2$ (shell-power umbrella,
+ $p=6$).  (a) $-\ln P(P_*)$ at the equal-height mass of each size; the
+ symmetric peak sits near $P_*\approx0.01$, the lamellar one near $0.31$.
+ (b) Barrier per area, $\Delta F/L^2$, approaching a constant, as expected
+ for two flat interfaces.}
+ \label{fig:symlam}
+\end{figure}
+
 Umbrella sampling in the shell power requires the lamellar wavevector to be
 commensurate with the lattice, and a fixed shell can lock the system into a
 period that differs from the renormalized one (Sec.~\ref{sec:sk}): at $Z_8$
-the fixed shell $\hat k^2=0.586$ gives $m^2_{\rm eq}=-2.65$ at $L=16$,
-whereas the peak of $S(k)$ at the transition sits at $\hat k^2\approx0.45$.
+the fixed shell $\hat k^2=0.586$ puts the susceptibility maximum at
+$m^2\approx-2.68$ ($L=16$), far below the band-coordinate and
+direct-coexistence values given next, because the peak
+of $S(k)$ at the transition sits at $\hat k^2\approx0.45$, not on that shell.
 A band of shells removes the constraint and gives $m^2_{\rm eq}=-2.301(6)$
 at $Z_8$ and $-2.342$ at $Z=-1.3$ ($L=20$), with barriers below $0.4\,T$ at
 this size.  To map the line over a wide range of $Z$ we therefore use
 direct coexistence, as for the uniform--lamellar boundary: an $L=48$ box
 starts half disordered and half lamellar, with the wave number closest to
 the moat, and plain HMC decides which phase grows.  The brackets are
-$-0.8<m^2<-0.6$ at $Z=-3$, $(-1.45,-1.30)$ at $-2.5$, $(-1.75,-1.62)$ at
-$-2.25$, $(-1.97,-1.86)$ at $-2$, $(-2.05,-2.00)$ at $-1.75$, $(-2.25,-2.20)$ at
-$-1.5$ and $(-2.40,-2.25)$ at $-1.25$; at $Z=-1.1$ lamellae win at
-$m^2=-2.5$, while unbiased $L=48$ chains stay symmetric at $-2.40$.  At $Z=-2$
-the bracket contains the umbrella value $-1.861$, which validates the
+$-0.80<m^2<-0.70$ at $Z=-3$, $(-1.45,-1.40)$ at $-2.5$, $(-1.75,-1.68)$ at
+$-2.25$, $(-1.91,-1.86)$ at $-2$, $(-2.05,-2.00)$ at $-1.75$, $(-2.25,-2.20)$ at
+$-1.5$, $(-2.40,-2.33)$ at $-1.25$, $(-2.38,-2.30)$ at $Z_8$ and $(-2.45,-2.40)$ at $-1.1$, where the
+upper end comes from unbiased $L=48$ chains that stay symmetric at $-2.40$.  At $Z=-2$
+the bracket contains the umbrella value $-1.863$, which validates the
 method.  The line is shown in Fig.~\ref{fig:pd-prelim}, with a smooth fit
 through the large-box data.
 
@@ -1250,16 +1288,40 @@ from the mean-field line $m^2=Z^2/4$.
 
 \subsection{Rank and long-range order of the modulated phase}
 \label{sec:lro}
-The rank of the order follows from the orientation tensor of the shell
-power, $A_{ij}=\sum_{\pm\vec k}P_{\vec k}\,\hat k_i\hat k_j/\sum P_{\vec k}$,
-whose normalized eigenvalues give $d_\eff=1/\mathrm{tr}A^2$: $1$ for
-lamellae, $2$ for a square and $3$ for a cubic pattern.  It is recorded for
-every sample of the shell and band umbrellas, so it can be read off inside
-the ordered peak at coexistence without any constraint on the rank.  At
+The rank of the order follows from an orientation tensor built from the
+power in the modes that define the umbrella coordinate: the selected shell
+for the shell coordinate, all modes $\vec k\neq0$ in the band for the band
+coordinate.  Since $\phi$ is real, $|\tilde\phi_{-\vec k}|=|\tilde\phi_{\vec k}|$,
+and we group the modes into conjugate pairs $\pm\vec k$.  For a single
+configuration we define
+\begin{equation}
+ A_{ij}[\phi]=\frac{\sum_{\pm\vec k}P_{\pm\vec k}\,e_i(\vec k)\,e_j(\vec k)}
+ {\sum_{\pm\vec k}P_{\pm\vec k}},\qquad
+ P_{\pm\vec k}=|\tilde\phi_{\vec k}|^2+|\tilde\phi_{-\vec k}|^2,
+ \label{eq:orientation}
+\end{equation}
+where $\vec e(\vec k)$ is the unit vector along the lattice momentum, with
+components proportional to $2\sin(k_\mu/2)$, whose squared length is $\khat$.
+The power is used as it is, without subtracting a background.  Since $\vec e$
+is a unit vector, $\mathrm{tr}A=1$, and the eigenvalues $\lambda_a$ of $A$
+define the effective dimension of the pattern,
+$d_\eff=1/\mathrm{tr}A^2=1/\sum_a\lambda_a^2$.  It equals $1$ when one pair
+carries all the power (lamellae), $2$ for two orthogonal pairs of equal
+weight (a square pattern) and $3$ for three (a cubic pattern, or power
+spread evenly over the shell, as in the symmetric phase).  We evaluate
+$d_\eff$ for every configuration and only then average.  Averaging $A$ over
+configurations first would hide the rank, because lamellae in different windows and
+replicas, and at different times, point along different but equivalent
+lattice directions.  The
+values quoted below are averages over the ordered peak, i.e., over
+configurations beyond the free-energy barrier in the coordinate, reweighted
+to the equal-height mass; since the tensor is recorded for every sample of
+the shell and band umbrellas, no constraint on the rank enters.  At
 $Z=-2$ the ordered peak has $d_\eff-1=0.046$, $0.006$, $0.002$ and $0.001$
-for $L=12$, $18$, $24$ and $30$, and none of the $3.4\times10^6$
+for $L=12$, $18$, $24$ and $30$ [Fig.~\ref{fig:lamorder}(b)], and none of the $3.4\times10^6$
 samples beyond the free-energy barrier at $L\ge18$ has $d_\eff>1.5$.  At
-$Z_8$ the ordered peak has $d_\eff=1.005$ ($L=16$) and $1.002$ ($L=24$).
+$Z_8$ the lamellar peak of the fixed-shell umbrella ($P_*>0.25$) has
+$d_\eff=1.008$ ($L=16$) and $1.002$ ($L=24$).
 The band coordinate at $Z=-1.3$ and $Z_8$ ($L=20$, off-commensurate) gives
 $d_\eff\simeq1.06$--$1.15$ in the ordered peak, the excess coming from
 power spread over neighbouring shells, with fewer than $4\%$ of samples
@@ -1274,10 +1336,27 @@ starts at $(Z,m^2)=(-2,-3)$ for $L=12$--$36$ and at $(-4,0)$ for
 $L=12$--$40$, with independent replicas.  At $Z=-2$ the shell power is
 flat in $L$: a fit $P_*\propto L^{-\eta_\eff}$ gives
 $\eta_\eff=0.0003(2)$, two orders of magnitude below the harmonic smectic
-estimate $\eta\simeq0.030$ of Eq.~\eqref{eq:caille}.  At $Z=-4$ several
-replicas are trapped in configurations with phase-slip defects, which are
-long-lived at this large amplitude; the defect-free replicas give
-$\eta_\eff=0.0002(2)$, compared with $0.021$.
+estimate $\eta\simeq0.030$ of Eq.~\eqref{eq:caille}
+[Fig.~\ref{fig:lamorder}(a)].  At $Z=-4$ the shell power agrees between the
+replicas at each $L$ but changes non-monotonically with $L$, between $0.61$
+and $0.81$.  At this large amplitude each box keeps the layer arrangement it
+reaches during equilibration, presumably with a different number of phase
+slips, and these arrangements do not anneal on our time scales, so $P_*$
+cannot be fitted versus $L$ there.  The rank measure is not affected: $d_\eff-1$
+falls from $8\times10^{-3}$ at $L=12$ to $3\times10^{-5}$ at $L=40$
+[Fig.~\ref{fig:lamorder}(b)].
+
+\begin{figure*}[t]
+ \includegraphics[width=\textwidth]{figures/lamellar_order}
+ \caption{Order of the lamellar phase.  (a) Shell power $P_*$ versus $L$ in
+ unbiased runs from lamellar starts at $(Z,m^2)=(-2,-3)$, normalized to
+ $L=12$ (four replicas per size; errors smaller than the symbols), compared
+ with the harmonic-smectic decay $L^{-\eta}$, $\eta=0.030$
+ [Eq.~\eqref{eq:caille}].  (b) Rank: $d_\eff-1$ versus $L$ in the ordered
+ peak of the shell umbrella at coexistence ($Z=-2$, reweighted to
+ $m^2_{\rm eq}$) and deep in the lamellar phase at $Z=-2$ and $-4$.}
+ \label{fig:lamorder}
+\end{figure*}
 
 The layer displacements themselves show why.  For each column along the
 modulation axis we compute the local layer phase
@@ -1330,44 +1409,71 @@ A first map of this boundary comes from direct-coexistence runs.  Each
 $L=48$ box starts half uniform and half lamellar, and we record which phase
 invades the other under plain HMC.  Boxes with the layers parallel to the
 interface stay pinned on our time scales; those with perpendicular layers
-are driven to a single phase, which decides the bracket.  The resulting brackets
+are driven to a single phase, which decides the bracket
+(Fig.~\ref{fig:coex}).  The resulting brackets
 (Fig.~\ref{fig:pd-prelim}) are $-2.9<m^2<-2.8$ at $Z=-1.1$,
-$-3.6<m^2<-3.4$ at $Z=-1.3$, $-4.45<m^2<-4.15$ at $Z=-1.45$ and
-$-6.0<m^2<-5.5$ at $Z=-1.6$; at $Z=-1.5$ the uniform phase still wins at
-$m^2=-4.7$.  At $Z=-2.0$ lamellae invade down to $m^2=-7.0$; at $-8.0$ the
+$(-3.2,-3.05)$ at $-1.2$, $(-3.5,-3.4)$ at $-1.3$, $(-4.0,-3.85)$ at $-1.375$,
+$(-4.45,-4.15)$ at $-1.45$, $(-4.7,-4.5)$ at $-1.5$, $(-5.25,-5.0)$ at $-1.55$
+and $(-6.0,-5.5)$ at $Z=-1.6$.  At $Z=-2.0$ lamellae invade down to $m^2=-7.0$; at $-8.0$ the
 perpendicular boxes drift toward the lamellar state but do not finish
 within the run.  The boundary therefore steepens quickly, as the lattice
 mean-field line does, which diverges as $Z\to-2^+$, but it lies well below
 it ($1.3$ lower at $Z=-1.1$, $1.0$ at $Z=-1.45$ and $0.7$ at $Z=-1.6$).
-$L=64$ boxes at $Z=-1.0$, $-1.1$, $-1.3$ and
-$-1.45$ give the same winners as $L=48$.
+$L=64$ boxes at $Z=-1.0$, $-1.05$, $-1.1$, $-1.3$, $-1.45$ and $-1.6$ give
+the same winners as $L=48$.
 Direct coexistence decides the boundary without a reference free energy:
 the winning phase is the stable one, and the brackets agree at $L=48$ and
 $64$, so we do not pursue thermodynamic integration.
 
+\begin{figure*}[t]
+ \includegraphics[width=\textwidth]{figures/coexistence}
+ \caption{Direct coexistence in $L=48$ boxes: the field in the plane
+ $z=1$, with the layers perpendicular to the interfaces at $x=24$ and
+ (periodically) $x=0$.  Top, $Z=-2$: (a) start, half disordered and half
+ lamellar; (b) end of the run at $m^2=-1.97$, lamellae have invaded; (c) at
+ $m^2=-1.75$ the symmetric phase has invaded.  Bottom, $Z=-1.45$: (d) start,
+ half uniform and half lamellar; (e) $m^2=-4.15$, lamellae invade; (f)
+ $m^2=-4.45$, the uniform phase invades (small minority droplets remain).
+ Starts are shown with fresh noise.}
+ \label{fig:coex}
+\end{figure*}
+
 \subsection{Junction of the three lines}
 \label{sec:junction}
 The three lines approach each other between $Z=-1.1$ and $-1.0$
-(Fig.~\ref{fig:pd-prelim}b).  At $Z=-1.1$ the lamellar phase still
-separates the other two: lowering $m^2$ at fixed $Z$ takes the system from
-the symmetric phase into lamellae between $m^2=-2.40$ and $-2.50$, and from
-lamellae into the uniform phase between $-2.80$ and $-2.90$, a lamellar
-window of width $\approx0.4$.  In none of the symmetric--lamellar boxes at
-this $Z$ does uniform order appear ($\langle M^2\rangle\lesssim2\times10^{-4}$).
-At $Z=-1.0$ the window has closed or nearly closed: the symmetric--uniform
-transition is at $m^2_{\rm eq}=-2.584$ ($L=24$), while in uniform--lamellar
-boxes both phases win in some replicas at $m^2=-2.60$ and the uniform phase
-wins at $-2.70$ and below.  At $Z_9=-0.936$ the mixed coordinate
-$s=M^2-2P_*$ ($L=18$) finds a direct symmetric--uniform transition at
-$m^2_{\rm eq}=-2.449(2)$ with a barrier of $5.1\,T$ and no lamellar minimum
-for $-2.8\le m^2\le-2.2$.  The junction therefore lies at
-$Z_J\approx-1.05\pm0.05$, $m^2_J\approx-2.6$ to $-2.7$, just beyond the
-point where the moat of the renormalized dispersion closes at the
-transition (grey band in Fig.~\ref{fig:pd-prelim}).
-\pending{Direct coexistence at $Z=-1.05$ (running): position of $Z_J$.
-Order of the symmetric--uniform transition at $Z_J$ from the $L\ge32$
-barriers, which decides between the critical endpoint and the
-triple point of Fig.~\ref{fig:scenarios}.}
+(Fig.~\ref{fig:pd-prelim}b).  We locate their junction with direct
+coexistence in $L=48$ and $64$ boxes, counting only boxes with the layers
+perpendicular to the interfaces (Sec.~\ref{sec:ulam}).  At $Z=-1.1$ the
+lamellar phase separates the other two: the symmetric phase gives way to
+lamellae between $m^2=-2.40$ and $-2.45$, and lamellae give way to uniform
+order between $-2.80$ and $-2.90$.  The window narrows but is still open at
+$Z=-1.075$ and $-1.05$.  There lamellae invade the symmetric phase at
+$m^2=-2.55$, $-2.62$ and $-2.70$ ($Z=-1.075$) and at $-2.55$ and $-2.62$
+($Z=-1.05$, both $L=48$ and $64$), and they win against the uniform phase down
+to $-2.75$ ($Z=-1.075$) and $-2.66$ ($Z=-1.05$), while the uniform phase wins
+at $-2.85$ and $-2.72$, respectively.  On the symmetric side the window at $Z=-1.075$ opens between
+$m^2=-2.35$, where the symmetric phase wins, and $-2.40$; at $Z=-1.05$ and
+$-1.025$ boxes between $-2.38$ and $-2.46$ do not resolve.  At $Z=-1.025$ lamellae still win against the
+symmetric phase at $-2.50$ and $-2.56$ and against the uniform phase at
+$-2.60$, while the uniform phase wins at $-2.66$.  In none of these boxes does uniform
+order appear in the symmetric--lamellar runs ($\langle M^2\rangle\lesssim
+2\times10^{-4}$).  The $M^2$ umbrella at $Z=-1.05$ places its equal-height
+mass at $-2.700$ ($L=24$), on the uniform--lamellar boundary: the $M^2$
+coordinate does not distinguish lamellae from the symmetric phase, so there
+it measures the uniform phase against whichever of the two is stable.  At
+$Z=-1.0$ the uniform phase already wins against lamellae at $m^2=-2.60$,
+just below the symmetric--uniform transition at $-2.584$, and
+symmetric--lamellar boxes at $-2.50$ and $-2.56$ do not resolve on our time
+scale.  At $Z_9=-0.936$ the mixed coordinate $s=M^2-2P_*$ ($L=18$) finds a
+direct symmetric--uniform transition at $m^2_{\rm eq}=-2.449(2)$ with a
+barrier of $5.1\,T$ and no lamellar minimum for $-2.8\le m^2\le-2.2$.  The
+junction therefore lies at $-1.025<Z_J<-1.0$ and $m^2_J\approx-2.6$,
+where the moat of the renormalized dispersion closes at the transition
+(Sec.~\ref{sec:sk}).
+\pending{Band-coordinate umbrella at $Z=-1.0$ and $-1.025$ (running): is there
+a lamellar minimum on the symmetric side of the junction?  Order of the symmetric--uniform
+transition next to $Z_J$ from the $L\ge32$ barriers, which decides between
+the critical endpoint and the triple point of Fig.~\ref{fig:scenarios}.}
 
 %======================================================================
 \section{Discussion}
@@ -1379,9 +1485,9 @@ Figure~\ref{fig:pd-prelim} collects the lattice results available so far.
  in (a).  Blue: symmetric--uniform transition (maximum of $\chi$ at the
  largest $L$ with an interior maximum).  Filled where the transition is
  continuous; open where its order is still being determined
- (Sec.~\ref{sec:lp}); square: equal-weight mass of the mixed-coordinate
+ (Sec.~\ref{sec:lp}); square: equal-height mass of the mixed-coordinate
  umbrella at $Z_9$, $L=18$.  Orange diamonds: symmetric--lamellar
- transition (equal-weight mass of the shell and band umbrellas; first
+ transition (equal-height mass of the shell and band umbrellas; first
  order at $Z=-2$, open where only one size is available).  Light orange
  bars: range in which unbiased $L=48$ chains leave the (metastable)
  symmetric phase; grey band: range of $Z$ in which the peak of $S(k)$
@@ -1398,7 +1504,7 @@ The comparison with the analytic treatments of Sec.~\ref{sec:fluct} can be
 summarized by the position of the point where the three phases meet.  In
 mean field it is the Lifshitz point $(Z,m^2)=(0,0)$; in the Hartree
 approximation a triple point at $(-0.81,-1.63)$, Eq.~\eqref{eq:hartree-meet};
-in the simulations $Z_J\approx-1.05$, $m^2_J\approx-2.65$.  Fluctuations
+in the simulations $-1.025<Z_J<-1.0$, $m^2_J\approx-2.6$.  Fluctuations
 therefore move the junction to negative $Z$ and lower $m^2$, in the direction
 predicted by the Hartree approximation but about twice as far.  The Hartree
 treatment also misses a qualitative feature.  With a momentum-independent
@@ -1483,6 +1589,72 @@ The bending term comes from the second derivative of the phase.  From
 the square of the second term averages to $\frac{A^2\qs^2}{2}(\nabla^2u)^2$.
 The coefficient of $\frac12(\nabla_\perp^2u)^2$ is therefore $K=A^2\qs^2/2$.
 
+\section{Reweighting: WHAM and MBAR}
+\label{app:reweight}
+This appendix summarizes the two reweighting methods of
+Sec.~\ref{sec:methods}; details are in Refs.~\cite{Kumar1992,Shirts2008,
+Ferrenberg1989}.  We set $T=1$.
+
+\paragraph*{Biased windows.}  Window $j$ ($j=1,\dots,K$) of an umbrella run
+samples the field with the bias $U_j(s)=\frac{\kappa_j}{2}(s-s_j)^2$ added to
+$H$, so its distribution of the coordinate is
+\begin{equation}
+ p_j(s)=P(s)\,e^{-U_j(s)+f_j},\qquad e^{-f_j}=\int ds\,P(s)\,e^{-U_j(s)},
+\end{equation}
+where $P(s)$ is the unbiased distribution we want and $f_j$ is the
+(unknown) free energy of window $j$.  A single window therefore gives
+$P(s)\propto e^{U_j(s)}p_j(s)$, but only where it has samples, i.e., near
+$s_j$, and only up to the constant $f_j$.
+
+\paragraph*{WHAM.}  The weighted histogram analysis method combines the
+windows into one estimate of $P(s)$.  Let $H_j(s)$ count the samples of
+window $j$ that fall in the bin at $s$, out of $N_j$ in total, so that
+$H_j(s)/N_j$ estimates $p_j(s)\,\Delta s$.  The combination with the smallest
+statistical error is
+\begin{equation}
+ P(s)=\frac{\sum_j H_j(s)}{\sum_j N_j\,e^{f_j-U_j(s)}},\qquad
+ e^{-f_j}=\sum_s P(s)\,e^{-U_j(s)} .
+ \label{eq:wham}
+\end{equation}
+Here $P(s)$ is the probability per bin; adding the same
+constant to all $f_j$ leaves Eq.~\eqref{eq:wham} unchanged, so its
+normalization is free and fixed by $\sum_sP(s)=1$.  Only ratios such as
+$P_{\max}/P_{\min}$ enter the results.  The two equations are solved together by iteration: guess the $f_j$, compute
+$P(s)$, recompute the $f_j$, and repeat until they stop changing.  Each
+window contributes most where it samples most, and the $f_j$ are fixed by
+the overlap of neighboring histograms, which is why the windows must overlap.
+The barrier $\Delta F$ and the distributions of Sec.~\ref{sec:results} follow
+from $-\ln P(s)$.
+
+\paragraph*{MBAR.}  The multistate Bennett acceptance ratio estimator is the
+same idea without histograms and for arbitrary states.  Every stored sample
+$x_n$, pooled over all windows and all runs, can be assigned its reduced
+energy $u_a(x_n)$ in any state $a$.  For us states differ only in the bias and
+in $m^2$, so $u_a(x)=\frac12 m_a^2\,Q(x)+U_a(s(x))$ up to terms common to all
+states, and only $Q$ and $s$ of each sample are needed.  The free energies of
+the simulated states solve
+\begin{equation}
+ f_a=-\ln\sum_n\frac{e^{-u_a(x_n)}}{\sum_b N_b\,e^{f_b-u_b(x_n)}},
+ \label{eq:mbar}
+\end{equation}
+the binless analog of Eq.~\eqref{eq:wham}.  Once they are known, the average
+of any observable in any target state $t$, simulated or not, is a weighted
+sum over all samples,
+\begin{equation}
+ \langle O\rangle_t=\sum_n W_n(t)\,O(x_n),
+\end{equation}
+with normalized weights, $\sum_nW_n(t)=1$,
+\begin{equation}
+ W_n(t)\propto\frac{e^{-u_t(x_n)}}{\sum_b N_b\,e^{f_b-u_b(x_n)}} .
+\end{equation}
+Choosing $t$ as the unbiased system at a mass $m'^2$ gives $\langle O\rangle$,
+$P(s)$, $\Ufour$ or $\chi$ as continuous functions of $m'^2$; this is the
+multiple-histogram method of Ferrenberg and Swendsen~\cite{Ferrenberg1989}
+without binning.  The estimate is reliable only where the samples overlap
+with the target state, which we monitor with the effective number of
+samples $N_\eff=\bigl(\sum_nW_n\bigr)^2/\sum_nW_n^2$; masses with small
+$N_\eff$ are discarded.
+
 \section{Cross-checks}
 \label{app:checks}
 Besides the unit tests of the integrator and of the replica exchange
@@ -1492,9 +1664,9 @@ and GPU type gives $m^2_{\rm eq}=-1.7280(40)$ against $-1.7297(39)$, barrier
 $1.114(55)$ against $1.261(56)\,T$ ($1.9\sigma$) and latent
 $\Delta Q/V=0.0288(6)$ against $0.0297(4)$.  (ii) Two independent sets of
 $M^2$-umbrella runs at $Z=-1.0$, $L=24$, with different seeds, ladders and
-run lengths, give the same equal-weight mass ($-2.584$) and barrier
+run lengths, give the same equal-height mass ($-2.584$) and barrier
 ($4.85\,T$).  (iii) At $Z=-2$ the direct-coexistence bracket
-$(-1.97,-1.86)$ at $L=48$ contains the umbrella value $-1.8608(4)$ at
+$(-1.91,-1.86)$ at $L=48$ contains the umbrella value $-1.8629(3)$ at
 $L=30$.  (iv) Uniform--lamellar brackets at $L=48$ and $64$ have the same
 winners at $Z=-1.0$, $-1.1$, $-1.3$, $-1.45$ and $-1.6$.  (v) For every
 $M^2$-umbrella point the ordered and disordered starts give the position of
@@ -1504,8 +1676,7 @@ $\chi_{\max}$ to within $0.004$ in $m^2$.
 \label{app:hartree}
 
 This Appendix gives everything needed to reproduce Fig.~\ref{fig:theory}
-and Eq.~\eqref{eq:hartree-meet}.  Our implementation is the script
-\texttt{scripts/hartree\_lattice.py}.
+and Eq.~\eqref{eq:hartree-meet}.  
 
 \paragraph*{Variational functional.}
 We decompose the field into a condensate and fluctuations,

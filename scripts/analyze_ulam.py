@@ -39,7 +39,9 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     reps, runs = [], []
     for obs in sorted([*RUNS.glob("ulam/Z*/L*/*/obs.csv"), *RUNS.glob("ulam2/Z*/L*/*/obs.csv"),
-                         *RUNS.glob("ulam3/Z*/L*/*/obs.csv"), *RUNS.glob("ulam4/Z*/L*/*/obs.csv"), *RUNS.glob("ulam5/Z*/L*/*/obs.csv"), *RUNS.glob("ulam6/Z*/L*/*/obs.csv"), *RUNS.glob("ulamL/Z*/L*/*/obs.csv"), *RUNS.glob("junc/Z*/L*/*_s900[4-9]/obs.csv")]):
+                         *RUNS.glob("ulam3/Z*/L*/*/obs.csv"), *RUNS.glob("ulam4/Z*/L*/*/obs.csv"), *RUNS.glob("ulam5/Z*/L*/*/obs.csv"), *RUNS.glob("ulam6/Z*/L*/*/obs.csv"), *RUNS.glob("ulam7/Z*/L*/*/obs.csv"), *RUNS.glob("ulamL/Z*/L*/*/obs.csv"), *[o for o in RUNS.glob("junc*/Z*/L*/*/obs.csv")
+                            if (o.parent / "diagnostics.json").is_file()
+                            and json.loads((o.parent / "diagnostics.json").read_text()).get("init") == "slab"]]):
         run = obs.parent
         d = pd.read_csv(obs, comment="#")
         if d.empty:

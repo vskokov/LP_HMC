@@ -189,6 +189,13 @@ def job_script(*, label: str, env: dict, command: list[str], workdir: Path,
         f"COUNT={shlex.quote(str(sdir / 'continuations'))}",
         f"MAXC={int(cfg['max_continuations'])}",
         '[[ -f "$DONE" ]] && { echo "already complete"; exit 0; }',
+        # One chain per run directory: a preempted-and-requeued job and a continuation that
+        # was already submitted must never run on the same checkpoint at the same time.
+        f"exec 9>{shlex.quote(str(sdir / 'chain.lock'))}",
+        # exit only on a real conflict (code 200); if the filesystem cannot lock, carry on
+        'flock -n -E 200 9; lk=$?',
+        'if [[ $lk -eq 200 ]]; then echo "another job of this chain holds the lock; exiting"; exit 0; fi',
+        '[[ $lk -ne 0 ]] && echo "warning: chain lock unavailable (flock rc=$lk); continuing"',
         'echo "host=$(hostname) job=${SLURM_JOB_ID:-} start=$(date -Is)"',
         ("nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv,noheader || true"
          if cfg.get("device") != "cpu" else 'echo "cpu threads=$JULIA_NUM_THREADS $(lscpu | grep \'Model name\')"'),
@@ -196,6 +203,7 @@ def job_script(*, label: str, env: dict, command: list[str], workdir: Path,
         shlex.join(command),
         "rc=$?",
         'echo "exit=$rc end=$(date -Is)"',
+        'exec 9>&-                              # release the chain lock before resubmitting',
         'if [[ $rc -eq 75 ]]; then',
         '  n=$(( $(cat "$COUNT" 2>/dev/null || echo 0) + 1 )); echo $n > "$COUNT"',
         *resubmit_lines(cfg),

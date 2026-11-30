@@ -147,7 +147,11 @@ def evaluate(st, V, m_grid, edges, keep=False):
         out["ess"][i] = 1.0 / float(w @ w)
         p = np.bincount(idx, weights=w, minlength=len(centers)) / widths
         hist[i] = p
-        pk = peaks(p)
+        # locate peaks on the smoothed histogram; a peak against the lower edge (the sharp
+        # symmetric peak at P_* ~ 0 for large L, 1-2 bins wide) is refined to the maximum of
+        # the raw histogram within the first bins, since the 5-bin smoothing displaces it
+        # onto its flank.  Interior peaks keep the smoothed position (robust to bin noise).
+        pk = sorted({(int(np.argmax(p[:min(len(p), j + 3)])) if j <= 4 else j) for j in peaks(p)})
         if len(pk) >= 2:
             lo = pk[0]; hi = max(pk[1:], key=lambda j: p[j])
             mn = lo + int(np.argmin(p[lo:hi + 1]))

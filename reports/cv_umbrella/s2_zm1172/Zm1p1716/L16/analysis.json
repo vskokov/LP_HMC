@@ -15,18 +15,15 @@
   ],
   "summary": {
     "n_good": 170,
-    "chi_s_max": 111.86021097296208,
+    "chi_s_max": 111.86021097296212,
     "m_chi_s_max": -2.505,
     "chi_at_edge": true,
     "n_twopeak": 65
   },
   "errors": {
-    "chi_s_max": 2.4562863045661434,
-    "m_chi_s_max": 0.01082780584007419,
-    "coexistence_fraction": 0.06666666666666667,
-    "m_eq": 0.02275810519892394,
-    "barrier": 0.6368101842341138,
-    "latent_q": 0.0025603162395766406
+    "chi_s_max": 2.2456018258898616,
+    "m_chi_s_max": 0.010098870208452964,
+    "coexistence_fraction": 0.0
   },
-  "elapsed_s": 344.5058333873749
+  "elapsed_s": 1721.024138212204
 }

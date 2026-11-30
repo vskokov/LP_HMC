@@ -77,22 +77,32 @@ def lamellar_points() -> list[dict]:
 def ulam_brackets() -> list[tuple[float, float | None, float | None]]:
     """(Z, lowest m2 where lamellae win, highest m2 below it where the uniform phase wins).
 
-    Per run the winner is the phase that invaded more replicas (pinned slabs, mostly the
-    layers-parallel replicas, carry no vote).  None marks an open end: the line lies below
-    the deepest lamellar win (lo given, hi None) or above the highest uniform win (lo None).
+    Votes from the layers-perpendicular boxes (reports/ulam/replicas.csv); boxes with the
+    layers parallel to the interfaces stay pinned and break a tie only if some perpendicular
+    box resolved.  Runs at the same (Z, m2) and different L are pooled.  None marks an open
+    end: the line lies below the deepest lamellar win (lo given, hi None) or above the highest
+    uniform win (lo None).
     """
-    f = ROOT / "reports" / "ulam" / "summary.csv"
+    f = ROOT / "reports" / "ulam" / "replicas.csv"
     if not f.is_file():
         return []
-    t = pd.read_csv(f)
-    t = t[t.complete.astype(bool)]
+    r = pd.read_csv(f)
+    r["Z"] = r.Z.round(4)
     out = []
-    for Z, g in t.groupby("Z"):
-        lam = g[g.lamellar > g.uniform].m2
-        uni = g[g.uniform > g.lamellar].m2
-        lo = lam.min() if not lam.empty else None
-        cand = uni[uni < lo] if lo is not None else uni
-        hi = cand.max() if not cand.empty else None
+    for Z, g in r.groupby("Z"):
+        votes = []
+        for m2, h in g.groupby("m2"):
+            pe, pa = h[h.layers == "perp"], h[h.layers == "parallel"]
+            lp, up = (pe.state == "lamellar").sum(), (pe.state == "uniform").sum()
+            la, ua = (pa.state == "lamellar").sum(), (pa.state == "uniform").sum()
+            decided = lp + up > 0
+            lam = lp > up or (decided and lp == up and la > ua)
+            uni = up > lp or (decided and lp == up and ua > la)
+            votes.append((m2, lam, uni))
+        lams = [m for m, a, _ in votes if a]
+        lo = min(lams) if lams else None
+        unis = [m for m, _, b in votes if b and (lo is None or m < lo)]
+        hi = max(unis) if unis else None
         if lo is None and hi is None:
             continue
         if (lo if lo is not None else hi) < M2_FLOOR - 1e-9:
@@ -117,35 +127,46 @@ def slam_brackets() -> list[tuple[float, float | None, float | None]]:
     for Z, g in t.groupby("Z"):
         lp, sp = g.lamellar_perp, g.symmetric_perp
         la, sa = lp + g.lamellar_parallel, sp + g.symmetric_parallel
-        lamwin = (lp > sp) | ((lp == sp) & (la > sa))
-        symwin = (sp > lp) | ((lp == sp) & (sa > la))
+        # parallel boxes break a perpendicular tie only if some perpendicular box resolved
+        decided = (lp + sp) > 0
+        lamwin = (lp > sp) | (decided & (lp == sp) & (la > sa))
+        symwin = (sp > lp) | (decided & (lp == sp) & (sa > la))
         lam, sym = g[lamwin].m2, g[symwin].m2
         lo = lam.max() if not lam.empty else None
         cand = sym[sym > lo] if lo is not None else sym
         hi = cand.min() if not cand.empty else None
+        if hi is None:
+            # upper bound from the unbiased L=48 chains (last fully symmetric mass), if above lo
+            for Zn, sym_hi, _, state in NUCLEATION:
+                if abs(Zn - Z) < 1e-3 and state == "lamellae" and (lo is None or sym_hi > lo):
+                    hi = sym_hi
         if lo is None and hi is None:
             continue
         out.append((round(Z, 4), lo, hi))
     return out
 
 
-def symlam_fit(lam, SL, deg=3):
-    """Weighted cubic through the large-box symmetric <-> lamellar data: L = 48 bracket
-    midpoints (sigma = width/sqrt(12)), the L = 30 umbrella m_eq at Z = -2 and the L = 48
-    ordering onset at Z = -1.1 (-2.45 +- 0.03).  The L = 20 umbrella points are shown but not
-    fitted (single small size).  Checked to pass through every L = 48 bracket."""
+def symlam_fit(lam, SL):
+    """Smooth curve through the large-box symmetric <-> lamellar data: a weighted cubic
+    smoothing spline (scipy UnivariateSpline, smoothing s = 2N) through the L = 48 bracket
+    midpoints (sigma = width/sqrt(12); open brackets closed by the unbiased L = 48 chains)
+    and the L = 30 umbrella m_eq at Z = -2.  The L = 20 umbrella points are shown but not
+    fitted (single small size).  A global polynomial cannot follow the upturn of the line
+    next to the junction (Z = -1.1 -> -1.075).  Checked to pass through every L = 48 bracket
+    to within 0.005 (the sharpness of a bracket edge: e.g. Z = -1.75, -2.05 splits 7:1)."""
+    from scipy.interpolate import UnivariateSpline
     pts = [(p["Z"], p["m2"], max(p["err"], 0.02)) for p in lam if p["kind"] == "filled"]
     pts += [(Z, 0.5 * (lo + hi), (hi - lo) / np.sqrt(12)) for Z, lo, hi in SL if lo is not None and hi is not None]
-    pts.append((-1.1, -2.45, 0.03))
-    if len(pts) <= deg + 1:
+    if len(pts) < 5:
         return None
+    pts.sort()
     Z, m, s = map(np.array, zip(*pts))
-    c = np.polyfit(Z, m, deg, w=1 / s)
+    sp = UnivariateSpline(Z, m, w=1 / s, k=3, s=2 * len(Z))
     for Zb, lo, hi in SL:
-        v = np.polyval(c, Zb)
-        if (lo is not None and v < lo - 1e-9) or (hi is not None and v > hi + 1e-9):
+        v = float(sp(Zb))
+        if (lo is not None and v < lo - 0.005) or (hi is not None and v > hi + 0.005):
             print(f"WARNING: sym-lam fit {v:.3f} outside bracket at Z={Zb}: ({lo}, {hi})")
-    return c
+    return sp
 
 
 # unbiased L=48 chains: (Z, last fully symmetric m2, first m2 with nucleated order, state)
@@ -222,10 +243,10 @@ def draw(ax, U, lam, H, inset=False, UL=(), MO=None, SL=()):
     for Z, hi, lo, state in NUCLEATION:
         c = C_MOD if state == "lamellae" else C_UNI
         ax.plot([Z, Z], [lo, hi], "-", lw=2.2, color=c, alpha=0.35, solid_capstyle="butt", zorder=1)
-    c = symlam_fit(lam, SL)
-    if c is not None:
-        zz = np.linspace(-3.05, -1.08, 200)
-        ax.plot(zz, np.polyval(c, zz), "--", lw=1.0, color=C_MOD, zorder=2)
+    sp = symlam_fit(lam, SL)
+    if sp is not None:
+        zz = np.linspace(-3.0, -1.075, 200)
+        ax.plot(zz, sp(zz), "--", lw=1.0, color=C_MOD, zorder=2)
     if not inset:
         ax.plot([0], [0], "o", ms=3.5, mfc="white", mec="k", mew=0.8)
 
