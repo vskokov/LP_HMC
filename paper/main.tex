@@ -1544,15 +1544,19 @@ $P(s)\propto e^{U_j(s)}p_j(s)$, but only where it has samples, i.e., near
 $s_j$, and only up to the constant $f_j$.
 
 \paragraph*{WHAM.}  The weighted histogram analysis method combines the
-windows into one estimate of $P(s)$.  With $H_j(s)$ the histogram of the
-$N_j$ samples of window $j$, the combination with the smallest statistical
-error is
+windows into one estimate of $P(s)$.  Let $H_j(s)$ count the samples of
+window $j$ that fall in the bin at $s$, out of $N_j$ in total, so that
+$H_j(s)/N_j$ estimates $p_j(s)\,\Delta s$.  The combination with the smallest
+statistical error is
 \begin{equation}
  P(s)=\frac{\sum_j H_j(s)}{\sum_j N_j\,e^{f_j-U_j(s)}},\qquad
  e^{-f_j}=\sum_s P(s)\,e^{-U_j(s)} .
  \label{eq:wham}
 \end{equation}
-The two equations are solved together by iteration: guess the $f_j$, compute
+Here $P(s)$ is the probability per bin; adding the same
+constant to all $f_j$ leaves Eq.~\eqref{eq:wham} unchanged, so its
+normalization is free and fixed by $\sum_sP(s)=1$.  Only ratios such as
+$P_{\max}/P_{\min}$ enter the results.  The two equations are solved together by iteration: guess the $f_j$, compute
 $P(s)$, recompute the $f_j$, and repeat until they stop changing.  Each
 window contributes most where it samples most, and the $f_j$ are fixed by
 the overlap of neighboring histograms, which is why the windows must overlap.
