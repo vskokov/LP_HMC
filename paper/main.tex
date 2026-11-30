@@ -895,7 +895,8 @@ relative free energies of the windows are obtained with the weighted
 histogram analysis method (WHAM)~\cite{Kumar1992}, which determines them
 self-consistently from the overlap of the histograms of neighboring windows.
 Runs at different $m^2$ are then combined with the multistate Bennett
-acceptance ratio (MBAR) estimator~\cite{Shirts2008,Ferrenberg1989}.  Since
+acceptance ratio (MBAR) estimator~\cite{Shirts2008,Ferrenberg1989}
+(Appendix~\ref{app:reweight}).  Since
 $m^2$ couples to $Q=\sum_x\phi_x^2$, with $\partial H/\partial m^2=Q/2$, a
 configuration sampled at one $m^2$ can be reweighted to a nearby value
 $m'^2$ with the factor $e^{-(m'^2-m^2)Q/2}$.  All observables and
@@ -1524,6 +1525,66 @@ The bending term comes from the second derivative of the phase.  From
 \]
 the square of the second term averages to $\frac{A^2\qs^2}{2}(\nabla^2u)^2$.
 The coefficient of $\frac12(\nabla_\perp^2u)^2$ is therefore $K=A^2\qs^2/2$.
+
+\section{Reweighting: WHAM and MBAR}
+\label{app:reweight}
+This appendix summarizes the two reweighting methods of
+Sec.~\ref{sec:methods}; details are in Refs.~\cite{Kumar1992,Shirts2008,
+Ferrenberg1989}.  We set $T=1$.
+
+\paragraph*{Biased windows.}  Window $j$ ($j=1,\dots,K$) of an umbrella run
+samples the field with the bias $U_j(s)=\frac{\kappa_j}{2}(s-s_j)^2$ added to
+$H$, so its distribution of the coordinate is
+\begin{equation}
+ p_j(s)=P(s)\,e^{-U_j(s)+f_j},\qquad e^{-f_j}=\int ds\,P(s)\,e^{-U_j(s)},
+\end{equation}
+where $P(s)$ is the unbiased distribution we want and $f_j$ is the
+(unknown) free energy of window $j$.  A single window therefore gives
+$P(s)\propto e^{U_j(s)}p_j(s)$, but only where it has samples, i.e., near
+$s_j$, and only up to the constant $f_j$.
+
+\paragraph*{WHAM.}  The weighted histogram analysis method combines the
+windows into one estimate of $P(s)$.  With $H_j(s)$ the histogram of the
+$N_j$ samples of window $j$, the combination with the smallest statistical
+error is
+\begin{equation}
+ P(s)=\frac{\sum_j H_j(s)}{\sum_j N_j\,e^{f_j-U_j(s)}},\qquad
+ e^{-f_j}=\sum_s P(s)\,e^{-U_j(s)} .
+ \label{eq:wham}
+\end{equation}
+The two equations are solved together by iteration: guess the $f_j$, compute
+$P(s)$, recompute the $f_j$, and repeat until they stop changing.  Each
+window contributes most where it samples most, and the $f_j$ are fixed by
+the overlap of neighboring histograms, which is why the windows must overlap.
+The barrier $\Delta F$ and the distributions of Sec.~\ref{sec:results} follow
+from $-\ln P(s)$.
+
+\paragraph*{MBAR.}  The multistate Bennett acceptance ratio estimator is the
+same idea without histograms and for arbitrary states.  Every stored sample
+$x_n$, pooled over all windows and all runs, can be assigned its reduced
+energy $u_a(x_n)$ in any state $a$.  For us states differ only in the bias and
+in $m^2$, so $u_a(x)=\frac12 m_a^2\,Q(x)+U_a(s(x))$ up to terms common to all
+states, and only $Q$ and $s$ of each sample are needed.  The free energies of
+the simulated states solve
+\begin{equation}
+ f_a=-\ln\sum_n\frac{e^{-u_a(x_n)}}{\sum_b N_b\,e^{f_b-u_b(x_n)}},
+ \label{eq:mbar}
+\end{equation}
+the binless analog of Eq.~\eqref{eq:wham}.  Once they are known, the average
+of any observable in any target state $t$, simulated or not, is a weighted
+sum over all samples,
+\begin{equation}
+ \langle O\rangle_t=\sum_n W_n(t)\,O(x_n),\qquad
+ W_n(t)\propto\frac{e^{-u_t(x_n)}}{\sum_b N_b\,e^{f_b-u_b(x_n)}},\qquad
+ \sum_n W_n(t)=1 .
+\end{equation}
+Choosing $t$ as the unbiased system at a mass $m'^2$ gives $\langle O\rangle$,
+$P(s)$, $\Ufour$ or $\chi$ as continuous functions of $m'^2$; this is the
+multiple-histogram method of Ferrenberg and Swendsen~\cite{Ferrenberg1989}
+without binning.  The estimate is reliable only where the samples overlap
+with the target state, which we monitor with the effective number of
+samples $N_\eff=\bigl(\sum_nW_n\bigr)^2/\sum_nW_n^2$; masses with small
+$N_\eff$ are discarded.
 
 \section{Cross-checks}
 \label{app:checks}
