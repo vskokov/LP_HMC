@@ -15,6 +15,8 @@
 % Drafting aid: remove before submission.
 \newcommand{\pending}[1]{\par\noindent{\color{gray}\small[\emph{Pending:} #1]}\par}
 
+\newcommand{\nm}[1]{\textcolor{red}{[NM: #1]}}
+
 \begin{document}
 
 \title{Fate of the Lifshitz point and competing uniform and lamellar order\\
@@ -212,6 +214,8 @@ surface the inverse propagator takes the form
 where $r_0$ measures the distance from the mean-field instability toward
 modulated order.
 
+\nm{Is it worth briefly mentioning what happens when $Z < -24$?}
+
 \paragraph*{Bare and renormalized couplings.}
 The statements above concern the \emph{bare} dispersion, i.e., the quadratic
 part of the Hamiltonian, and therefore describe mean-field theory.  Throughout
@@ -250,10 +254,7 @@ uniform phase only for $Z\ge0$.  Already in the Hartree approximation the
 junction of the ordering lines moves to $Z\simeq-0.81$
 [Eq.~\eqref{eq:hartree-meet}], and in the simulations a direct
 symmetric--uniform transition persists down to $Z\approx-0.95$
-(Sec.~\ref{sec:results}).  Statements such as ``$Z<0$ gives a moat'' should
-therefore be read as statements about the bare theory; the boundaries in the
-interacting theory are determined in Secs.~\ref{sec:fluct}
-and~\ref{sec:results}.
+(Sec.~\ref{sec:results}).  
 
 \paragraph*{Commensurate lattices.}
 In a finite periodic box only the discrete momenta $k_\mu=2\pi n_\mu/L$, with
