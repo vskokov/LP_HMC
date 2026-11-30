@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Barrier scaling at the two transitions out of the symmetric phase.
 
-(a) Equal-weight barrier Delta F/T vs L: symmetric -> uniform (M^2 umbrella, P(|M|);
+(a) Equal-height barrier Delta F/T vs L: symmetric -> uniform (M^2 umbrella, P(|M|);
     reports/transition_order/*/L*/hist_all.npz) for Z = -0.6 ... -1.05, and symmetric ->
     lamellar at Z = -2 (shell umbrella; reports/cv_umbrella/combined/Zm2/L*/analysis.json),
     with the first-order L^2 law through the Z = -2 point at L = 30.
 (b) F(|M|) = -ln P(|M|) at the equal-weight mass for Z = -0.95, L = 12 ... 32 (minimum of
     the disordered peak set to 0).
 
-The equal-weight mass is where min F(|M| < 0.2) = min F(|M| > 0.5); the barrier is the
+The equal-height mass is where min F(|M| < 0.2) = min F(|M| > 0.5); the barrier is the
 maximum of F between the two minima, measured from them.
 Output: paper/figures/barriers.{pdf,png}
 """

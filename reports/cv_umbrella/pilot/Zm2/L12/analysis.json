@@ -1,0 +1,39 @@
+{
+  "dir": "/home/vskokov/Binder/LP_HMC/runs/cv_umbrella/pilot/Zm2/L12",
+  "L": 12,
+  "Z": -2.0,
+  "masses": [
+    -1.6,
+    -0.8
+  ],
+  "cv": "shell(q=1)",
+  "runs": [
+    "/home/vskokov/Binder/LP_HMC/runs/cv_umbrella/pilot/Zm2/L12/m2m0p8_s11/statistics.csv",
+    "/home/vskokov/Binder/LP_HMC/runs/cv_umbrella/pilot/Zm2/L12/m2m1p6_s12/statistics.csv"
+  ],
+  "summary": {
+    "n_good": 145,
+    "chi_s_max": 17.087656778302176,
+    "m_chi_s_max": -1.74,
+    "chi_at_edge": false,
+    "n_twopeak": 32,
+    "coexistence": {
+      "m_eq": -1.727088082929411,
+      "barrier": 1.1415018955327612,
+      "s_lo": 0.04819872742017793,
+      "s_hi": 0.27033199292186755,
+      "s_min": 0.15716976332666718,
+      "latent_q": 0.029030731646281893,
+      "deff_ordered": 1.0435427782666034
+    }
+  },
+  "errors": {
+    "chi_s_max": 0.6460590259369887,
+    "m_chi_s_max": 0.006000949592472501,
+    "coexistence_fraction": 0.725,
+    "m_eq": 0.06323759307349741,
+    "barrier": 0.2440433480657094,
+    "latent_q": 0.005212360281113897
+  },
+  "elapsed_s": 228.69329643249512
+}
