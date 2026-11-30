@@ -39,6 +39,7 @@ def main() -> int:
         h, s = d["hist"][i], d["centers"]
         ok = h > 0
         F = -np.log(h[ok] / h[ok].max())
+        F = np.where(F <= 21.0, F, np.nan)           # keep the band above for the legend
         col = {12: OKABE_ITO[0], 18: OKABE_ITO[2], 24: OKABE_ITO[1], 30: "0.15"}[L]
         ax.plot(s[ok], F, "-", lw=1.1, color=col,
                 label=fr"$L={L}$, $m^2_{{\rm eq}}={co['m_eq']:.3f}$")
@@ -46,7 +47,7 @@ def main() -> int:
         ratio.append(co["barrier"] / L**2)
         err.append(a["errors"]["barrier"] / L**2)
         print(L, round(co["m_eq"], 4), round(co["barrier"], 2), round(co["barrier"] / L**2, 4))
-    ax.set_xlim(0, 0.4)
+    ax.set_xlim(0, 0.45)
     ax.set_ylim(-0.5, 29)
     ax.set_xlabel(r"$P_*$")
     ax.set_ylabel(r"$-\ln P(P_*)$")
