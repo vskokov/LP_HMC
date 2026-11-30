@@ -75,9 +75,9 @@ def main() -> int:
     draw_curves(a, PANEL_A, (-0.86, -0.72), (-0.02, 0.68), r"(a) $Z=1$")
     a.legend(fontsize=6.5, frameon=False, loc="lower left")
     draw_curves(b, PANEL_B, (-2.42, -2.29), (-3.6, 0.75), r"(b) $Z=-0.9$",
-                label_pos=(0.97, 0.80))
+                label_pos=(0.03, 0.66), ha="left")
     b.legend(fontsize=6.5, frameon=False, loc="lower center", bbox_to_anchor=(0.6, 0.0))
-    ins = b.inset_axes([0.07, 0.07, 0.36, 0.42])
+    ins = b.inset_axes([0.13, 0.12, 0.33, 0.36])
     for L, camp in sorted(PANEL_B.items()):
         cc = curve(camp, L)
         cc = cc[(cc.m2 >= -2.395) & (cc.m2 <= -2.375)]
@@ -85,7 +85,7 @@ def main() -> int:
     ins.axhline(U_ISING, ls=":", lw=0.7, color="0.4")
     ins.set_xlim(-2.395, -2.375)
     ins.set_ylim(0.35, 0.68)
-    ins.tick_params(labelsize=5.5)
+    ins.tick_params(labelsize=5, pad=1.5)
     ins.set_xticks([-2.39, -2.38])
 
     x = pd.read_csv(REP / "binder_crossings.csv")
