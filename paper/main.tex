@@ -1258,12 +1258,35 @@ from the mean-field line $m^2=Z^2/4$.
 
 \subsection{Rank and long-range order of the modulated phase}
 \label{sec:lro}
-The rank of the order follows from the orientation tensor of the shell
-power, $A_{ij}=\sum_{\pm\vec k}P_{\vec k}\,\hat k_i\hat k_j/\sum P_{\vec k}$,
-whose normalized eigenvalues give $d_\eff=1/\mathrm{tr}A^2$: $1$ for
-lamellae, $2$ for a square and $3$ for a cubic pattern.  It is recorded for
-every sample of the shell and band umbrellas, so it can be read off inside
-the ordered peak at coexistence without any constraint on the rank.  At
+The rank of the order follows from an orientation tensor built from the
+power in the modes that define the umbrella coordinate: the selected shell
+for the shell coordinate, all modes $\vec k\neq0$ in the band for the band
+coordinate.  Since $\phi$ is real, $|\tilde\phi_{-\vec k}|=|\tilde\phi_{\vec k}|$,
+and we group the modes into conjugate pairs $\pm\vec k$.  For a single
+configuration we define
+\begin{equation}
+ A_{ij}[\phi]=\frac{\sum_{\pm\vec k}P_{\pm\vec k}\,e_i(\vec k)\,e_j(\vec k)}
+ {\sum_{\pm\vec k}P_{\pm\vec k}},\qquad
+ P_{\pm\vec k}=|\tilde\phi_{\vec k}|^2+|\tilde\phi_{-\vec k}|^2,
+ \label{eq:orientation}
+\end{equation}
+where $\vec e(\vec k)$ is the unit vector along the lattice momentum, with
+components proportional to $2\sin(k_\mu/2)$, whose squared length is $\khat$.
+The power is used as it is, without subtracting a background.  Since $\vec e$
+is a unit vector, $\mathrm{tr}A=1$, and the eigenvalues $\lambda_a$ of $A$
+define the effective dimension of the pattern,
+$d_\eff=1/\mathrm{tr}A^2=1/\sum_a\lambda_a^2$.  It equals $1$ when one pair
+carries all the power (lamellae), $2$ for two orthogonal pairs of equal
+weight (a square pattern) and $3$ for three (a cubic pattern, or power
+spread evenly over the shell, as in the symmetric phase).  We evaluate
+$d_\eff$ for every configuration and only then average.  Averaging $A$ over
+configurations first would hide the rank, because lamellae in different windows and
+replicas, and at different times, point along different but equivalent
+lattice directions.  The
+values quoted below are averages over the ordered peak, i.e., over
+configurations beyond the free-energy barrier in the coordinate, reweighted
+to the equal-weight mass; since the tensor is recorded for every sample of
+the shell and band umbrellas, no constraint on the rank enters.  At
 $Z=-2$ the ordered peak has $d_\eff-1=0.046$, $0.006$, $0.002$ and $0.001$
 for $L=12$, $18$, $24$ and $30$, and none of the $3.4\times10^6$
 samples beyond the free-energy barrier at $L\ge18$ has $d_\eff>1.5$.  At
