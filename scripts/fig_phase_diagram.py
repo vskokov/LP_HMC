@@ -146,24 +146,27 @@ def slam_brackets() -> list[tuple[float, float | None, float | None]]:
     return out
 
 
-def symlam_fit(lam, SL, deg=3):
-    """Weighted cubic through the large-box symmetric <-> lamellar data: L = 48 bracket
-    midpoints (sigma = width/sqrt(12)), the L = 30 umbrella m_eq at Z = -2 and the L = 48
-    ordering onset at Z = -1.1 (-2.45 +- 0.03).  The L = 20 umbrella points are shown but not
-    fitted (single small size).  Checked to pass through every L = 48 bracket to within
-    0.005 (the sharpness of a bracket edge: e.g. Z = -1.75, -2.05 splits 7:1)."""
+def symlam_fit(lam, SL):
+    """Smooth curve through the large-box symmetric <-> lamellar data: a weighted cubic
+    smoothing spline (scipy UnivariateSpline, smoothing s = 2N) through the L = 48 bracket
+    midpoints (sigma = width/sqrt(12); open brackets closed by the unbiased L = 48 chains)
+    and the L = 30 umbrella m_eq at Z = -2.  The L = 20 umbrella points are shown but not
+    fitted (single small size).  A global polynomial cannot follow the upturn of the line
+    next to the junction (Z = -1.1 -> -1.075).  Checked to pass through every L = 48 bracket
+    to within 0.005 (the sharpness of a bracket edge: e.g. Z = -1.75, -2.05 splits 7:1)."""
+    from scipy.interpolate import UnivariateSpline
     pts = [(p["Z"], p["m2"], max(p["err"], 0.02)) for p in lam if p["kind"] == "filled"]
     pts += [(Z, 0.5 * (lo + hi), (hi - lo) / np.sqrt(12)) for Z, lo, hi in SL if lo is not None and hi is not None]
-    if len(pts) <= deg + 1:
+    if len(pts) < 5:
         return None
+    pts.sort()
     Z, m, s = map(np.array, zip(*pts))
-    c = np.polyfit(Z, m, deg, w=1 / s)
+    sp = UnivariateSpline(Z, m, w=1 / s, k=3, s=2 * len(Z))
     for Zb, lo, hi in SL:
-        v = np.polyval(c, Zb)
-        # a bracket edge is a single 8-replica run; it is not sharper than ~0.005
+        v = float(sp(Zb))
         if (lo is not None and v < lo - 0.005) or (hi is not None and v > hi + 0.005):
             print(f"WARNING: sym-lam fit {v:.3f} outside bracket at Z={Zb}: ({lo}, {hi})")
-    return c
+    return sp
 
 
 # unbiased L=48 chains: (Z, last fully symmetric m2, first m2 with nucleated order, state)
@@ -240,10 +243,10 @@ def draw(ax, U, lam, H, inset=False, UL=(), MO=None, SL=()):
     for Z, hi, lo, state in NUCLEATION:
         c = C_MOD if state == "lamellae" else C_UNI
         ax.plot([Z, Z], [lo, hi], "-", lw=2.2, color=c, alpha=0.35, solid_capstyle="butt", zorder=1)
-    c = symlam_fit(lam, SL)
-    if c is not None:
-        zz = np.linspace(-3.05, -1.08, 200)
-        ax.plot(zz, np.polyval(c, zz), "--", lw=1.0, color=C_MOD, zorder=2)
+    sp = symlam_fit(lam, SL)
+    if sp is not None:
+        zz = np.linspace(-3.0, -1.075, 200)
+        ax.plot(zz, sp(zz), "--", lw=1.0, color=C_MOD, zorder=2)
     if not inset:
         ax.plot([0], [0], "o", ms=3.5, mfc="white", mec="k", mew=0.8)
 
