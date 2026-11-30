@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-11-30 19:07 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-11-30 20:07 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -22,7 +22,7 @@ Generated 2026-11-30 19:07 UTC by `scripts/hpc_status_report.py` on the cluster 
 | stage | complete | queued/running | idle |
 |---|---|---|---|
 | `b13` | 2/6 | 1 | 3 |
-| `b15` | 0/5 | 0 | 5 |
+| `b15` | 0/5 | 5 | 0 |
 | `b8` | 2/6 | 0 | 4 |
 | `b8_mixed` | 0/4 | 2 | 2 |
 | `bline` | 2/8 | 4 | 2 |
@@ -37,14 +37,14 @@ Generated 2026-11-30 19:07 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `ulamL` | 12/12 | 0 | 0 |
 | `uline` | 48/48 | 0 | 0 |
 | `uline48` | 0/16 | 0 | 16 |
-| `ulineJ` | 0/4 | 1 | 3 |
+| `ulineJ` | 0/4 | 4 | 0 |
 | `uline_ext` | 15/24 | 9 | 0 |
 | `validate` | 1/1 | 0 | 0 |
 | `zeff` | 171/171 | 0 | 0 |
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: none
+Running GPUs: h200 2, l40s 2
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -65,11 +65,11 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
-| Zm1p5/L20/m2m2p17_s1920 | IDLE | not started | | | | | | | 0 |
-| Zm1p5/L20/m2m2p23_s1930 | IDLE | not started | | | | | | | 0 |
-| Zm1p5/L28/m2m2p2_s1948 | IDLE | not started | | | | | | | 0 |
-| Zm1p5/L32/m2m2p19_s1962 | IDLE | not started | | | | | | | 0 |
-| Zm1p5/L32/m2m2p23_s1972 | IDLE | not started | | | | | | | 0 |
+| Zm1p5/L20/m2m2p17_s1920 | PD l40s | not started | | | | | | | 0 |
+| Zm1p5/L20/m2m2p23_s1930 | PD l40s | not started | | | | | | | 0 |
+| Zm1p5/L28/m2m2p2_s1948 | PD l40s | not started | | | | | | | 0 |
+| Zm1p5/L32/m2m2p19_s1962 | R h200 | therm | 10000 | 0 | 0.800 / 0.785 | 0.383 | 0 | 0.01833 | 0 |
+| Zm1p5/L32/m2m2p23_s1972 | PD l40s | not started | | | | | | | 0 |
 
 ### `b8` (2/6 complete)
 
@@ -86,7 +86,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
-| Zm1p1716/L20/m2m2p7_s1420 | PD h200 | therm | 1465083 | 0 | 0.800 / 0.663 | 0.166 | 0 | 0.0253 | 16 |
+| Zm1p1716/L20/m2m2p7_s1420 | R h200 | therm | 1473000 | 0 | 0.799 / 0.785 | 0.166 | 0 | 0.02505 | 16 |
 | Zm1p1716/L20/m2m2p9_s1430 | PD h200 | therm | 1089424 | 0 | 0.799 / 0.764 | 0.180 | 1 | 0.02556 | 12 |
 | Zm1p1716/L28/m2m2p7_s1428 | IDLE | not started | | | | | | | 0 |
 | Zm1p1716/L28/m2m2p9_s1438 | IDLE | not started | | | | | | | 0 |
@@ -272,10 +272,10 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
-| Zm1/L48/m2m2p588_s2448_disordered | PD l40s | not started | | | | | | | 0 |
-| Zm1/L48/m2m2p588_s3448_ordered | IDLE | not started | | | | | | | 0 |
-| Zm1/L48/m2m2p596_s2458_disordered | IDLE | not started | | | | | | | 0 |
-| Zm1/L48/m2m2p596_s3458_ordered | IDLE | not started | | | | | | | 0 |
+| Zm1/L48/m2m2p588_s2448_disordered | R l40s | therm | 3000 | 0 | 0.800 / 0.783 | 0.374 | 0 | 0.013 | 0 |
+| Zm1/L48/m2m2p588_s3448_ordered | PD l40s | not started | | | | | | | 0 |
+| Zm1/L48/m2m2p596_s2458_disordered | PD l40s | not started | | | | | | | 0 |
+| Zm1/L48/m2m2p596_s3458_ordered | PD l40s | not started | | | | | | | 0 |
 
 ### `uline_ext` (15/24 complete)
 
@@ -289,7 +289,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1/L24/m2m2p57_s2544_ordered | complete | collect | 375000 | 8000 | 0.795 / 0.665 | 0.356 | 0 | 0.02229 | 1 |
 | Zm1/L32/m2m2p63_s1532_disordered | PD l40s | therm | 848064 | 0 | 0.800 / 0.656 | 0.347 | 28 | 0.01761 | 18 |
 | Zm1/L32/m2m2p63_s2532_ordered | PD rtx_6000_pro | therm | 1036646 | 0 | 0.799 / 0.772 | 0.348 | 49 | 0.01797 | 22 |
-| Zm1/L32/m2m2p6_s1542_disordered | PD l40s | therm | 900000 | 0 | 0.800 / 0.782 | 0.354 | 93 | 0.01779 | 19 |
+| Zm1/L32/m2m2p6_s1542_disordered | R l40s | therm | 923000 | 0 | 0.800 / 0.784 | 0.354 | 95 | 0.01797 | 19 |
 | Zm1/L32/m2m2p6_s2542_ordered | complete | collect | 942000 | 8000 | 0.803 / 0.707 | 0.348 | 0 | 0.01761 | 20 |
 | Zm1/L32/m2m2p57_s1552_disordered | complete | collect | 866000 | 8000 | 0.799 / 0.662 | 0.365 | 0 | 0.01761 | 20 |
 | Zm1/L32/m2m2p57_s2552_ordered | PD l40s | therm | 562641 | 0 | 0.800 / 0.782 | 0.360 | 44 | 0.01761 | 12 |
@@ -529,10 +529,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
 
-## 2026-11-28 21:12 UTC
-- Run plan r14 merged (c430690). uline48 moved to NCShare: scancel all 16 chains (9 PD, 7 R; running ones checkpointed on SIGTERM), loop re-cancels any self-resubmits; dirs/checkpoints kept (11k-49k sweeps each, see below); added to cancelled_rows.txt; dropped from ops scripts. Nice reset to 0 on 18 pending jobs.
-- uline48 progress at cancel (sweeps): Z-0.95 L40 13.5k/35.2k/49.0k/13.8k; L48 11.0k/26.1k/25.9k/26.0k; Z-0.9 L48 19.1k/12.8k/12.6k/17.1k; Z-1.0 L40 43.9k/13.9k/15.8k/22.0k.
-
 ## 2026-11-28 22:39 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/uline_ext/Zm1p05/L24/m2m2p71_s1624_disordered
 
@@ -587,4 +583,8 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## 2026-11-30 19:06 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/bline/Zm1p1716/L28/m2m2p34_s1638
+
+## 2026-11-30 19:26 UTC
+- scavenger test: job 2162662 (ulineJ Zm1/L48/m2m2p588_s2448_disordered) pended 09:50-14:25 EST (H200 blocked by scavenger_gpu GrpTRES h200=4 used by others; retyped to l40s), started 14:25 EST on gpu25 (NVIDIA L40S). No 'chain lock unavailable' warning: flock works on /share. No preemption seen yet; will journal one when it happens.
+- submitted ulineJ (3 remaining rows) and b15 (5 rows) with configs/hpc/hazel_scavenger.json: jobs 2167374-2167381. pick-gpu chose h200 for all; retyped 6 to l40s (scavenger l40s ceiling 32), 2 stay on h200.
 
