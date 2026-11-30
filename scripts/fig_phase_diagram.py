@@ -77,22 +77,32 @@ def lamellar_points() -> list[dict]:
 def ulam_brackets() -> list[tuple[float, float | None, float | None]]:
     """(Z, lowest m2 where lamellae win, highest m2 below it where the uniform phase wins).
 
-    Per run the winner is the phase that invaded more replicas (pinned slabs, mostly the
-    layers-parallel replicas, carry no vote).  None marks an open end: the line lies below
-    the deepest lamellar win (lo given, hi None) or above the highest uniform win (lo None).
+    Votes from the layers-perpendicular boxes (reports/ulam/replicas.csv); boxes with the
+    layers parallel to the interfaces stay pinned and break a tie only if some perpendicular
+    box resolved.  Runs at the same (Z, m2) and different L are pooled.  None marks an open
+    end: the line lies below the deepest lamellar win (lo given, hi None) or above the highest
+    uniform win (lo None).
     """
-    f = ROOT / "reports" / "ulam" / "summary.csv"
+    f = ROOT / "reports" / "ulam" / "replicas.csv"
     if not f.is_file():
         return []
-    t = pd.read_csv(f)
-    t = t[t.complete.astype(bool)]
+    r = pd.read_csv(f)
+    r["Z"] = r.Z.round(4)
     out = []
-    for Z, g in t.groupby("Z"):
-        lam = g[g.lamellar > g.uniform].m2
-        uni = g[g.uniform > g.lamellar].m2
-        lo = lam.min() if not lam.empty else None
-        cand = uni[uni < lo] if lo is not None else uni
-        hi = cand.max() if not cand.empty else None
+    for Z, g in r.groupby("Z"):
+        votes = []
+        for m2, h in g.groupby("m2"):
+            pe, pa = h[h.layers == "perp"], h[h.layers == "parallel"]
+            lp, up = (pe.state == "lamellar").sum(), (pe.state == "uniform").sum()
+            la, ua = (pa.state == "lamellar").sum(), (pa.state == "uniform").sum()
+            decided = lp + up > 0
+            lam = lp > up or (decided and lp == up and la > ua)
+            uni = up > lp or (decided and lp == up and ua > la)
+            votes.append((m2, lam, uni))
+        lams = [m for m, a, _ in votes if a]
+        lo = min(lams) if lams else None
+        unis = [m for m, _, b in votes if b and (lo is None or m < lo)]
+        hi = max(unis) if unis else None
         if lo is None and hi is None:
             continue
         if (lo if lo is not None else hi) < M2_FLOOR - 1e-9:
@@ -117,8 +127,10 @@ def slam_brackets() -> list[tuple[float, float | None, float | None]]:
     for Z, g in t.groupby("Z"):
         lp, sp = g.lamellar_perp, g.symmetric_perp
         la, sa = lp + g.lamellar_parallel, sp + g.symmetric_parallel
-        lamwin = (lp > sp) | ((lp == sp) & (la > sa))
-        symwin = (sp > lp) | ((lp == sp) & (sa > la))
+        # parallel boxes break a perpendicular tie only if some perpendicular box resolved
+        decided = (lp + sp) > 0
+        lamwin = (lp > sp) | (decided & (lp == sp) & (la > sa))
+        symwin = (sp > lp) | (decided & (lp == sp) & (sa > la))
         lam, sym = g[lamwin].m2, g[symwin].m2
         lo = lam.max() if not lam.empty else None
         cand = sym[sym > lo] if lo is not None else sym

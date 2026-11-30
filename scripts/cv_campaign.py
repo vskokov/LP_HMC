@@ -62,7 +62,7 @@ BASE = Path(os.environ.get("LP_HMC_RUNS", ROOT / "runs")) / "cv_umbrella"
 SCRIPT = ROOT / "scripts" / "cv_umbrella.jl"
 SK_SCRIPT = ROOT / "scripts" / "sk_symmetric.jl"
 SCRIPT_OF = {"zeff": SK_SCRIPT, "zeff2": SK_SCRIPT, "ulam": SK_SCRIPT, "ulam2": SK_SCRIPT, "zeff3": SK_SCRIPT, "zeff4": SK_SCRIPT,
-             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT,
+             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "junc3": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT,
              "zeffL": SK_SCRIPT, "ulamL": SK_SCRIPT}          # stages not driven by cv_umbrella.jl
 Z_P8 = -8 * math.sin(math.pi / 8) ** 2           # -1.171573
 Q_P8 = 4 * math.sin(math.pi / 8) ** 2            # 0.585786
@@ -499,6 +499,25 @@ def stage_rows(stage: str) -> list[dict]:
                 rows.append(sk_row(stage, Z, 48, m2, seed, samples=4000, skip=25, therm=2000,
                                    init=("slab", n), fa=FA))
         return rows
+    if stage == "junc3":
+        # LOCAL: junc/junc2 found the lamellar window still open at Z=-1.05 (lamellae beat the
+        # symmetric phase at -2.55/-2.62 and the uniform phase at -2.66; uniform wins at -2.72)
+        # and at -1.075 (lam-uni in (-2.85,-2.75)); at Z=-1.0 the perpendicular symmetric|lamellar
+        # boxes stay unresolved at -2.50/-2.56 and uniform wins against lamellae at -2.70.
+        # Upper (symmetric) edge at -1.05/-1.075, both pairs at -1.025, longer runs at -1.0.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        spec = [(-1.05, 48, 5, "symslab", (-2.45, -2.50), 4000, 9301),
+                (-1.075, 48, 5, "symslab", (-2.45, -2.50), 4000, 9311),
+                (-1.025, 48, 5, "symslab", (-2.50, -2.56, -2.62), 4000, 9321),
+                (-1.025, 48, 5, "slab", (-2.60, -2.66), 4000, 9331),
+                (-1.0, 48, 5, "symslab", (-2.53,), 12000, 9341),
+                (-1.0, 64, 7, "symslab", (-2.53,), 6000, 9351)]
+        rows = []
+        for Z, L, n, init, ms, ns, s0 in spec:
+            for k, m2 in enumerate(ms):
+                rows.append(sk_row(stage, Z, L, m2, s0 + k, samples=ns, skip=25, therm=2000,
+                                   init=(init, n), fa=FA))
+        return rows
     if stage == "junc2":
         # LOCAL: brackets on both sides of the junc rows (Z=-1.05, L=48) and a box-size check.
         # Z=-1.0: symmetric|lamellar above the sym-uni m_eq -2.584; Z=-1.075: both pairs;
@@ -637,6 +656,22 @@ def stage_rows(stage: str) -> list[dict]:
                 seed += 1
                 rows.append(sk_row(stage, Z, 48, m2, seed))
         return rows
+    if stage == "ulineJ":
+        # Run plan r17 (Hazel, 2 h jobs, scavenger_gpu when granted), replaces uline40.  Direct
+        # coexistence (junc, junc2) puts the junction at -1.05 < Z_J < -1.0: at Z=-1.05 the M^2
+        # umbrella m_eq sits on the uniform<->lamellar boundary, so G1 is decided just on the
+        # symmetric side, at Z=-1.0 (L24 m_eq -2.584; L32 Hazel uline_ext, L40 NCShare uline48).
+        # L=48 adds the fourth size there.  Profile as uline48 (fixed warm-up, no RT gate).
+        rows = []
+        for k, m2 in enumerate((-2.588, -2.596)):
+            for init in ("disordered", "ordered"):
+                seed = 2448 + 10 * k + 1000 * (init == "ordered")
+                r = umbrella_row(stage, -1.0, 0.0, 48, m2, seed, smax=0.55, min_rt=0.0,
+                                 max_therm=400000, samples=8000, kind="M2", init=init, therm=200000)
+                r.pop("CVU_SHELL_Q")
+                r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
+                rows.append(r)
+        return rows
     if stage == "uline40":
         # Run plan r16 (Hazel, 2 h jobs, scavenger_gpu when granted).  Gate G1 at the Z where
         # the L=24 data look most first order (uline_ext Z=-1.05 L24: barrier 6.1 T, U4_min
@@ -723,7 +758,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "ulam7", "uline48", "uline40", "b15")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "ulam7", "uline48", "uline40", "ulineJ", "b15")
 
 
 def manifest(stage: str) -> Path:
