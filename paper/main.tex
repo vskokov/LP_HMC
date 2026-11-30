@@ -1578,9 +1578,11 @@ the binless analog of Eq.~\eqref{eq:wham}.  Once they are known, the average
 of any observable in any target state $t$, simulated or not, is a weighted
 sum over all samples,
 \begin{equation}
- \langle O\rangle_t=\sum_n W_n(t)\,O(x_n),\qquad
- W_n(t)\propto\frac{e^{-u_t(x_n)}}{\sum_b N_b\,e^{f_b-u_b(x_n)}},\qquad
- \sum_n W_n(t)=1 .
+ \langle O\rangle_t=\sum_n W_n(t)\,O(x_n),
+\end{equation}
+with normalized weights, $\sum_nW_n(t)=1$,
+\begin{equation}
+ W_n(t)\propto\frac{e^{-u_t(x_n)}}{\sum_b N_b\,e^{f_b-u_b(x_n)}} .
 \end{equation}
 Choosing $t$ as the unbiased system at a mass $m'^2$ gives $\langle O\rangle$,
 $P(s)$, $\Ufour$ or $\chi$ as continuous functions of $m'^2$; this is the
