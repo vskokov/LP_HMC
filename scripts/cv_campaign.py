@@ -62,7 +62,7 @@ BASE = Path(os.environ.get("LP_HMC_RUNS", ROOT / "runs")) / "cv_umbrella"
 SCRIPT = ROOT / "scripts" / "cv_umbrella.jl"
 SK_SCRIPT = ROOT / "scripts" / "sk_symmetric.jl"
 SCRIPT_OF = {"zeff": SK_SCRIPT, "zeff2": SK_SCRIPT, "ulam": SK_SCRIPT, "ulam2": SK_SCRIPT, "zeff3": SK_SCRIPT, "zeff4": SK_SCRIPT,
-             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "junc3": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT,
+             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "junc3": SK_SCRIPT, "junc4": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT,
              "zeffL": SK_SCRIPT, "ulamL": SK_SCRIPT}          # stages not driven by cv_umbrella.jl
 Z_P8 = -8 * math.sin(math.pi / 8) ** 2           # -1.171573
 Q_P8 = 4 * math.sin(math.pi / 8) ** 2            # 0.585786
@@ -499,6 +499,31 @@ def stage_rows(stage: str) -> list[dict]:
                 rows.append(sk_row(stage, Z, 48, m2, seed, samples=4000, skip=25, therm=2000,
                                    init=("slab", n), fa=FA))
         return rows
+    if stage == "junc4":
+        # LOCAL: symmetric edge of the lamellar window near the junction (junc3: lamellae win at
+        # -2.45 (Z=-1.075) and -2.50 (Z=-1.05); Z=-1.05 at -2.45 unresolved).  FA-HMC.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        spec = [(-1.075, (-2.35, -2.40), 9401), (-1.05, (-2.38, -2.42), 9411),
+                (-1.025, (-2.42, -2.46), 9421)]
+        rows = []
+        for Z, ms, s0 in spec:
+            for k, m2 in enumerate(ms):
+                rows.append(sk_row(stage, Z, 48, m2, s0 + k, samples=4000, skip=25, therm=2000,
+                                   init=("symslab", 5), fa=FA))
+        return rows
+    if stage == "bJ":
+        # LOCAL: at Z=-1.0 the symmetric|lamellar boxes never resolve (perpendicular boxes stay
+        # at an intermediate shell power for 300k sweeps, L=48 and 64).  Band-CV umbrella (all
+        # modes with 0.2 <= k2 <= 0.7: the lamellar wave numbers and the soft region) at L=24
+        # gives P(P_band) directly: is there a lamellar minimum at Z=-1.0 / -1.025?  FA-HMC.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        rows = []
+        for i, (Z, m2) in enumerate(((-1.0, -2.53), (-1.0, -2.57), (-1.025, -2.53), (-1.025, -2.57))):
+            r = umbrella_row(stage, Z, 0.42, 24, m2, 9500 + i, smax=0.5, kind="band",
+                             max_therm=600000, fa=FA)
+            r.update({"CVU_BAND_LO": 0.2, "CVU_BAND_HI": 0.7})
+            rows.append(r)
+        return rows
     if stage == "junc3":
         # LOCAL: junc/junc2 found the lamellar window still open at Z=-1.05 (lamellae beat the
         # symmetric phase at -2.55/-2.62 and the uniform phase at -2.66; uniform wins at -2.72)
@@ -758,7 +783,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "ulam7", "uline48", "uline40", "ulineJ", "b15")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "b15")
 
 
 def manifest(stage: str) -> Path:
