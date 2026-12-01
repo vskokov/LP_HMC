@@ -189,13 +189,20 @@ def job_script(*, label: str, env: dict, command: list[str], workdir: Path,
         f"COUNT={shlex.quote(str(sdir / 'continuations'))}",
         f"MAXC={int(cfg['max_continuations'])}",
         '[[ -f "$DONE" ]] && { echo "already complete"; exit 0; }',
-        # One chain per run directory: a preempted-and-requeued job and a continuation that
-        # was already submitted must never run on the same checkpoint at the same time.
-        f"exec 9>{shlex.quote(str(sdir / 'chain.lock'))}",
-        # exit only on a real conflict (code 200); if the filesystem cannot lock, carry on
-        'flock -n -E 200 9; lk=$?',
-        'if [[ $lk -eq 200 ]]; then echo "another job of this chain holds the lock; exiting"; exit 0; fi',
-        '[[ $lk -ne 0 ]] && echo "warning: chain lock unavailable (flock rc=$lk); continuing"',
+        # One job per chain.  A file lock does not hold across nodes on GPFS, so ask Slurm:
+        # if an OLDER job of this chain (same job name) is already running, this one exits.
+        # (Comparing ids makes two jobs that start together agree on which one continues.)
+        'others() { squeue --me -h -n "${SLURM_JOB_NAME:-none}" -o "%i %t" 2>/dev/null | awk -v me="${SLURM_JOB_ID:-0}" \'$1 != me\'; }',
+        'if others | awk -v me="${SLURM_JOB_ID:-0}" \'$2 == "R" && $1 + 0 < me + 0 {f=1} END {exit !f}\'; then',
+        '  echo "an older job of this chain is running; exiting"; exit 0',
+        'fi',
+        # Preemption (scavenger) and scancel send SIGTERM; Slurm requeues a preempted job itself,
+        # so a signalled job must not also resubmit the chain.
+        # A SIGTERM within the last 6 min of the wall time is the time limit, not a preemption:
+        # then the chain must continue (resubmit as after exit 75).
+        'SIGNALLED=0',
+        'on_term() { local left; left=$(squeue -h -j "${SLURM_JOB_ID:-0}" -o %L 2>/dev/null | awk -F: \'{s=0; for (i=1; i<=NF; i++) s=s*60+$i; print s}\'); if [[ -n "$left" && "$left" -lt 360 ]]; then SIGNALLED=2; else SIGNALLED=1; fi; }',
+        "trap on_term TERM",
         'echo "host=$(hostname) job=${SLURM_JOB_ID:-} start=$(date -Is)"',
         ("nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv,noheader || true"
          if cfg.get("device") != "cpu" else 'echo "cpu threads=$JULIA_NUM_THREADS $(lscpu | grep \'Model name\')"'),
@@ -203,9 +210,11 @@ def job_script(*, label: str, env: dict, command: list[str], workdir: Path,
         shlex.join(command),
         "rc=$?",
         'echo "exit=$rc end=$(date -Is)"',
-        'exec 9>&-                              # release the chain lock before resubmitting',
+        'if [[ $SIGNALLED -eq 1 ]]; then echo "signalled (preempted or cancelled): no resubmit; Slurm requeues if preempted"; exit 0; fi',
+        '[[ $SIGNALLED -eq 2 ]] && { echo "wall-time limit reached: continuing the chain"; rc=75; }',
         'if [[ $rc -eq 75 ]]; then',
         '  n=$(( $(cat "$COUNT" 2>/dev/null || echo 0) + 1 )); echo $n > "$COUNT"',
+        '  if [[ -n "$(others)" ]]; then echo "another job of this chain is already queued: no resubmit"; exit 0; fi',
         *resubmit_lines(cfg),
         '  exit 0',
         'fi',

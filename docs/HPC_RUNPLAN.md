@@ -1,6 +1,6 @@
 # Hazel run plan — which stages to run
 
-**Revision:** 18 (2026-12-01). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
+**Revision:** 19 (2026-12-01). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
 
 **GPU budget:** unlimited. Throughput is limited only by the queue, so keep every ACTIVE stage fully submitted. Escalation for failures, wrong-looking data, or a run hitting its caps still applies.
 
@@ -77,6 +77,12 @@ Report in `$LP_HMC_RUNS/OPS_JOURNAL.md`, and to the user when asked, in these ca
 
 ## Revision log
 
+- **r19 (2026-12-01):** answers `ISSUE_scavenger_duplicate_chains_2026-12-01.md`. Fixed in `scripts/slurm_backend.py` (workstation, tests in `tests/test_slurm_backend.py`, all pass):
+  1. **No self-resubmit when signalled.** `job.sh` traps SIGTERM. A preempted (or `scancel`-ed) job exits 0 without `sbatch`; Slurm's requeue continues the chain. A SIGTERM in the last 6 min of the wall time (from `squeue -o %L`) is treated as the time limit and does resubmit, so a slow start cannot end a chain.
+  2. **The per-chain `flock` is gone** (it does not lock across GPFS nodes). Instead, at start a job exits 0 if an **older** job with the same `--job-name` is RUNNING (`squeue --me -n`); comparing job ids makes two jobs that start together agree on which continues. Before resubmitting after exit 75, the job skips `sbatch` if any other job of the chain is already queued.
+  - **Operator steps:** `git pull`; refresh `job.sh` of every active chain through the normal submit path (no `prepare`); keep `ops/dedupe.sh` running as a safety net. Then re-test scavenger with **one** chain (use an `ulineM` row once `ulineM` is prepared, else `ulineJ` −2.588 disordered) and watch for a preemption: expected log line "signalled (preempted or cancelled): no resubmit", the requeued job resumes from the checkpoint, and no second job of the chain appears. If that holds through one preemption (or 24 h without one), move `ulineM`, `ulineJ` and `b15` back to the scavenger config; otherwise keep everything on `short_gpu` and report.
+  - The `b15` Z−1.5 L28 row that ran twice for 18 min: check that its checkpoint loads on the next job (it should resume at ~317k sweeps); if it does not, report before doing anything else with it.
+  - `b15` masses: the L20 result (m_eq −2.312) lies below all planned L28/L32 masses. Keep the started rows unchanged; the workstation will decide on added rows after the L28 result.
 - **r18 (2026-12-01):** under the user's standing approval ("send to hazel"). New first-priority stage `ulineM` (12 rows): the workstation found that the symmetric, lamellar and uniform phases meet near (Z, m²) ≈ (−1.085, −2.77) and that the symmetric→uniform line is direct for Z > −1.085; whether that point is a critical endpoint or a triple point depends on the order of the symmetric→uniform transition there. `ulineM` measures it at Z = −1.075 (L32, L40) and Z = −1.05 (L40; `uline_ext` has L24/L32).
   - **This stage uses Fourier-accelerated HMC** (`CVU_FA`, merged with r15; exact, ~2x cheaper per independent sample; the checkpoint records the sampler and a run refuses to resume with a different one). Before submitting: `FA_GPU=true julia --project=. scripts/test_fourier_acceleration.jl` on one GPU node; journal the output (must print ALL PASS). If it fails, escalate and do not submit.
   - Submit with the scavenger config (2 h jobs). Priority: ahead of everything else, including `ulineJ`. Same fixed-warm-up rules as `uline48`/`ulineJ` (no round-trip gate; exit-3 raise rule as usual).
