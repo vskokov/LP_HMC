@@ -79,7 +79,7 @@ def main() -> int:
                 bars.append(equal_weight(f)[2])
         print(Z, dict(zip(Ls, np.round(bars, 2))))
         ax.plot(Ls, bars, marker=marks[Z], ms=3.5, lw=0.9, color=zcol[Z], mfc="white" if Z < -0.97 else zcol[Z],
-                label=(r"uni–lam, $Z=-1.05$" if Z < -1.02 else fr"sym–uni, $Z={Z:g}$"))
+                label=fr"sym–uni, $Z={Z:g}$")
     Ls, bars = [], []
     for L in (12, 18, 24, 30, 36):
         f = ROOT / "reports" / "cv_umbrella" / "combined" / "Zm2" / f"L{L}" / "analysis.json"
