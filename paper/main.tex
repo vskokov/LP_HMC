@@ -16,6 +16,7 @@
 \newcommand{\pending}[1]{\par\noindent{\color{gray}\small[\emph{Pending:} #1]}\par}
 
 \newcommand{\nm}[1]{\textcolor{red}{[NM: #1]}}
+\newcommand{\reply}[1]{\textcolor{blue}{[Reply: #1]}}
 
 \begin{document}
 
@@ -220,6 +221,8 @@ $\phi_x\propto(-1)^{x_1+x_2+x_3}$, whose ordering is an Ising transition of
 the staggered magnetization, a lattice artifact with no continuum
 counterpart.  All values of $Z$ studied here satisfy $Z\ge-4$, far from this
 regime.
+
+\nm{Is it worth briefly mentioning what happens when $Z < -24$?} \reply{Added the paragraph above.}
 
 \paragraph*{Bare and renormalized couplings.}
 The statements above concern the \emph{bare} dispersion, i.e., the quadratic
@@ -823,7 +826,7 @@ it samples $e^{-H}$ without any discretization error.  Unlike local Metropolis
 updates, HMC moves all field variables collectively, which makes it far more
 efficient for the strongly coupled gradient terms of Eq.~\eqref{eq:H}: a
 single-site update is limited to very small steps by the stiff
-$(\nabla^2\phi)^2$ coupling to its neighbors.
+$(\nabla^2\phi)^2$ coupling to its neighbors. \nm{This makes it sound like Metropolis cannot simulate this system, rather I think it is a matter of practicality.} \reply{Agreed; reworded as a statement about efficiency.}
 
 The force needed for the evolution is
 $F_x=-\partial H/\partial\phi_x=Z(\nabla^2\phi)_x
@@ -1147,7 +1150,7 @@ barrier can.
  ordered-phase values.  (d) Effective exponents from the two largest sizes:
  $y_\eff$ from the slopes at the crossing and $\gamma/\nu|_\eff$ from
  $\chi_{\max}$, compared with the Ising values and the first-order value
- $3$ for both exponents.}
+ $3$ for both exponents \nm{for both exponents}. \nm{Lot of white space in (a), maybe start at $U_4 = 0.1$.} \reply{Both done: caption reworded and panel (a) now starts at $U_4=0.1$.}}
  \label{fig:binder}
 \end{figure*}
 
@@ -1324,7 +1327,7 @@ $Z=-2$ the ordered peak has $d_\eff-1=0.046$, $0.006$, $0.002$ and $0.001$
 for $L=12$, $18$, $24$ and $30$ [Fig.~\ref{fig:lamorder}(b)], and none of the $3.4\times10^6$
 samples beyond the free-energy barrier at $L\ge18$ has $d_\eff>1.5$.  At
 $Z_8$ the lamellar peak of the fixed-shell umbrella ($P_*>0.25$) has
-$d_\eff-1=0.008$ ($L=16$) and $0.002$ ($L=24$).
+$d_\eff-1=0.008$ ($L=16$) and $0.002$ ($L=24$). \nm{Why is $d_\eff - 1$ used at $Z=-2$ and $d_\eff$ at $Z_8$?} \reply{No reason; now $d_\eff-1$ throughout, including the band-coordinate values below.}
 The band coordinate at $Z=-1.3$ and $Z_8$ ($L=20$, off-commensurate) gives
 $d_\eff-1\simeq0.06$--$0.15$ in the ordered peak, the excess coming from
 power spread over neighbouring shells, with fewer than $4\%$ of samples
@@ -1344,7 +1347,7 @@ estimate $\eta\simeq0.030$ of Eq.~\eqref{eq:caille}
 replicas at each $L$ but changes non-monotonically with $L$, between $0.61$
 and $0.81$.  At this large amplitude each box keeps the layer arrangement it
 reaches during equilibration, presumably with a different number of phase
-slips, and these arrangements do not relax to a common one within our runs, so $P_*$
+slips, and these arrangements do not relax to a common one within our runs \nm{?} \reply{Reworded from ``do not anneal on our time scales''.}, so $P_*$
 cannot be fitted versus $L$ there.  The rank measure is not affected: $d_\eff-1$
 falls from $8\times10^{-3}$ at $L=12$ to $3\times10^{-5}$ at $L=40$
 [Fig.~\ref{fig:lamorder}(b)].
