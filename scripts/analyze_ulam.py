@@ -26,11 +26,13 @@ OUT = ROOT / "reports" / "ulam"
 
 
 def classify(x: float, m2: float, p: float) -> str:
-    if m2 < 0.02 and p < 0.02:
+    # absolute shell-power thresholds as in analyze_slam.py: near the junction the melted
+    # (symmetric) box keeps soft long-wavelength power P_max ~ 0.05-0.09 at small k
+    if m2 < 0.02 and p < 0.10:
         return "symmetric"
     if x > 0.85:
         return "uniform"
-    if x < 0.15 and p > 0.02:
+    if x < 0.15 and p >= 0.15:
         return "lamellar"
     return "slab"
 

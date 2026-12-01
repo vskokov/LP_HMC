@@ -17,6 +17,7 @@
 #                                unset = plain HMC.  SK_EPS is then in FA units (≈ 0.2-0.4).
 #   SK_INIT                      random (default, small noise) | uniform | lamellar | slab |
 #                                symslab (x <= L/2 disordered noise, x > L/2 lamellar)
+#                                unisym  (x <= L/2 disordered noise, x > L/2 uniform)
 #   SK_INIT_N                    lamellar start: n wavelengths across L, k = 2πn/L
 #                                (default: nearest to the bare peak k̂² = -Z/2)
 #     uniform  φ = +sqrt(-m²/λ);  lamellar  φ = A cos(kx), A² = 4|m² + Zk̂² + k̂⁴|/(3λ)
@@ -70,7 +71,7 @@ const TAU = Float64(ε) * n_lf
 const INIT = env("SK_INIT", "random")
 const INIT_N = parse(Int, env("SK_INIT_N", "0"))
 const FA = env("SK_FA", "")
-INIT in ("random", "uniform", "lamellar", "slab", "symslab") || error("SK_INIT must be random|uniform|lamellar|slab|symslab")
+INIT in ("random", "uniform", "lamellar", "slab", "symslab", "unisym") || error("SK_INIT must be random|uniform|lamellar|slab|symslab|unisym")
 SAMPLES % BLOCK == 0 || error("SK_SAMPLES must be a multiple of SK_BLOCK")
 
 mkpath(OUT)
@@ -121,8 +122,10 @@ function initial_fields(rng)
     u = sqrt(max(-m2 / Float64(λ), 0.09))
     @printf("init %s: u=%.4f  lamellar n=%d khat2=%.4f A=%.4f\n", INIT, u, n, q, A)
     for r in 1:NR, x in 1:L, y in 1:L
-        if INIT == "symslab" && x <= L ÷ 2
+        if INIT in ("symslab", "unisym") && x <= L ÷ 2
             continue                                   # disordered half: noise only
+        elseif INIT == "unisym"
+            host[x, y, :, r] .+= u                     # uniform half
         elseif INIT == "uniform" || (INIT == "slab" && x <= L ÷ 2)
             host[x, y, :, r] .+= u
         else

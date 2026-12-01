@@ -26,10 +26,15 @@ RUNS = ROOT / "runs" / "cv_umbrella"
 OUT = ROOT / "reports" / "slam"
 
 
+P_LAM, P_SYM = 0.15, 0.10   # absolute shell power: full lamellae have P ~ 0.2-0.4; the symmetric
+                            # phase next to the uniform line has soft long-wavelength power
+                            # up to ~0.08 at small k, which a purely relative rule calls lamellar
+
+
 def classify(p1: float, pref: float) -> str:
-    if p1 > 0.6 * pref:
+    if p1 > 0.6 * pref and p1 >= P_LAM:
         return "lamellar"
-    if p1 < 0.1 * pref:
+    if p1 < 0.1 * pref or p1 < P_SYM:
         return "symmetric"
     return "slab"
 
