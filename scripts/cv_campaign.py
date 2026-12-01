@@ -322,6 +322,23 @@ def stage_rows(stage: str) -> list[dict]:
                           "CVU_BAND_LO": 0.36, "CVU_BAND_HI": 0.62})
                 rows.append(r)
         return rows
+    if stage == "uline1075":
+        # LOCAL: symmetric->uniform order next to the meeting point (~(-1.085,-2.77)): CEP vs
+        # triple point.  M^2 umbrella at Z=-1.075, L=24 (barrier vs uline_ext Z=-1.0/-1.05 at
+        # the same L); sym|uni boxes bracket the line in (-2.82,-2.75).  Fixed warm-up
+        # (min_rt 0, as uline48) and FA-HMC.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        rows = []
+        for k, m2 in enumerate((-2.76, -2.785, -2.81)):
+            for init in ("disordered", "ordered"):
+                seed = 1720 + 10 * k + 1000 * (init == "ordered")
+                r = umbrella_row(stage, -1.075, 0.0, 24, m2, seed, smax=0.55, min_rt=0.0,
+                                 max_therm=600000, samples=8000, kind="M2", init=init,
+                                 therm=300000, fa=FA)
+                r.pop("CVU_SHELL_Q")
+                r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
+                rows.append(r)
+        return rows
     if stage == "uline_ext":
         # Run plan r8.  The renormalized S(k) peak slides to k -> 0 near the transition
         # for Z >= -1.05 (Z=-1.0, m2=-2.6: m2_eff ~ 0.002 at L=48), so the uniform
@@ -836,7 +853,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "b15")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "b15")
 
 
 def manifest(stage: str) -> Path:
