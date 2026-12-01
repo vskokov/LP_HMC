@@ -43,7 +43,7 @@ def _junc_runs(init: str):
     """junc* rows record their start in diagnostics.json ("init"): symslab rows belong here,
     slab (uniform|lamellar) rows to analyze_ulam.py."""
     out = []
-    for obs in [*RUNS.glob("junc*/Z*/L*/*/obs.csv"), *RUNS.glob("trip/Z*/L*/*/obs.csv")]:
+    for obs in [*RUNS.glob("junc*/Z*/L*/*/obs.csv"), *RUNS.glob("trip*/Z*/L*/*/obs.csv")]:
         d = obs.parent / "diagnostics.json"
         if d.is_file() and json.loads(d.read_text()).get("init") == init:
             out.append(obs)

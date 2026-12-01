@@ -187,7 +187,7 @@ def junction_points(zmin: float = -1.105, zmax: float = -0.94) -> pd.DataFrame:
         rows.append((round(r.Z, 4), r.m2, st))
     u = pd.read_csv(ROOT / "reports" / "ulam" / "replicas.csv")
     for r in u.itertuples():
-        unisym = r.run.startswith("trip/") and ("s984" in r.run or "s985" in r.run or "s986" in r.run)
+        unisym = r.run.startswith("trip") and any(k in r.run for k in ("s984", "s985", "s986", "s990", "s992", "s994"))
         if r.layers != "perp" and not unisym:
             continue
         rows.append((round(r.Z, 4), r.m2, r.state))
