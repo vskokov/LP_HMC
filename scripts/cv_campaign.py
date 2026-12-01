@@ -62,7 +62,7 @@ BASE = Path(os.environ.get("LP_HMC_RUNS", ROOT / "runs")) / "cv_umbrella"
 SCRIPT = ROOT / "scripts" / "cv_umbrella.jl"
 SK_SCRIPT = ROOT / "scripts" / "sk_symmetric.jl"
 SCRIPT_OF = {"zeff": SK_SCRIPT, "zeff2": SK_SCRIPT, "ulam": SK_SCRIPT, "ulam2": SK_SCRIPT, "zeff3": SK_SCRIPT, "zeff4": SK_SCRIPT,
-             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "junc3": SK_SCRIPT, "junc4": SK_SCRIPT, "junc5": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT,
+             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "junc3": SK_SCRIPT, "junc4": SK_SCRIPT, "junc5": SK_SCRIPT, "junc6": SK_SCRIPT, "trip": SK_SCRIPT, "trip2": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT,
              "zeffL": SK_SCRIPT, "ulamL": SK_SCRIPT}          # stages not driven by cv_umbrella.jl
 Z_P8 = -8 * math.sin(math.pi / 8) ** 2           # -1.171573
 Q_P8 = 4 * math.sin(math.pi / 8) ** 2            # 0.585786
@@ -322,6 +322,45 @@ def stage_rows(stage: str) -> list[dict]:
                           "CVU_BAND_LO": 0.36, "CVU_BAND_HI": 0.62})
                 rows.append(r)
         return rows
+    if stage == "ulineM":
+        # Run plan r18 (Hazel, 2 h jobs, scavenger_gpu).  The three phases meet near
+        # (Z,m2) ~ (-1.085,-2.77) (local direct coexistence, 2026-12-01); critical endpoint vs
+        # triple point is decided by the order of the symmetric->uniform line as it arrives.
+        # M^2 umbrella at Z=-1.075 (L=32, 40; sym|uni boxes bracket the line in (-2.82,-2.75))
+        # and Z=-1.05 (L=40; L24 m_eq -2.700, uline_ext L32 on Hazel).  Fixed warm-up
+        # (min_rt 0, as uline48/ulineJ), Fourier-accelerated HMC (2x cheaper, tested).
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        therm = {32: 300000, 40: 200000}
+        rows = []
+        for Z, L, ms, s0 in ((-1.075, 32, (-2.77, -2.79), 3700), (-1.075, 40, (-2.775, -2.795), 3800),
+                             (-1.05, 40, (-2.700, -2.710), 3900)):
+            for k, m2 in enumerate(ms):
+                for init in ("disordered", "ordered"):
+                    seed = s0 + 10 * k + 1000 * (init == "ordered")
+                    r = umbrella_row(stage, Z, 0.0, L, m2, seed, smax=0.55, min_rt=0.0,
+                                     max_therm=therm[L] + 200000, samples=8000, kind="M2",
+                                     init=init, therm=therm[L], fa=FA)
+                    r.pop("CVU_SHELL_Q")
+                    r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
+                    rows.append(r)
+        return rows
+    if stage == "uline1075":
+        # LOCAL: symmetric->uniform order next to the meeting point (~(-1.085,-2.77)): CEP vs
+        # triple point.  M^2 umbrella at Z=-1.075, L=24 (barrier vs uline_ext Z=-1.0/-1.05 at
+        # the same L); sym|uni boxes bracket the line in (-2.82,-2.75).  Fixed warm-up
+        # (min_rt 0, as uline48) and FA-HMC.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        rows = []
+        for k, m2 in enumerate((-2.76, -2.785, -2.81)):
+            for init in ("disordered", "ordered"):
+                seed = 1720 + 10 * k + 1000 * (init == "ordered")
+                r = umbrella_row(stage, -1.075, 0.0, 24, m2, seed, smax=0.55, min_rt=0.0,
+                                 max_therm=600000, samples=8000, kind="M2", init=init,
+                                 therm=300000, fa=FA)
+                r.pop("CVU_SHELL_Q")
+                r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
+                rows.append(r)
+        return rows
     if stage == "uline_ext":
         # Run plan r8.  The renormalized S(k) peak slides to k -> 0 near the transition
         # for Z >= -1.05 (Z=-1.0, m2=-2.6: m2_eff ~ 0.002 at L=48), so the uniform
@@ -499,6 +538,51 @@ def stage_rows(stage: str) -> list[dict]:
                 rows.append(sk_row(stage, Z, 48, m2, seed, samples=4000, skip=25, therm=2000,
                                    init=("slab", n), fa=FA))
         return rows
+    if stage == "trip2":
+        # LOCAL: refine the triple point (~(-1.085,-2.77)) and the pocket tip (~Z=-1.02), with
+        # L=64 checks of the re-entrant symmetric strip.  FA-HMC.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        spec = [(-1.09, 48, 6, "unisym", (-2.78, -2.82), 9901), (-1.08, 48, 6, "symslab", (-2.74, -2.78), 9911),
+                (-1.08, 48, 6, "unisym", (-2.76, -2.80), 9921), (-1.0125, 48, 5, "symslab", (-2.50, -2.54), 9931),
+                (-1.05, 64, 7, "unisym", (-2.69,), 9941), (-1.075, 64, 7, "symslab", (-2.73,), 9951)]
+        rows = []
+        for Z, L, n, init, ms, s0 in spec:
+            for k, m2 in enumerate(ms):
+                rows.append(sk_row(stage, Z, L, m2, s0 + k, samples=4000, skip=25, therm=2000,
+                                   init=(init, n), fa=FA))
+        return rows
+    if stage == "trip":
+        # LOCAL: with absolute shell-power classification (2026-12-01) the lamellar region near
+        # the junction is a pocket: at Z=-1.075..-1.025 the symmetric phase reappears between
+        # the lamellae and the uniform phase (e.g. Z=-1.075: lamellar to -2.70, symmetric at
+        # -2.75, uniform at -2.85).  Locate the triple point (sym, lam, uni) near Z=-1.1..-1.08
+        # and test the symmetric<->uniform line directly with a new half-symmetric/half-uniform
+        # start (unisym).  L=48, FA-HMC.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        spec = [(-1.1, "symslab", 6, (-2.75, -2.85), 9801), (-1.1, "slab", 6, (-2.85,), 9811),
+                (-1.09, "symslab", 6, (-2.70, -2.78), 9821), (-1.09, "slab", 6, (-2.78, -2.86), 9831),
+                (-1.1, "unisym", 6, (-2.80, -2.88), 9841), (-1.075, "unisym", 6, (-2.75, -2.82), 9851),
+                (-1.05, "unisym", 5, (-2.66, -2.72), 9861)]
+        rows = []
+        for Z, init, n, ms, s0 in spec:
+            for k, m2 in enumerate(ms):
+                rows.append(sk_row(stage, Z, 48, m2, s0 + k, samples=4000, skip=25, therm=2000,
+                                   init=(init, n), fa=FA))
+        return rows
+    if stage == "junc6":
+        # LOCAL: the band-CV umbrella (bJ, L=24) finds the lamellar peak dominant at Z=-1.0 for
+        # -2.54 < m2 < -2.42 and at -1.025 down to -2.62, so the junction may lie at Z > -1.0.
+        # Direct coexistence (L=48, FA) on both sides of the M^2-umbrella line at Z=-0.975
+        # (L24 m_eq ~ -2.53) and -0.95 (-2.478).
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        spec = [(-0.975, "symslab", (-2.47, -2.51), 9701), (-0.975, "slab", (-2.55, -2.59), 9711),
+                (-0.95, "symslab", (-2.42, -2.46), 9721), (-0.95, "slab", (-2.50, -2.54), 9731)]
+        rows = []
+        for Z, init, ms, s0 in spec:
+            for k, m2 in enumerate(ms):
+                rows.append(sk_row(stage, Z, 48, m2, s0 + k, samples=4000, skip=25, therm=2000,
+                                   init=(init, 5), fa=FA))
+        return rows
     if stage == "junc5":
         # LOCAL: the symmetric|lamellar boxes at Z=-1.05 (-2.38/-2.42) and -1.025 (-2.42/-2.46)
         # did not resolve at L=48 (junc4).  Longer L=64 runs at the middle masses.  FA-HMC.
@@ -525,8 +609,10 @@ def stage_rows(stage: str) -> list[dict]:
         FA = (1.0, -1.0, 0.5, 0.12, 13)
         rows = []
         for i, (Z, m2) in enumerate(((-1.0, -2.53), (-1.0, -2.57), (-1.025, -2.53), (-1.025, -2.57))):
+            # 0 round trips after 440k sweeps with the 30% gate: fixed warm-up instead
+            # (as uline48, r14); sampling parameters unchanged, the started row resumes.
             r = umbrella_row(stage, Z, 0.42, 24, m2, 9500 + i, smax=0.5, kind="band",
-                             max_therm=600000, fa=FA)
+                             max_therm=600000, fa=FA, min_rt=0.0, therm=300000)
             r.update({"CVU_BAND_LO": 0.2, "CVU_BAND_HI": 0.7})
             rows.append(r)
         return rows
@@ -789,7 +875,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "b15")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15")
 
 
 def manifest(stage: str) -> Path:

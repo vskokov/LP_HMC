@@ -72,7 +72,7 @@ def main() -> int:
     use_prd()
     fig, axs = plt.subplots(2, 2, figsize=figsize("double", 0.62))
     (a, b), (c, d) = axs
-    draw_curves(a, PANEL_A, (-0.86, -0.72), (-0.02, 0.68), r"(a) $Z=1$")
+    draw_curves(a, PANEL_A, (-0.86, -0.72), (0.1, 0.68), r"(a) $Z=1$")
     a.legend(fontsize=6.5, frameon=False, loc="lower left")
     draw_curves(b, PANEL_B, (-2.42, -2.29), (-3.6, 0.75), r"(b) $Z=-0.9$",
                 label_pos=(0.03, 0.66), ha="left")

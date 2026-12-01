@@ -66,32 +66,73 @@ class SlurmBackendTest(unittest.TestCase):
                 os.environ["PATH"] = old
             self.assertEqual((wd / "slurm" / "continuations").read_text().strip(), "4")
 
-    def test_lock_blocks_second_job_of_chain(self):
-        """A requeued job and an already-submitted continuation never run together."""
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp = Path(tmp); bindir = tmp / "bin"; bindir.mkdir()
-            fake = bindir / "sbatch"; fake.write_text('#!/bin/bash\ntrue\n')   # submit only
-            fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
-            wd = tmp / "run"; ran = tmp / "ran"
-            cfg = sb.load_config(Path("/nonexistent"), {"modules": [], "max_continuations": 4})
-            old = os.environ["PATH"]; os.environ["PATH"] = f"{bindir}:{old}"
-            try:
-                sb.submit_rows_slurm([{}], env_of=lambda r: {}, command=["bash", "-c", f"echo x >> {ran}"],
-                                     workdir_of=lambda r: wd, done_of=lambda r: wd / "done",
-                                     label=lambda r: "j", cfg=cfg)
-                job = wd / "slurm" / "job.sh"
-                runs_before = ran.read_text().count("x") if ran.exists() else 0
-                holder = subprocess.Popen(["flock", "-x", str(wd / "slurm" / "chain.lock"),
-                                           "sleep", "3"])          # another job of the chain runs
-                import time; time.sleep(0.5)
-                out = subprocess.run(["bash", str(job)], capture_output=True, text=True)
-                holder.wait()
-            finally:
-                os.environ["PATH"] = old
-            self.assertEqual(out.returncode, 0)
-            self.assertIn("holds the lock", out.stdout)
-            self.assertEqual(ran.read_text().count("x") if ran.exists() else 0, runs_before)   # not started
+    def _chain(self, tmp, command, squeue_out="", squeue_left=""):
+        """Write job.sh with fake sbatch (logs, does not run) and fake squeue."""
+        bindir = tmp / "bin"; bindir.mkdir(exist_ok=True)
+        log = tmp / "sbatch.log"
+        (bindir / "sbatch").write_text(f'#!/bin/bash\necho "$@" >> {log}\n')
+        (bindir / "squeue").write_text(
+            "#!/bin/bash\n"
+            f'if [[ "$*" == *"-o %L"* ]]; then echo "{squeue_left}"; else printf "{squeue_out}"; fi\n')
+        for f in ("sbatch", "squeue"):
+            (bindir / f).chmod(0o755)
+        wd = tmp / "run"
+        cfg = sb.load_config(Path("/nonexistent"), {"modules": [], "max_continuations": 4})
+        old = os.environ["PATH"]; os.environ["PATH"] = f"{bindir}:{old}"
+        try:
+            sb.submit_rows_slurm([{}], env_of=lambda r: {}, command=command,
+                                 workdir_of=lambda r: wd, done_of=lambda r: wd / "done",
+                                 label=lambda r: "j", cfg=cfg)
+        finally:
+            os.environ["PATH"] = old
+        log.write_text("")                       # forget the initial submission
+        env = dict(os.environ, PATH=f"{bindir}:{os.environ['PATH']}",
+                   SLURM_JOB_ID="500", SLURM_JOB_NAME="chainname")
+        return wd / "slurm" / "job.sh", log, env
 
+    def test_older_running_job_of_chain_wins(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp); ran = tmp / "ran"
+            job, log, env = self._chain(tmp, ["bash", "-c", f"echo x >> {ran}"], squeue_out="499 R\\n500 R\\n")
+            out = subprocess.run(["bash", str(job)], capture_output=True, text=True, env=env)
+            self.assertEqual(out.returncode, 0)
+            self.assertIn("older job of this chain is running", out.stdout)
+            self.assertFalse(ran.exists())
+            # a NEWER running copy does not stop the older one
+            job, log, env = self._chain(tmp, ["bash", "-c", f"echo x >> {ran}"], squeue_out="501 R\\n")
+            subprocess.run(["bash", str(job)], capture_output=True, text=True, env=env)
+            self.assertTrue(ran.exists())
+
+    def test_no_resubmit_when_chain_already_queued(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            job, log, env = self._chain(tmp, ["bash", "-c", "exit 75"], squeue_out="600 PD\\n")
+            out = subprocess.run(["bash", str(job)], capture_output=True, text=True, env=env)
+            self.assertIn("already queued", out.stdout)
+            self.assertEqual(log.read_text().strip(), "")
+
+    def _signalled(self, left):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            # the simulation gets SIGTERM (as on preemption), checkpoints and exits 75
+            prog = "trap 'exit 75' TERM; sleep 5 & wait"
+            job, log, env = self._chain(tmp, ["bash", "-c", prog], squeue_left=left)
+            p = subprocess.Popen(["bash", str(job)], stdout=subprocess.PIPE, text=True, env=env,
+                                 start_new_session=True)
+            import time, signal; time.sleep(1.0)
+            os.killpg(p.pid, signal.SIGTERM)         # Slurm signals every process of the job
+            out, _ = p.communicate(timeout=20)
+            return out, log.read_text().strip()
+
+    def test_preempted_job_does_not_resubmit(self):
+        out, log = self._signalled("1:20:00")
+        self.assertIn("no resubmit", out)
+        self.assertEqual(log, "")
+
+    def test_walltime_sigterm_continues_chain(self):
+        out, log = self._signalled("0:03:00")
+        self.assertIn("wall-time limit", out)
+        self.assertNotEqual(log, "")
 
 if __name__ == "__main__":
     unittest.main()

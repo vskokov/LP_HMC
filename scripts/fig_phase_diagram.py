@@ -156,17 +156,49 @@ def symlam_fit(lam, SL):
     to within 0.005 (the sharpness of a bracket edge: e.g. Z = -1.75, -2.05 splits 7:1)."""
     from scipy.interpolate import UnivariateSpline
     pts = [(p["Z"], p["m2"], max(p["err"], 0.02)) for p in lam if p["kind"] == "filled"]
-    pts += [(Z, 0.5 * (lo + hi), (hi - lo) / np.sqrt(12)) for Z, lo, hi in SL if lo is not None and hi is not None]
+    pts += [(Z, 0.5 * (lo + hi), (hi - lo) / np.sqrt(12)) for Z, lo, hi in SL
+            if lo is not None and hi is not None and Z <= -1.1 + 1e-6]
     if len(pts) < 5:
         return None
     pts.sort()
     Z, m, s = map(np.array, zip(*pts))
     sp = UnivariateSpline(Z, m, w=1 / s, k=3, s=2 * len(Z))
     for Zb, lo, hi in SL:
+        if Zb > -1.1 + 1e-6:
+            continue
         v = float(sp(Zb))
         if (lo is not None and v < lo - 0.005) or (hi is not None and v > hi + 0.005):
             print(f"WARNING: sym-lam fit {v:.3f} outside bracket at Z={Zb}: ({lo}, {hi})")
     return sp
+
+
+def junction_points(zmin: float = -1.105, zmax: float = -0.94) -> pd.DataFrame:
+    """Winning phase at every simulated (Z, m2) near the junction, from all direct-coexistence
+    boxes: symmetric|lamellar (slam), uniform|lamellar and symmetric|uniform (ulam).  Votes
+    come from boxes with the layers perpendicular to the interfaces; in symmetric|uniform
+    boxes (no layers) every box votes.  A slam box that ends uniformly ordered (M2 > 0.2)
+    votes uniform.  Unresolved (slab) boxes do not vote.  Winner: majority; else 'mixed'."""
+    rows = []
+    s = pd.read_csv(ROOT / "reports" / "slam" / "replicas.csv")
+    for r in s.itertuples():
+        if r.layers != "perp":
+            continue
+        st = "uniform" if r.M2 > 0.2 else r.state
+        rows.append((round(r.Z, 4), r.m2, st))
+    u = pd.read_csv(ROOT / "reports" / "ulam" / "replicas.csv")
+    for r in u.itertuples():
+        unisym = r.run.startswith("trip") and any(k in r.run for k in ("s984", "s985", "s986", "s990", "s992", "s994"))
+        if r.layers != "perp" and not unisym:
+            continue
+        rows.append((round(r.Z, 4), r.m2, r.state))
+    t = pd.DataFrame(rows, columns=["Z", "m2", "state"])
+    t = t[(t.Z >= zmin) & (t.Z <= zmax) & t.state.isin(["symmetric", "lamellar", "uniform"])]
+    out = []
+    for (Z, m2), g in t.groupby(["Z", "m2"]):
+        vc = g.state.value_counts()
+        win = vc.index[0] if (len(vc) == 1 or vc.iloc[0] > vc.iloc[1]) else "mixed"
+        out.append({"Z": Z, "m2": m2, "phase": win, "n": int(vc.sum())})
+    return pd.DataFrame(out)
 
 
 # unbiased L=48 chains: (Z, last fully symmetric m2, first m2 with nucleated order, state)
@@ -191,8 +223,18 @@ def moat_bounds() -> pd.DataFrame:
     return t[(t.kind == "below") & (t.Z >= -0.95) & (t.Z <= -0.6) & (t.L >= 64)].sort_values("Z")
 
 
-def draw(ax, U, lam, H, inset=False, UL=(), MO=None, SL=()):
+def draw(ax, U, lam, H, inset=False, UL=(), MO=None, SL=(), JP=None):
     ms = 3.2 if not inset else 3.6
+    ZJ = -1.1 + 1e-6            # brackets for Z <= -1.1; the junction region is drawn point by point
+    UL = [b for b in UL if b[0] <= ZJ]
+    SL = [b for b in SL if b[0] <= ZJ]
+    if JP is not None and len(JP):
+        sty = {"symmetric": dict(marker="o", mfc="white", mec="0.35"),
+               "lamellar": dict(marker="s", mfc=C_MOD, mec=C_MOD),
+               "uniform": dict(marker="D", mfc=C_UNI, mec=C_UNI),
+               "mixed": dict(marker="o", mfc="0.75", mec="0.5")}
+        for ph, g in JP.groupby("phase"):
+            ax.plot(g.Z, g.m2, ls="", ms=ms - 0.6, mew=0.6, zorder=5, **sty[ph])
     slmid = []
     for Z, lo, hi in SL:
         if hi is None:
@@ -225,7 +267,8 @@ def draw(ax, U, lam, H, inset=False, UL=(), MO=None, SL=()):
     if mid:
         z, m = zip(*sorted(mid))
         ax.plot(z, m, ":", lw=1.0, color=C_UM, zorder=2)
-    ax.fill_betweenx([-2.62, -2.30], -1.10, -1.05, color="0.88", lw=0, zorder=0)  # peak -> k=0 at the transition
+    if not inset:
+        ax.fill_betweenx([-2.62, -2.30], -1.10, -1.05, color="0.88", lw=0, zorder=0)  # peak -> k=0 at the transition
     # symmetric -> uniform
     cont = U.Z >= -0.75
     ax.plot(U.Z, U.m_chi_max, "-", lw=1.0, color=C_UNI, zorder=2)
@@ -245,7 +288,7 @@ def draw(ax, U, lam, H, inset=False, UL=(), MO=None, SL=()):
         ax.plot([Z, Z], [lo, hi], "-", lw=2.2, color=c, alpha=0.35, solid_capstyle="butt", zorder=1)
     sp = symlam_fit(lam, SL)
     if sp is not None:
-        zz = np.linspace(-3.0, -1.075, 200)
+        zz = np.linspace(-3.0, -1.1, 200)
         ax.plot(zz, sp(zz), "--", lw=1.0, color=C_MOD, zorder=2)
     if not inset:
         ax.plot([0], [0], "o", ms=3.5, mfc="white", mec="k", mew=0.8)
@@ -271,6 +314,8 @@ def main() -> int:
     use_prd()
     fig, (ax, bx) = plt.subplots(2, 1, figsize=figsize("single", 1.75),
                                  gridspec_kw={"height_ratios": [1.45, 1]})
+    JP = junction_points()
+    print(JP.sort_values(["Z", "m2"]).to_string(index=False))
     draw(ax, U, lam, H, UL=UL, MO=MO, SL=SL)
     MB = moat_bounds()
     ax.set_xlim(-3.15, 2.1)
@@ -286,10 +331,10 @@ def main() -> int:
     ax.text(0.98, 0.45, "PRELIMINARY", transform=ax.transAxes, ha="right", va="bottom", fontsize=6.5, color="0.5")
     ax.text(0.02, 0.98, "(a)", transform=ax.transAxes, va="top", fontsize=8)
 
-    zx, zy = (-1.45, -0.25), (-3.0, -1.40)
+    zx, zy = (-1.15, -0.90), (-2.95, -2.30)
     from matplotlib.patches import Rectangle
     ax.add_patch(Rectangle((zx[0], zy[0]), zx[1] - zx[0], zy[1] - zy[0], fill=False, ec="0.5", lw=0.5, ls="--"))
-    draw(bx, U, lam, H, inset=True, UL=UL, MO=MO, SL=SL)
+    draw(bx, U, lam, H, inset=True, UL=UL, MO=MO, SL=SL, JP=JP)
     for a, ms in ((ax, 3.2), (bx, 3.6)):
         if len(MB) and len(MO):
             x0 = MO[MO.kind == "crossing"].sort_values("Z").iloc[0]
@@ -300,9 +345,16 @@ def main() -> int:
     bx.set_xlabel(r"$Z$")
     bx.set_ylabel(r"$m^2$")
     bx.text(0.02, 0.98, "(b)", transform=bx.transAxes, va="top", fontsize=8)
-    bx.text(-1.3, -1.6, "symmetric (moat)", fontsize=7, color="0.3")
-    bx.text(-0.75, -2.75, "uniform", fontsize=7)
-    bx.text(-1.42, -2.7, "lamellar", fontsize=7)
+    from matplotlib.lines import Line2D as _L
+    bx.legend(handles=[_L([], [], marker="o", ls="", mfc="white", mec="0.35", ms=3.2, label="symmetric"),
+                       _L([], [], marker="s", ls="", mfc=C_MOD, mec=C_MOD, ms=3.2, label="lamellar"),
+                       _L([], [], marker="D", ls="", mfc=C_UNI, mec=C_UNI, ms=3.2, label="uniform"),
+                       _L([], [], marker="o", ls="", mfc="0.75", mec="0.5", ms=3.2, label="split")],
+              fontsize=5.6, frameon=False, loc="lower right", bbox_to_anchor=(1.0, 0.0),
+              handletextpad=0.2, labelspacing=0.25)
+    bx.text(-1.02, -2.33, "symmetric", fontsize=7, color="0.3", va="top")
+    bx.text(-0.93, -2.62, "uniform", fontsize=7, ha="right")
+    bx.text(-1.14, -2.62, "lamellar", fontsize=7, color=C_MOD)
 
     from matplotlib.lines import Line2D
     h = [Line2D([], [], marker="o", ls="-", color=C_UNI, ms=3, label="sym–uni, continuous"),

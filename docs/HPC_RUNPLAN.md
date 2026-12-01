@@ -1,6 +1,6 @@
 # Hazel run plan — which stages to run
 
-**Revision:** 17 (2026-11-29). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
+**Revision:** 19 (2026-12-01). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
 
 **GPU budget:** unlimited. Throughput is limited only by the queue, so keep every ACTIVE stage fully submitted. Escalation for failures, wrong-looking data, or a run hitting its caps still applies.
 
@@ -37,6 +37,7 @@ Submit ACTIVE stages in the order listed. When the queue is congested, earlier r
 | — | `p9_pilot` | DONE (2 of 4) | 4 | — | m² = −2.20, −2.35 complete; −2.50/−2.65 superseded by `p9_mixed`. Keep checkpoints, do not resubmit. |
 | — | `p9_mixed` | DONE | 4 | — | complete 2026-11-21; analysed on the workstation (r5 log). |
 | 5l | `ulineJ` | **ACTIVE (new, r17; replaces `uline40`)** | 4 | G1 at Z = −1.0, L = 48: the symmetric side right next to the junction | M² CV like `uline48`: m² −2.588, −2.596 × disordered/ordered; 632 windows; fixed warm-up 200k sweeps, `min_rt` 0, cap 400k; 8000 samples. Long rows: submit with `--config configs/hpc/hazel_scavenger.json` once scavenger_gpu works (else short_gpu). Priority right after `uline_ext`. |
+| 5n | `ulineM` | **ACTIVE (new, r18), first priority** | 12 | order of the symmetric→uniform line at the meeting point of the three phases (critical endpoint vs triple point) | M² CV, **Fourier-accelerated HMC** (`CVU_FA=1,-1,0.5`, ε 0.12, n_lf 13; adapts as usual). Z = −1.075: L32 (m² −2.77, −2.79), L40 (−2.775, −2.795); Z = −1.05: L40 (−2.700, −2.710); disordered/ordered starts. Fixed warm-up 300k (L32) / 200k (L40) sweeps, `min_rt` 0, cap +200k; 8000 samples. Submit on `short_gpu` until the r19 scavenger re-test passes, then the scavenger config. |
 | — | `uline40` | **DROPPED (r17)** | 4 | — | Never prepared; replaced by `ulineJ`. Do not prepare or submit. |
 | 5m | `b15` | **ACTIVE (new, r16)** | 5 | symmetric→lamellar barrier vs L at Z = −1.5 | Band CV k̂² ∈ [0.45, 0.85]; L20 (m² −2.17, −2.23), L28 (−2.20), L32 (−2.19, −2.23); caps as `bline`. Same submission rule as `uline40`. Priority after `bline2`. |
 | 5k | `p8_shift` | **ACTIVE again (r15)** | 5 | shell-coordinate (bare q, p = 8) coexistence at Z = −1.1716 below the band-CV line: L24 (m² −2.75, −2.85), L32 (−2.78, −2.86, −2.94) | Already prepared (r5); **do not prepare again**. Resume the existing checkpoints: remove its 5 rows from `ops/cancelled_rows.txt` if listed, add it to `submit`/`status`. Same profile, gate and caps as when held. Priority: just before `b8_mixed`. |
@@ -56,10 +57,11 @@ python3 scripts/cv_campaign.py prepare --stage bline                            
 python3 scripts/cv_campaign.py prepare --stage bline2                                # once (r11)
 python3 scripts/cv_campaign.py prepare --stage zeffL ulamL                           # once (r12)
 python3 scripts/cv_campaign.py prepare --stage ulineJ b15                          # once (r16/r17)
-python3 scripts/cv_campaign.py --config configs/hpc/hazel_scavenger.json submit --stage ulineJ b15   # r16/r17 (short_gpu config if scavenger is not granted)
+python3 scripts/cv_campaign.py prepare --stage ulineM                              # once (r18)
+python3 scripts/cv_campaign.py --config configs/hpc/hazel_scavenger.json submit --stage ulineM ulineJ b15   # r16-r18 (short_gpu config if scavenger is not granted)
 python3 scripts/cv_campaign.py submit  --stage bline bline2 zeffL ulamL s2_zm2_ext b8 b13 uline_ext p8_shift   # p8_shift: r15
 python3 scripts/cv_campaign.py --lmax 20 submit --stage b8_mixed          # r9: L=20 rows only
-python3 scripts/cv_campaign.py status  --stage uline ulineJ b15 bline bline2 zeffL ulamL s2_zm2_ext b8 b13 uline_ext p8_shift b8_mixed
+python3 scripts/cv_campaign.py status  --stage uline ulineM ulineJ b15 bline bline2 zeffL ulamL s2_zm2_ext b8 b13 uline_ext p8_shift b8_mixed
 ```
 
 `prepare` must not be rerun for a stage that already has runs (HPC_AGENT.md §3). When a later revision adds rows to an existing stage, the revision says explicitly how to add them.
@@ -75,6 +77,16 @@ Report in `$LP_HMC_RUNS/OPS_JOURNAL.md`, and to the user when asked, in these ca
 
 ## Revision log
 
+- **r19 (2026-12-01):** answers `ISSUE_scavenger_duplicate_chains_2026-12-01.md`. Fixed in `scripts/slurm_backend.py` (workstation, tests in `tests/test_slurm_backend.py`, all pass):
+  1. **No self-resubmit when signalled.** `job.sh` traps SIGTERM. A preempted (or `scancel`-ed) job exits 0 without `sbatch`; Slurm's requeue continues the chain. A SIGTERM in the last 6 min of the wall time (from `squeue -o %L`) is treated as the time limit and does resubmit, so a slow start cannot end a chain.
+  2. **The per-chain `flock` is gone** (it does not lock across GPFS nodes). Instead, at start a job exits 0 if an **older** job with the same `--job-name` is RUNNING (`squeue --me -n`); comparing job ids makes two jobs that start together agree on which continues. Before resubmitting after exit 75, the job skips `sbatch` if any other job of the chain is already queued.
+  - **Operator steps:** `git pull`; refresh `job.sh` of every active chain through the normal submit path (no `prepare`); keep `ops/dedupe.sh` running as a safety net. Then re-test scavenger with **one** chain (use an `ulineM` row once `ulineM` is prepared, else `ulineJ` −2.588 disordered) and watch for a preemption: expected log line "signalled (preempted or cancelled): no resubmit", the requeued job resumes from the checkpoint, and no second job of the chain appears. If that holds through one preemption (or 24 h without one), move `ulineM`, `ulineJ` and `b15` back to the scavenger config; otherwise keep everything on `short_gpu` and report.
+  - The `b15` Z−1.5 L28 row that ran twice for 18 min: check that its checkpoint loads on the next job (it should resume at ~317k sweeps); if it does not, report before doing anything else with it.
+  - `b15` masses: the L20 result (m_eq −2.312) lies below all planned L28/L32 masses. Keep the started rows unchanged; the workstation will decide on added rows after the L28 result.
+- **r18 (2026-12-01):** under the user's standing approval ("send to hazel"). New first-priority stage `ulineM` (12 rows): the workstation found that the symmetric, lamellar and uniform phases meet near (Z, m²) ≈ (−1.085, −2.77) and that the symmetric→uniform line is direct for Z > −1.085; whether that point is a critical endpoint or a triple point depends on the order of the symmetric→uniform transition there. `ulineM` measures it at Z = −1.075 (L32, L40) and Z = −1.05 (L40; `uline_ext` has L24/L32).
+  - **This stage uses Fourier-accelerated HMC** (`CVU_FA`, merged with r15; exact, ~2x cheaper per independent sample; the checkpoint records the sampler and a run refuses to resume with a different one). Before submitting: `FA_GPU=true julia --project=. scripts/test_fourier_acceleration.jl` on one GPU node; journal the output (must print ALL PASS). If it fails, escalate and do not submit.
+  - Submit with the scavenger config (2 h jobs). Priority: ahead of everything else, including `ulineJ`. Same fixed-warm-up rules as `uline48`/`ulineJ` (no round-trip gate; exit-3 raise rule as usual).
+  - When a (Z, L) of `ulineM` has all four rows complete, push it with the next sync; no analysis on the cluster.
 - **r17 (2026-11-29):** under the user's standing approval. Replace the r16 stage `uline40` (never prepared) by `ulineJ` (4 rows, Z = −1.0, L = 48). Workstation direct coexistence put the junction at −1.05 < Z_J < −1.0, so at Z = −1.05 the M² umbrella measures uniform vs lamellar; the first-order test belongs at Z = −1.0. Everything else in r16 (scavenger config, test chain, `b15`, lock check) stands; use `ulineJ` disordered −2.588 as the scavenger test chain.
 - **r16 (2026-11-29):** under the user's standing approval. Hazel **scavenger_gpu** (pilot, expected to be granted 2026-11-30): `--partition=gpu_partners --qos=scavenger_gpu`, one named GPU model per job, preemptable after 30 min with a 5 min grace, then requeued with the same job ID and the batch script re-run from line 1 (our `job.sh` resumes from the checkpoint and exits at once if the run is complete). Long jobs are not scheduled, so keep **2 h jobs with self-continuation**: new config `configs/hpc/hazel_scavenger.json` = `hazel.json` with `qos=scavenger_gpu`.
   - **First:** `sqos` to confirm access and read the per-model ceilings; submit one test chain (r17: `ulineJ` disordered −2.588) with the scavenger config; journal whether it starts, its GPU, and any preemption/requeue (check that the requeued run resumes from its checkpoint and that no duplicate chain appears).

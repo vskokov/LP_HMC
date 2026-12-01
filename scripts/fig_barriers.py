@@ -102,7 +102,7 @@ def main() -> int:
     ax.set_xlabel(r"$L$")
     ax.set_ylabel(r"$\Delta F/T$")
     ax.legend(fontsize=5.6, frameon=False, loc="upper left", bbox_to_anchor=(0.06, 1.0), ncol=2, handlelength=1.6)
-    ax.text(0.02, 0.97, "(a)", transform=ax.transAxes, va="top", fontsize=8)
+    ax.text(0.97, 0.04, "(a)", transform=ax.transAxes, ha="right", va="bottom", fontsize=8)
 
     for L, camp in sorted(SOURCES[-0.95].items()):
         ew = equal_weight(REP / camp / f"L{L}" / "hist_all.npz")
