@@ -820,8 +820,10 @@ Because the discretization does not conserve the energy exactly, the
 proposed configuration is accepted with the Metropolis probability
 $\min(1,e^{-\Delta H})$.  This accept--reject step makes the algorithm exact:
 it samples $e^{-H}$ without any discretization error.  Unlike local Metropolis
-updates, HMC moves all field variables collectively, which is essential for
-the strongly coupled gradient terms of Eq.~\eqref{eq:H}.
+updates, HMC moves all field variables collectively, which makes it far more
+efficient for the strongly coupled gradient terms of Eq.~\eqref{eq:H}: a
+single-site update is limited to very small steps by the stiff
+$(\nabla^2\phi)^2$ coupling to its neighbors.
 
 The force needed for the evolution is
 $F_x=-\partial H/\partial\phi_x=Z(\nabla^2\phi)_x
@@ -1145,7 +1147,7 @@ barrier can.
  ordered-phase values.  (d) Effective exponents from the two largest sizes:
  $y_\eff$ from the slopes at the crossing and $\gamma/\nu|_\eff$ from
  $\chi_{\max}$, compared with the Ising values and the first-order value
- $3$.}
+ $3$ for both exponents.}
  \label{fig:binder}
 \end{figure*}
 
@@ -1202,9 +1204,13 @@ tricritical point.}
  \includegraphics[width=\textwidth]{figures/barriers}
  \caption{(a) Equal-height barrier versus $L$.  Symmetric--uniform transition
  (barrier between the disordered and ordered peaks of $P(|M|)$, $M^2$
- umbrella) for $-1.05\le Z\le-0.6$, and symmetric--lamellar transition at
+ umbrella) for $-1.0\le Z\le-0.6$, the uniform--lamellar transition at
+ $Z=-1.05$, beyond the junction (cross), and symmetric--lamellar transition at
  $Z=-2$ (shell-power umbrella), with the first-order law $\Delta F\propto
- L^2$ through the $L=30$ point (dotted).  (b) $-\ln P(|M|)$ at the
+ L^2$ through the $L=30$ point (dotted).  For reference, open grey
+ circles: $Z=1$ (3D Ising), where $P(|M|)$ has no disordered peak; shown is the
+ depth of the dip at $M=0$ between the ordered peaks at the Binder crossing,
+ which stays at $\approx0.9\,T$.  (b) $-\ln P(|M|)$ at the
  equal-height mass for $Z=-0.95$, $L=12$--$32$; the three-peak structure
  of the small boxes flattens and the barrier saturates near $4\,T$ while the
  ordered peak stays at $|M|\approx0.68$.}
@@ -1321,9 +1327,9 @@ $Z=-2$ the ordered peak has $d_\eff-1=0.046$, $0.006$, $0.002$ and $0.001$
 for $L=12$, $18$, $24$ and $30$ [Fig.~\ref{fig:lamorder}(b)], and none of the $3.4\times10^6$
 samples beyond the free-energy barrier at $L\ge18$ has $d_\eff>1.5$.  At
 $Z_8$ the lamellar peak of the fixed-shell umbrella ($P_*>0.25$) has
-$d_\eff=1.008$ ($L=16$) and $1.002$ ($L=24$).
+$d_\eff-1=0.008$ ($L=16$) and $0.002$ ($L=24$).
 The band coordinate at $Z=-1.3$ and $Z_8$ ($L=20$, off-commensurate) gives
-$d_\eff\simeq1.06$--$1.15$ in the ordered peak, the excess coming from
+$d_\eff-1\simeq0.06$--$0.15$ in the ordered peak, the excess coming from
 power spread over neighbouring shells, with fewer than $4\%$ of samples
 above $1.5$, all at the barrier.  Deep in the ordered region (below) the
 second eigenvalue falls to $\lambda_2\sim10^{-7}$ for $L\ge30$.  The
@@ -1341,7 +1347,7 @@ estimate $\eta\simeq0.030$ of Eq.~\eqref{eq:caille}
 replicas at each $L$ but changes non-monotonically with $L$, between $0.61$
 and $0.81$.  At this large amplitude each box keeps the layer arrangement it
 reaches during equilibration, presumably with a different number of phase
-slips, and these arrangements do not anneal on our time scales, so $P_*$
+slips, and these arrangements do not relax to a common one within our runs, so $P_*$
 cannot be fitted versus $L$ there.  The rank measure is not affected: $d_\eff-1$
 falls from $8\times10^{-3}$ at $L=12$ to $3\times10^{-5}$ at $L=40$
 [Fig.~\ref{fig:lamorder}(b)].

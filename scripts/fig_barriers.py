@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Barrier scaling at the two transitions out of the symmetric phase.
 
-(a) Equal-height barrier Delta F/T vs L: symmetric -> uniform (M^2 umbrella, P(|M|);
+(a) Equal-height barrier Delta F/T vs L (with Z = 1, Ising, for reference): symmetric -> uniform (M^2 umbrella, P(|M|);
     reports/transition_order/*/L*/hist_all.npz) for Z = -0.6 ... -1.05, and symmetric ->
     lamellar at Z = -2 (shell umbrella; reports/cv_umbrella/combined/Zm2/L*/analysis.json),
     with the first-order L^2 law through the Z = -2 point at L = 30.
@@ -79,7 +79,20 @@ def main() -> int:
                 bars.append(equal_weight(f)[2])
         print(Z, dict(zip(Ls, np.round(bars, 2))))
         ax.plot(Ls, bars, marker=marks[Z], ms=3.5, lw=0.9, color=zcol[Z], mfc="white" if Z < -0.97 else zcol[Z],
-                label=fr"sym–uni, $Z={Z:g}$")
+                label=(r"uni–lam, $Z=-1.05$" if Z < -1.02 else fr"sym–uni, $Z={Z:g}$"))
+    # Reference: Z = 1 (3D Ising).  P(|M|) has no disordered peak there; the only barrier is
+    # the dip at M = 0 between the ordered peaks, F(0) - F(peak), taken at the Binder
+    # crossing m2* = -0.7878.  It tends to a constant at a continuous transition.
+    Lr, dip = [], []
+    for L in (8, 12, 16, 20, 24):
+        d = np.load(REP / "umbrella_binder_Z1" / f"L{L}" / "hist_all.npz")
+        i = int(np.argmin(np.abs(d["m"] + 0.7878)))
+        h, c = d["hist"][i], np.abs(d["centers"])
+        F = -np.log(np.maximum(h, 1e-300) / h.max())
+        Lr.append(L); dip.append(float(F[np.argmin(c)]))
+    print(1.0, dict(zip(Lr, np.round(dip, 2))))
+    ax.plot(Lr, dip, "o--", ms=3.2, lw=0.9, color="0.45", mfc="white",
+            label=r"$Z=1$ (Ising), dip at $M=0$")
     Ls, bars = [], []
     for L in (12, 18, 24, 30, 36):
         f = ROOT / "reports" / "cv_umbrella" / "combined" / "Zm2" / f"L{L}" / "analysis.json"
@@ -94,15 +107,15 @@ def main() -> int:
     ax.plot(x, bars[-1] * (x / Ls[-1]) ** 2, ":", lw=0.8, color=OKABE_ITO[1], label=r"$\propto L^2$")
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xlim(10, 50)
+    ax.set_xlim(7, 50)
     ax.set_ylim(0.15, 150)
-    ax.set_xticks([12, 16, 20, 24, 32, 48])
-    ax.set_xticklabels(["12", "16", "20", "24", "32", "48"])
+    ax.set_xticks([8, 12, 16, 20, 24, 32, 48])
+    ax.set_xticklabels(["8", "12", "16", "20", "24", "32", "48"])
     ax.minorticks_off()
     ax.set_xlabel(r"$L$")
     ax.set_ylabel(r"$\Delta F/T$")
     ax.legend(fontsize=5.6, frameon=False, loc="upper left", bbox_to_anchor=(0.06, 1.0), ncol=2, handlelength=1.6)
-    ax.text(0.02, 0.97, "(a)", transform=ax.transAxes, va="top", fontsize=8)
+    ax.text(0.97, 0.04, "(a)", transform=ax.transAxes, ha="right", va="bottom", fontsize=8)
 
     for L, camp in sorted(SOURCES[-0.95].items()):
         ew = equal_weight(REP / camp / f"L{L}" / "hist_all.npz")
