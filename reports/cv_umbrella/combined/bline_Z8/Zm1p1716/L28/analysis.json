@@ -1,0 +1,39 @@
+{
+  "dir": "/gpfs_common/share02/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/combined/bline_Z8/Zm1p1716/L28",
+  "L": 28,
+  "Z": -1.1715730428695679,
+  "masses": [
+    -2.34,
+    -2.3
+  ],
+  "cv": "band(0.36,0.62)",
+  "runs": [
+    "/gpfs_common/share02/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/combined/bline_Z8/Zm1p1716/L28/Zm1p1716_m2m2p34_s1638/statistics.csv",
+    "/gpfs_common/share02/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/combined/bline_Z8/Zm1p1716/L28/Zm1p1716_m2m2p3_s1828/statistics.csv"
+  ],
+  "summary": {
+    "n_good": 63,
+    "chi_s_max": 69.15351489808253,
+    "m_chi_s_max": -2.293333333333333,
+    "chi_at_edge": false,
+    "n_twopeak": 41,
+    "coexistence": {
+      "m_eq": -2.2912451179977014,
+      "barrier": 2.3122140898602854,
+      "s_lo": 0.15519571727367537,
+      "s_hi": 0.2727225711314101,
+      "s_min": 0.20341186244607937,
+      "latent_q": 0.010891365996640914,
+      "deff_ordered": 1.1933439157224024
+    }
+  },
+  "errors": {
+    "chi_s_max": 1.0927622820560257,
+    "m_chi_s_max": 0.0020244124120432456,
+    "coexistence_fraction": 1.0,
+    "m_eq": 0.0016006221823500603,
+    "barrier": 0.08601132735906598,
+    "latent_q": 0.000257545418452396
+  },
+  "elapsed_s": 686.2869348526001
+}
