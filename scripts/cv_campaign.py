@@ -322,6 +322,28 @@ def stage_rows(stage: str) -> list[dict]:
                           "CVU_BAND_LO": 0.36, "CVU_BAND_HI": 0.62})
                 rows.append(r)
         return rows
+    if stage == "ulineM":
+        # Run plan r18 (Hazel, 2 h jobs, scavenger_gpu).  The three phases meet near
+        # (Z,m2) ~ (-1.085,-2.77) (local direct coexistence, 2026-12-01); critical endpoint vs
+        # triple point is decided by the order of the symmetric->uniform line as it arrives.
+        # M^2 umbrella at Z=-1.075 (L=32, 40; sym|uni boxes bracket the line in (-2.82,-2.75))
+        # and Z=-1.05 (L=40; L24 m_eq -2.700, uline_ext L32 on Hazel).  Fixed warm-up
+        # (min_rt 0, as uline48/ulineJ), Fourier-accelerated HMC (2x cheaper, tested).
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        therm = {32: 300000, 40: 200000}
+        rows = []
+        for Z, L, ms, s0 in ((-1.075, 32, (-2.77, -2.79), 3700), (-1.075, 40, (-2.775, -2.795), 3800),
+                             (-1.05, 40, (-2.700, -2.710), 3900)):
+            for k, m2 in enumerate(ms):
+                for init in ("disordered", "ordered"):
+                    seed = s0 + 10 * k + 1000 * (init == "ordered")
+                    r = umbrella_row(stage, Z, 0.0, L, m2, seed, smax=0.55, min_rt=0.0,
+                                     max_therm=therm[L] + 200000, samples=8000, kind="M2",
+                                     init=init, therm=therm[L], fa=FA)
+                    r.pop("CVU_SHELL_Q")
+                    r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
+                    rows.append(r)
+        return rows
     if stage == "uline1075":
         # LOCAL: symmetric->uniform order next to the meeting point (~(-1.085,-2.77)): CEP vs
         # triple point.  M^2 umbrella at Z=-1.075, L=24 (barrier vs uline_ext Z=-1.0/-1.05 at
@@ -853,7 +875,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "b15")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15")
 
 
 def manifest(stage: str) -> Path:
