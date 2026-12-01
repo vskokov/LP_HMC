@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.4.1)  29 NOV 2026 11:52
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.4.1)  1 DEC 2026 02:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -332,10 +332,10 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 \Hy@SectionHShift=\skip54
 )
 Class revtex4-2 Info: Unrecognized LaTeX tabular. Please update this document c
-lass! (Proceeding with fingers crossed.) on input line 18.
-Class revtex4-2 Info: cite was not loaded (OK!) on input line 18.
-Class revtex4-2 Info: mcite was not loaded (OK!) on input line 18.
-Class revtex4-2 Info: multicol was not loaded (OK!) on input line 18.
+lass! (Proceeding with fingers crossed.) on input line 21.
+Class revtex4-2 Info: cite was not loaded (OK!) on input line 21.
+Class revtex4-2 Info: mcite was not loaded (OK!) on input line 21.
+Class revtex4-2 Info: multicol was not loaded (OK!) on input line 21.
 (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2022-01-12 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count293
@@ -343,24 +343,24 @@ File: l3backend-pdftex.def 2022-01-12 L3 backend support: PDF output (pdfTeX)
 ) (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count294
@@ -382,7 +382,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring ON on input line 18.
+Package hyperref Info: Link coloring ON on input line 21.
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
 (/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
@@ -392,76 +392,87 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count300
 )
-LaTeX Info: Redefining \ref on input line 18.
-LaTeX Info: Redefining \pageref on input line 18.
-LaTeX Info: Redefining \nameref on input line 18.
+LaTeX Info: Redefining \ref on input line 21.
+LaTeX Info: Redefining \pageref on input line 21.
+LaTeX Info: Redefining \nameref on input line 21.
 (./main.out) (./main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
-Class revtex4-2 Info: Taking \maketitle back from hyperref on input line 18.
+Class revtex4-2 Info: Taking \maketitle back from hyperref on input line 21.
 \openout3 = `mainNotes.bib'.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 39.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 42.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 39.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 42.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\\' on input line 42.
+(hyperref)                removing `\\' on input line 45.
 
 [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2] [3] [4]
-Underfull \hbox (badness 2680) in paragraph at lines 458--470
+Underfull \hbox (badness 2680) in paragraph at lines 467--479
 []\OT1/cmr/m/n/10 The con-se-quence be-comes clear when we in-sert
  []
 
 
-Underfull \hbox (badness 1231) in paragraph at lines 471--482
+Underfull \hbox (badness 1231) in paragraph at lines 480--491
 \OT1/cmr/m/n/10 state. Bra-zovskii com-pared one-, two- and three-
  []
 
-<figures/theory_phase_diagram.pdf, id=293, 244.68741pt x 197.47778pt>
+<figures/theory_phase_diagram.pdf, id=296, 244.68741pt x 197.47778pt>
 File: figures/theory_phase_diagram.pdf Graphic file (type pdf)
 <use figures/theory_phase_diagram.pdf>
 Package pdftex.def Info: figures/theory_phase_diagram.pdf  used on input line 5
-43.
+52.
 (pdftex.def)             Requested size: 246.0pt x 198.54698pt.
 [5]
 
 LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
- on input line 587.
+ on input line 595.
 
 
-Underfull \hbox (badness 1019) in paragraph at lines 587--592
+Underfull \hbox (badness 1019) in paragraph at lines 596--601
  []\OT1/cmr/m/it/10 Critical end-point. \OT1/cmr/m/n/10 The con-tin-u-ous (3D I
 sing)
  []
 
-<figures/scenarios.pdf, id=325, 503.36057pt x 179.03888pt>
+<figures/scenarios.pdf, id=328, 503.36057pt x 179.03888pt>
 File: figures/scenarios.pdf Graphic file (type pdf)
 <use figures/scenarios.pdf>
-Package pdftex.def Info: figures/scenarios.pdf  used on input line 626.
+Package pdftex.def Info: figures/scenarios.pdf  used on input line 635.
 (pdftex.def)             Requested size: 510.0pt x 181.40427pt.
 [6 <./figures/theory_phase_diagram.pdf>] [7 <./figures/scenarios.pdf>] [8] [9] 
 [10]
-<figures/sk_peak.pdf, id=473, 498.17912pt x 169.47314pt>
+<figures/sk_peak.pdf, id=477, 498.17912pt x 169.47314pt>
 File: figures/sk_peak.pdf Graphic file (type pdf)
 <use figures/sk_peak.pdf>
-Package pdftex.def Info: figures/sk_peak.pdf  used on input line 1084.
+Package pdftex.def Info: figures/sk_peak.pdf  used on input line 1096.
 (pdftex.def)             Requested size: 510.0pt x 173.50163pt.
-<figures/barriers.pdf, id=479, 503.36057pt x 179.59094pt>
+<figures/binder.pdf, id=482, 503.36057pt x 311.12234pt>
+File: figures/binder.pdf Graphic file (type pdf)
+<use figures/binder.pdf>
+Package pdftex.def Info: figures/binder.pdf  used on input line 1142.
+(pdftex.def)             Requested size: 510.0pt x 315.23277pt.
+[11]
+<figures/barriers.pdf, id=495, 503.36057pt x 179.59094pt>
 File: figures/barriers.pdf Graphic file (type pdf)
 <use figures/barriers.pdf>
-Package pdftex.def Info: figures/barriers.pdf  used on input line 1176.
+Package pdftex.def Info: figures/barriers.pdf  used on input line 1207.
 (pdftex.def)             Requested size: 510.0pt x 181.96362pt.
-[11]
-Underfull \hbox (badness 1515) in paragraph at lines 1223--1241
+<figures/symlam_profiles.pdf, id=498, 237.49074pt x 302.35962pt>
+File: figures/symlam_profiles.pdf Graphic file (type pdf)
+<use figures/symlam_profiles.pdf>
+Package pdftex.def Info: figures/symlam_profiles.pdf  used on input line 1256.
+(pdftex.def)             Requested size: 246.0pt x 313.19627pt.
+
+Underfull \hbox (badness 1515) in paragraph at lines 1265--1285
 \OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 :\OT1/cm
 r/m/n/10 40\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 2\OML/cmm/m/i
 t/10 :\OT1/cmr/m/n/10 33)$ at $\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 1\OML/cmm/m/
@@ -471,40 +482,46 @@ t/10 :\OT1/cmr/m/n/10 38\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10
 10 and
  []
 
-[12 <./figures/sk_peak.pdf> <./figures/barriers.pdf>]
-
-LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
- on input line 1241.
-
-<figures/lamellar_profiles.pdf, id=601, 503.36057pt x 179.24179pt>
+[12 <./figures/sk_peak.pdf>] [13 <./figures/binder.pdf>]
+<figures/lamellar_order.pdf, id=617, 503.36057pt x 169.47314pt>
+File: figures/lamellar_order.pdf Graphic file (type pdf)
+<use figures/lamellar_order.pdf>
+Package pdftex.def Info: figures/lamellar_order.pdf  used on input line 1356.
+(pdftex.def)             Requested size: 510.0pt x 171.71216pt.
+<figures/lamellar_profiles.pdf, id=621, 503.36057pt x 179.24179pt>
 File: figures/lamellar_profiles.pdf Graphic file (type pdf)
 <use figures/lamellar_profiles.pdf>
-Package pdftex.def Info: figures/lamellar_profiles.pdf  used on input line 1299
+Package pdftex.def Info: figures/lamellar_profiles.pdf  used on input line 1384
 .
 (pdftex.def)             Requested size: 510.0pt x 181.60983pt.
-[13]
-<figures/phase_diagram_prelim.pdf, id=614, 237.13174pt x 424.31525pt>
+[14 <./figures/barriers.pdf>]
+
+LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
+ on input line 1433.
+
+<figures/coexistence.pdf, id=672, 450.37427pt x 282.30846pt>
+File: figures/coexistence.pdf Graphic file (type pdf)
+<use figures/coexistence.pdf>
+Package pdftex.def Info: figures/coexistence.pdf  used on input line 1435.
+(pdftex.def)             Requested size: 510.0pt x 319.70267pt.
+<figures/phase_diagram_prelim.pdf, id=678, 237.13174pt x 424.31525pt>
 File: figures/phase_diagram_prelim.pdf Graphic file (type pdf)
 <use figures/phase_diagram_prelim.pdf>
 Package pdftex.def Info: figures/phase_diagram_prelim.pdf  used on input line 1
-377.
+489.
 (pdftex.def)             Requested size: 246.0pt x 440.18971pt.
-[14 <./figures/lamellar_profiles.pdf>]
+[15 <./figures/symlam_profiles.pdf>] [16 <./figures/lamellar_order.pdf> <./figu
+res/lamellar_profiles.pdf>] [17 <./figures/coexistence.pdf>]
 
 LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
- on input line 1432.
+ on input line 1574.
 
-[15]
-
-LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
- on input line 1532.
-
-(./main.bbl [16]
+[18]
 
 LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
- on input line 58.
+ on input line 1687.
 
-
+(./main.bbl [19]
 Underfull \hbox (badness 2237) in paragraph at lines 257--263
  \OT1/cmr/m/n/9 in QCD, [][]Phys-i-cal Re-view D \OT1/cmr/bx/n/9 110\OT1/cmr/m/
 n/9 , 036018 (2024)[][],
@@ -532,6 +549,11 @@ Underfull \hbox (badness 3849) in paragraph at lines 336--343
  \OT1/cmr/m/n/9 gu-shev, The Lif-shitz Regime and its Ex-per-i-men-
  []
 
+[20]
+
+LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
+ on input line 343.
+
 
 Underfull \hbox (badness 1163) in paragraph at lines 368--374
  []\OT1/cmr/m/n/9 G. Grin-stein and R. A. Pel-cov-its, An-har-monic Ef-
@@ -547,23 +569,18 @@ Underfull \hbox (badness 1325) in paragraph at lines 468--475
  \OT1/cmr/m/n/9 Lif-shitz Be-hav-ior in Block Copolymer-Homopolymer
  []
 
-[17]
-
-LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
- on input line 475.
-
-) [18] [19 <./figures/phase_diagram_prelim.pdf>] (./main.aux)
+) [21] [22 <./figures/phase_diagram_prelim.pdf>] (./main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 6FE4B4EBB25851683187438D91315253;6418.
+(rerunfilecheck)             Checksum: 9EEDF79D5C74EA9D10B83B85695DA895;6613.
  ) 
 Here is how much of TeX's memory you used:
- 12395 strings out of 478287
- 185618 string characters out of 5849290
- 555937 words of memory out of 5000000
- 30272 multiletter control sequences out of 15000+600000
- 482929 words of font info for 78 fonts, out of 8000000 for 9000
+ 12457 strings out of 478287
+ 186926 string characters out of 5849290
+ 562587 words of memory out of 5000000
+ 30314 multiletter control sequences out of 15000+600000
+ 482761 words of font info for 77 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 60i,10n,63p,1593b,589s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 60i,10n,63p,1593b,565s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}</usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/tex
 mf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dis
@@ -588,14 +605,13 @@ cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy
 are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/tex
 live/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/t
 exmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/share/texlive/texmf-di
-st/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fon
-ts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/font
-s/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texmf/fonts/type1/public
-/cm-super/sfrm1000.pfb>
-Output written on main.pdf (19 pages, 863279 bytes).
+st/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dis
+t/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texmf/fonts/type1/
+public/cm-super/sfrm1000.pfb>
+Output written on main.pdf (22 pages, 1003934 bytes).
 PDF statistics:
- 1045 PDF objects out of 1200 (max. 8388607)
- 885 compressed objects within 9 object streams
- 146 named destinations out of 1000 (max. 500000)
- 295 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1247 PDF objects out of 1440 (max. 8388607)
+ 1061 compressed objects within 11 object streams
+ 163 named destinations out of 1000 (max. 500000)
+ 323 words of extra memory for PDF output out of 10000 (max. 10000000)
 
