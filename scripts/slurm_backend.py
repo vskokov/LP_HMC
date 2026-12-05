@@ -193,9 +193,11 @@ def job_script(*, label: str, env: dict, command: list[str], workdir: Path,
         # if an OLDER job of this chain (same job name) is already running, this one exits.
         # (Comparing ids makes two jobs that start together agree on which one continues.)
         'others() { squeue --me -h -n "${SLURM_JOB_NAME:-none}" -o "%i %t" 2>/dev/null | awk -v me="${SLURM_JOB_ID:-0}" \'$1 != me\'; }',
-        'if others | awk -v me="${SLURM_JOB_ID:-0}" \'$2 == "R" && $1 + 0 < me + 0 {f=1} END {exit !f}\'; then',
-        '  echo "an older job of this chain is running; exiting"; exit 0',
-        'fi',
+        # A continuation can start while its parent is still finishing (epilog): wait up to
+        # 6 min for an older running job of the chain to leave before calling it a duplicate.
+        'older_running() { others | awk -v me="${SLURM_JOB_ID:-0}" \'$2 == "R" && $1 + 0 < me + 0 {f=1} END {exit !f}\'; }',
+        'for _w in $(seq 1 ${CHAIN_WAIT_STEPS:-36}); do older_running || break; sleep ${CHAIN_WAIT_SLEEP:-10}; done',
+        'if older_running; then echo "an older job of this chain is still running after the wait; exiting"; exit 0; fi',
         # Preemption (scavenger) and scancel send SIGTERM; Slurm requeues a preempted job itself,
         # so a signalled job must not also resubmit the chain.
         # A SIGTERM within the last 6 min of the wall time is the time limit, not a preemption:
