@@ -14,7 +14,8 @@ function momentum_shells(L::Int; digits::Int=12)
     grouped = Dict{Float64,Vector{CartesianIndex{3}}}()
     for index in CartesianIndices((L, L, L))
         n = Tuple(index) .- 1
-        q = round(sum(4sinpi(value / L)^2 for value in n); digits=digits)
+        # min(n, L-n): conjugate momenta get bit-identical q (rounding at L = 48 split them)
+        q = round(sum(4sinpi(value / L)^2 for value in sort([min(v, L - v) for v in n])); digits=digits)
         push!(get!(grouped, q, CartesianIndex{3}[]), index)
     end
     qvalues = sort!(collect(keys(grouped)))
