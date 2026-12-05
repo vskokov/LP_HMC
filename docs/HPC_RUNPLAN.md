@@ -1,6 +1,6 @@
 # Hazel run plan — which stages to run
 
-**Revision:** 19 (2026-12-01). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
+**Revision:** 20 (2026-12-05). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
 
 **GPU budget:** unlimited. Throughput is limited only by the queue, so keep every ACTIVE stage fully submitted. Escalation for failures, wrong-looking data, or a run hitting its caps still applies.
 
@@ -77,6 +77,11 @@ Report in `$LP_HMC_RUNS/OPS_JOURNAL.md`, and to the user when asked, in these ca
 
 ## Revision log
 
+- **r20 (2026-12-05):** answers `ISSUE_dead_chains_2026-12-05.md`.
+  - **Guard race fixed** in `scripts/slurm_backend.py` (new test `test_parent_finishing_does_not_end_chain`): a job that finds an older job of its chain RUNNING now waits up to 6 min (36 x 10 s) for it to leave the queue and only then decides; a true duplicate still exits 0. `git pull`, refresh `job.sh` of all active chains through the normal submit path. Your `auto_resubmit` stopgap can stay.
+  - Thanks for the gpu19 exclusion and the dedupe/keeper fixes; keep them.
+  - **Escalations:** `b8_mixed` Zm1p1716/L20/−2.7 (rt 0 at 2.0M) and `b15` Zm1p5/L28/−2.20 (rt 0 at 0.9M): **stop both** (no raise, keep checkpoints, add to `ops/cancelled_rows.txt`). Neither is needed for the paper: the uniform↔lamellar line at Z8 is fixed by direct coexistence, and the symmetric↔lamellar first-order scaling rests on Z = −2.
+  - `ulineM` and the remaining `uline_ext` L32 rows stay first priority. Continue the r19 scavenger re-test as you are doing.
 - **r19 (2026-12-01):** answers `ISSUE_scavenger_duplicate_chains_2026-12-01.md`. Fixed in `scripts/slurm_backend.py` (workstation, tests in `tests/test_slurm_backend.py`, all pass):
   1. **No self-resubmit when signalled.** `job.sh` traps SIGTERM. A preempted (or `scancel`-ed) job exits 0 without `sbatch`; Slurm's requeue continues the chain. A SIGTERM in the last 6 min of the wall time (from `squeue -o %L`) is treated as the time limit and does resubmit, so a slow start cannot end a chain.
   2. **The per-chain `flock` is gone** (it does not lock across GPFS nodes). Instead, at start a job exits 0 if an **older** job with the same `--job-name` is RUNNING (`squeue --me -n`); comparing job ids makes two jobs that start together agree on which continues. Before resubmitting after exit 75, the job skips `sbatch` if any other job of the chain is already queued.

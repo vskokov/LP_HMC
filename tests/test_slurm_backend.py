@@ -87,7 +87,8 @@ class SlurmBackendTest(unittest.TestCase):
             os.environ["PATH"] = old
         log.write_text("")                       # forget the initial submission
         env = dict(os.environ, PATH=f"{bindir}:{os.environ['PATH']}",
-                   SLURM_JOB_ID="500", SLURM_JOB_NAME="chainname")
+                   SLURM_JOB_ID="500", SLURM_JOB_NAME="chainname",
+                   CHAIN_WAIT_STEPS="2", CHAIN_WAIT_SLEEP="0.2")
         return wd / "slurm" / "job.sh", log, env
 
     def test_older_running_job_of_chain_wins(self):
@@ -96,7 +97,7 @@ class SlurmBackendTest(unittest.TestCase):
             job, log, env = self._chain(tmp, ["bash", "-c", f"echo x >> {ran}"], squeue_out="499 R\\n500 R\\n")
             out = subprocess.run(["bash", str(job)], capture_output=True, text=True, env=env)
             self.assertEqual(out.returncode, 0)
-            self.assertIn("older job of this chain is running", out.stdout)
+            self.assertIn("still running after the wait", out.stdout)
             self.assertFalse(ran.exists())
             # a NEWER running copy does not stop the older one
             job, log, env = self._chain(tmp, ["bash", "-c", f"echo x >> {ran}"], squeue_out="501 R\\n")
@@ -133,6 +134,22 @@ class SlurmBackendTest(unittest.TestCase):
         out, log = self._signalled("0:03:00")
         self.assertIn("wall-time limit", out)
         self.assertNotEqual(log, "")
+    def test_parent_finishing_does_not_end_chain(self):
+        """The parent is still RUNNING for a moment when its continuation starts."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp); ran = tmp / "ran"; flag = tmp / "parent_gone"
+            job, log, env = self._chain(tmp, ["bash", "-c", f"echo x >> {ran}"])
+            # fake squeue: parent 499 listed as running until the flag file appears
+            sq = tmp / "bin" / "squeue"
+            sq.write_text("#!/bin/bash\n"
+                          f'if [[ -f {flag} ]]; then exit 0; fi; printf "499 R\\n500 R\\n"\n')
+            sq.chmod(0o755)
+            env["CHAIN_WAIT_STEPS"] = "20"; env["CHAIN_WAIT_SLEEP"] = "0.2"
+            p = subprocess.Popen(["bash", str(job)], stdout=subprocess.PIPE, text=True, env=env)
+            import time; time.sleep(1.0); flag.write_text("")
+            out, _ = p.communicate(timeout=30)
+            self.assertTrue(ran.exists(), out)
+
 
 if __name__ == "__main__":
     unittest.main()
