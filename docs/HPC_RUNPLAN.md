@@ -1,6 +1,6 @@
 # Hazel run plan — which stages to run
 
-**Revision:** 20 (2026-12-05). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
+**Revision:** 21 (2026-12-05). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
 
 **GPU budget:** unlimited. Throughput is limited only by the queue, so keep every ACTIVE stage fully submitted. Escalation for failures, wrong-looking data, or a run hitting its caps still applies.
 
@@ -77,6 +77,11 @@ Report in `$LP_HMC_RUNS/OPS_JOURNAL.md`, and to the user when asked, in these ca
 
 ## Revision log
 
+- **r21 (2026-12-05):** approved by the user.
+  1. **Escalation `bline` Zm1p1716/L32/m2m2p34_s1662** (rt 0 at the 1.3M cap): continue it with a fixed warm-up, i.e. set `CVU_MIN_RT=0` in its `job.sh` (no other change; physics and sampling unchanged), take it out of `ops/escalated_rows.txt` and resubmit from the checkpoint; it goes straight to collection. Same rule for `bline2` Zm1p1716/L32/−2.30 if it hits its cap with flat transport. Together they give the Z8 L32 symmetric↔lamellar point (barrier scaling: L20 0.28, L28 2.31 kT).
+  2. **Stop `p8_shift` and the remaining `b13` rows** (`scancel`, no resubmit, keep checkpoints and data, add to `ops/cancelled_rows.txt`, drop from submit/status). `p8_shift` measures a fixed-shell coexistence that is locked onto the wrong wavevector; `b13` L28/L32 transport too slowly and are not needed for the paper.
+  3. **Priority order** (queue congestion, `Nice` as you see fit): (1) `ulineM`, remaining `uline_ext` L32; (2) `s2_zm2_ext` L36; (3) `bline` / `bline2` L32 (Z8); (4) `b15` L32; (5) everything else.
+  4. **Sync:** push each completed `ulineM` / `uline_ext` (Z, L) set at the next sync (the critical-endpoint vs triple-point analysis waits on them).
 - **r20 (2026-12-05):** answers `ISSUE_dead_chains_2026-12-05.md`.
   - **Guard race fixed** in `scripts/slurm_backend.py` (new test `test_parent_finishing_does_not_end_chain`): a job that finds an older job of its chain RUNNING now waits up to 6 min (36 x 10 s) for it to leave the queue and only then decides; a true duplicate still exits 0. `git pull`, refresh `job.sh` of all active chains through the normal submit path. Your `auto_resubmit` stopgap can stay.
   - Thanks for the gpu19 exclusion and the dedupe/keeper fixes; keep them.
