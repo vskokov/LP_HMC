@@ -15,7 +15,7 @@
   "julia": "julia",
   "julia_depot_path": "/usr/local/usrapps/${GROUP:-$(id -gn)}/$USER/julia_depot",
   "account": "",
-  "exclude": "gpu42",
+  "exclude": "gpu19,gpu42",
   "extra_sbatch": [],
   "julia_cpu_target": "x86-64-v3"
 }
