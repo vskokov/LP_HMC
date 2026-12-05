@@ -5,7 +5,7 @@
     reports/transition_order/*/L*/hist_all.npz) for Z = -0.6 ... -1.05, and symmetric ->
     lamellar at Z = -2 (shell umbrella; reports/cv_umbrella/combined/Zm2/L*/analysis.json),
     with the first-order L^2 law through the Z = -2 point at L = 30.
-(b) F(|M|) = -ln P(|M|) at the equal-weight mass for Z = -0.95, L = 12 ... 32 (minimum of
+(b) F(|M|) = -ln P(|M|) at the equal-weight mass for Z = -1.0, L = 12 ... 48 (minimum of
     the disordered peak set to 0).
 
 The equal-height mass is where min F(|M| < 0.2) = min F(|M| > 0.5); the barrier is the
@@ -34,10 +34,14 @@ SOURCES = {
     -0.9: {12: "umbrella_binder_termination__Zm0p9", 16: "umbrella_binder_termination__Zm0p9",
            20: "umbrella_binder_termination__Zm0p9", 24: "uline__Zm0p9", 32: "uline__Zm0p9"},
     -0.95: {12: "umbrella_binder_termination__Zm0p95", 16: "umbrella_binder_termination__Zm0p95",
-            20: "umbrella_binder_termination__Zm0p95", 24: "uline__Zm0p95", 32: "uline__Zm0p95"},
+            20: "umbrella_binder_termination__Zm0p95", 24: "uline__Zm0p95", 32: "uline__Zm0p95",
+            40: "uline48__Zm0p95"},
     -1.0: {12: "umbrella_binder_Zm1", 16: "umbrella_binder_Zm1", 20: "umbrella_binder_Zm1",
-           24: "uline_ext__Zm1"},
-    -1.05: {24: "uline_ext__Zm1p05"},
+           24: "uline_ext__Zm1", 32: "uline_ext__Zm1", 40: "uline48__Zm1", 48: "ulineJ__Zm1"},
+    # L = 32 (Z = -1.05) and L = 40 (Z = -1.075): reweighting range does not reach the
+    # equal-height mass yet (runs incomplete), so they are left out
+    -1.05: {24: "uline_ext__Zm1p05", 40: "ulineM__Zm1p05"},
+    -1.075: {24: "uline1075__Zm1p075", 32: "ulineM__Zm1p075"},
 }
 
 
@@ -68,8 +72,8 @@ def main() -> int:
     use_prd()
     fig, (ax, bx) = plt.subplots(1, 2, figsize=figsize("double", 0.36))
     zcol = {-0.6: OKABE_ITO[2], -0.8: OKABE_ITO[5 % len(OKABE_ITO)], -0.9: OKABE_ITO[3],
-            -0.95: OKABE_ITO[4], -1.0: OKABE_ITO[0], -1.05: "0.3"}
-    marks = {-0.6: "o", -0.8: "s", -0.9: "^", -0.95: "v", -1.0: "D", -1.05: "P"}
+            -0.95: OKABE_ITO[4], -1.0: OKABE_ITO[0], -1.05: "0.3", -1.075: "0.0"}
+    marks = {-0.6: "o", -0.8: "s", -0.9: "^", -0.95: "v", -1.0: "D", -1.05: "P", -1.075: "X"}
     for Z, src in SOURCES.items():
         Ls, bars = [], []
         for L, camp in sorted(src.items()):
@@ -94,28 +98,30 @@ def main() -> int:
     ax.plot(x, bars[-1] * (x / Ls[-1]) ** 2, ":", lw=0.8, color=OKABE_ITO[1], label=r"$\propto L^2$")
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xlim(10, 50)
+    ax.set_xlim(10, 52)
     ax.set_ylim(0.15, 150)
-    ax.set_xticks([12, 16, 20, 24, 32, 48])
-    ax.set_xticklabels(["12", "16", "20", "24", "32", "48"])
+    ax.set_xticks([12, 16, 20, 24, 32, 40, 48])
+    ax.set_xticklabels(["12", "16", "20", "24", "32", "40", "48"])
     ax.minorticks_off()
     ax.set_xlabel(r"$L$")
     ax.set_ylabel(r"$\Delta F/T$")
     ax.legend(fontsize=5.6, frameon=False, loc="upper left", bbox_to_anchor=(0.06, 1.0), ncol=2, handlelength=1.6)
     ax.text(0.97, 0.04, "(a)", transform=ax.transAxes, ha="right", va="bottom", fontsize=8)
 
-    for L, camp in sorted(SOURCES[-0.95].items()):
+    for L, camp in sorted(SOURCES[-1.0].items()):
+        if L == 40:                       # same palette slot as L = 24; omitted for clarity
+            continue
         ew = equal_weight(REP / camp / f"L{L}" / "hist_all.npz")
         m, _, bar, c, F = ew
         o = np.argsort(c)
-        st = lstyle(L)
-        bx.plot(c[o], F[o], "-", lw=1.0, color=st["color"], label=fr"$L={L}$")
+        col = "0.0" if L == 48 else lstyle(L)["color"]
+        bx.plot(c[o], F[o], "-", lw=1.0, color=col, label=fr"$L={L}$")
     bx.set_xlim(0, 1.0)
     bx.set_ylim(-1, 9)
     bx.set_xlabel(r"$|M|$")
     bx.set_ylabel(r"$-\ln P(|M|)$")
     bx.legend(fontsize=6.5, frameon=False, loc="center right")
-    bx.text(0.02, 0.97, r"(b) $Z=-0.95$", transform=bx.transAxes, va="top", fontsize=8)
+    bx.text(0.02, 0.97, r"(b) $Z=-1$", transform=bx.transAxes, va="top", fontsize=8)
     fig.tight_layout(pad=0.3)
     save(fig, ROOT / "paper" / "figures" / "barriers")
     return 0

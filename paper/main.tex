@@ -7,6 +7,11 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,
             urlcolor=blue!65!black]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+% macros used in the phonon section (physics-package style)
+\providecommand{\vb}[1]{\mathbf{#1}}
+\providecommand{\vu}[1]{\hat{\mathbf{#1}}}
+\providecommand{\imag}{\mathrm{i}}
 
 \newcommand{\Ufour}{U_4}
 \newcommand{\khat}{\widehat{k}^{2}}
@@ -33,13 +38,15 @@ in a three-dimensional scalar field theory with a moat spectrum}
 \date{\today}
 
 \begin{abstract}
-\pending{Abstract to be written once the numerical results are final.  Planned
-content: model (real scalar, $Z(\nabla\phi)^2+(\nabla^2\phi)^2$, $\phi^4$);
+%\pending{Abstract to be written once the numerical results are final.  Planned
+%content: 
+model (real scalar, $Z(\nabla\phi)^2+(\nabla^2\phi)^2$, $\phi^4$);
 mean-field Lifshitz point; lattice HMC with Fourier-space umbrella sampling; the
 symmetric--uniform line is 3D Ising and terminates near $Z_*\approx-0.95$; the
 symmetric--lamellar transition is fluctuation-induced first order (Brazovskii)
 with rank-one order; nature of the meeting point; implications for the QCD moat
-regime.}
+regime.
+%}
 \end{abstract}
 
 \maketitle
@@ -80,8 +87,7 @@ $(\nabla^2\phi)^2$.  For $Z>0$ the usual gradient term dominates at small
 momenta and ordering is uniform; for $Z<0$ the bare dispersion develops a
 moat.  This simple criterion holds at the mean-field level only.  Fluctuations
 renormalize the couplings, and as a result the region of uniform ordering
-extends to negative values of the bare $Z$ (Secs.~\ref{sec:model}
-and~\ref{sec:fluct}).  In mean-field theory, which neglects fluctuations, the phase diagram in the
+extends to negative values of the bare $Z$ (Sec.~\ref{sec:renorm}).  In mean-field theory, which neglects fluctuations, the phase diagram in the
 plane of $Z$ and the mass parameter $m^2$ contains three phases---symmetric
 (disordered), uniform, and modulated---separated by three transition lines.
 These lines meet at a Lifshitz point (LP)~\cite{Hornreich1975}, located where
@@ -183,13 +189,17 @@ to $a=1$.  The Hamiltonian is
 where the lattice gradient and Laplacian are
 $(\nabla\phi)_x^2=\sum_\mu(\phi_{x+\hat\mu}-\phi_x)^2$ and
 $(\nabla^2\phi)_x=\sum_\mu(\phi_{x+\hat\mu}+\phi_{x-\hat\mu}-2\phi_x)$, and
-$\hat\mu$ is the unit vector in direction $\mu=1,2,3$.  Field configurations
+$\hat\mu$ is the unit vector in direction $\mu=1,2,3$.  For a thermal system, field configurations
 are weighted by the Boltzmann factor $e^{-H/T}$.  We set $T=1$, fix the
 quartic coupling to $\lambda=4$, and study the phase diagram in the plane of
 the two remaining bare couplings $Z$ and $m^2$.  The model is invariant under
 the $Z_2$ transformation $\phi\to-\phi$ and under the symmetries of the cubic
 lattice.  Its uniform order parameter is the magnetization
-$M=V^{-1}\sum_x\phi_x$.
+$M=V^{-1}\sum_x\phi_x$.  We study equilibrium properties only.  The
+magnetization is not constrained, so the field is not locally conserved, and
+the Monte Carlo dynamics used to generate configurations
+(Sec.~\ref{sec:methods}) plays no role in the results.
+\nm{The magnetization is taken to be unconstrained so the field $\phi_x$ is not locally conserved; the dynamics used to generate the samples plays no role in the equilibrium properties.} \reply{Added (end of the paragraph).}
 
 The quadratic part of $H$ is diagonal in momentum space.  With the Fourier
 transform $\tilde\phi_k=\sum_x e^{-ik\cdot x}\phi_x$ it reads
@@ -213,7 +223,16 @@ surface the inverse propagator takes the form
  \label{eq:moat}
 \end{equation}
 where $r_0$ measures the distance from the mean-field instability toward
-modulated order.  For $Z<-24$ the would-be moat radius exceeds the edge of the
+modulated order.  The order parameter of the modulated phase is the power
+on the moat, $P_*=V^{-2}\sum_{k}|\tilde\phi_k|^2$ with the sum over momenta
+on or near the surface $\khat=\qs^2$.  It is of order $1/V$ in the symmetric
+phase and finite in the modulated one; its precise definition on the lattice
+is given in Sec.~\ref{sec:smectic}.  Its symmetry content is richer than that
+of $M$: a modulated state also breaks translations and rotations, which is
+the subject of Sec.~\ref{sec:lro}.
+\nm{It might be worth stating the order parameter for the modulated phase here since you mention the order parameter for the uniform phase already.} \reply{Added above.}
+
+For $Z<-24$ the would-be moat radius exceeds the edge of the
 Brillouin zone, $-Z/2>12$, and the minimum of Eq.~\eqref{eq:disp} sits at the
 single corner point $\mathbf k=(\pi,\pi,\pi)$, with
 $\varepsilon_{\min}=12Z+144$.  The softest mode is then the staggered field
@@ -222,84 +241,7 @@ the staggered magnetization, a lattice artifact with no continuum
 counterpart.  All values of $Z$ studied here satisfy $Z\ge-4$, far from this
 regime.
 
-\nm{Is it worth briefly mentioning what happens when $Z < -24$?} \reply{Added the paragraph above.}
-
-\paragraph*{Bare and renormalized couplings.}
-The statements above concern the \emph{bare} dispersion, i.e., the quadratic
-part of the Hamiltonian, and therefore describe mean-field theory.  Throughout
-this paper $Z$ and $m^2$ denote these bare couplings.  In the interacting
-theory the quantity that decides between uniform and modulated ordering is
-not $\varepsilon_k$ but the full inverse propagator,
-$G^{-1}(k)=m^2+\varepsilon_k+\Sigma(k)$, where $\Sigma(k)$ is the self-energy
-generated by fluctuations.  Expanding $\Sigma$ in powers of $\khat$ shows that
-fluctuations shift not only the mass but also the coefficient of $\khat$:
-the effective gradient coefficient is
-$Z_\eff=Z+\partial\Sigma/\partial\khat|_{k=0}$.  The location of the moat in
-the full propagator, and with it the location of a would-be LP, is therefore
-not fixed at $Z=0$.  The momentum-independent part of $\Sigma$, which is the
-only part kept in the Hartree approximation of Sec.~\ref{sec:fluct}, shifts
-the mass alone; a momentum-dependent self-energy appears first at two loops.
-
-Even without a renormalization of $Z$, fluctuations act differently on the two
-kinds of order, because the size of the mass shift depends on how many modes
-are soft.  In the Hartree approximation the shift is proportional to
-$G_0=\int_k (r+\varepsilon_k)^{-1}$, where $r$ is the renormalized mass.  For $Z>0$
-the soft modes sit near the single point $k=0$, and $G_0$ stays finite as
-the symmetric phase approaches its instability.  For $Z=0$, where
-$\varepsilon_k\propto k^4$, it diverges as $(r-r_{\min})^{-1/4}$, and for
-$Z<0$, where a whole shell of momenta is soft, it diverges as
-$(r-r_{\min})^{-1/2}$.  The symmetric phase can then never reach its
-instability, ordering occurs by a first-order jump to a state of finite
-amplitude (Sec.~\ref{sec:braz}), and the onset of modulated order is pushed
-to much more negative $m^2$ than the onset of uniform order.  The
-first-order character and the shift of the junction away from $Z=0$
-therefore have a common origin, the phase space of soft fluctuations, which
-is effectively one-dimensional on a moat shell and three-dimensional near
-$k=0$.  Both this effect and a positive shift $Z_\eff-Z$ work in the same direction: what is a
-moat at the mean-field level, for small negative $Z$, may still order
-uniformly.  In mean-field theory the symmetric phase orders directly into the
-uniform phase only for $Z\ge0$.  Already in the Hartree approximation the
-junction of the ordering lines moves to $Z\simeq-0.81$
-[Eq.~\eqref{eq:hartree-meet}], and in the simulations a direct
-symmetric--uniform transition persists down to $Z\approx-0.95$
-(Sec.~\ref{sec:results}).  
-
-\paragraph*{Commensurate lattices.}
-In a finite periodic box only the discrete momenta $k_\mu=2\pi n_\mu/L$, with
-integer $n_\mu$, are allowed.  In general none of them lies exactly on the
-surface $\khat=\qs^2$.  The ordered state then has to pick the allowed
-momentum closest to the optimal one, and which momentum this is depends on
-$L$ in an irregular way.  We call this effect ``shell locking.''  It distorts
-the finite-size behavior and makes extrapolations to $L\to\infty$ unreliable.
-We avoid it by working at couplings for which a lamellar state of period $p$
-along a lattice axis is exactly optimal, and by choosing $L$ to be a multiple
-of $p$.  The condition $4\sin^2(\pi/p)=\qs^2=-Z/2$ gives
-\begin{equation}
- Z_p=-8\sin^2\frac{\pi}{p},\qquad L\in p\,\mathbb{N}.
- \label{eq:commensurate}
-\end{equation}
-The values used below are $Z_4=-4$, $Z_6=-2$, $Z_8\simeq-1.1716$, and
-$Z_9\simeq-0.9358$.
-
-This construction must be read with care.  The optimal momentum
-$\qs^2=-Z/2$ is a property of the bare dispersion, that is, of mean-field
-theory.  Fluctuations renormalize $Z$ (Sec.~\ref{sec:model},
-``Bare and renormalized couplings''), and they move the peak of the structure
-factor, which is what selects the modulation in the interacting theory.  In
-the symmetric phase near the lamellar transition we find the peak at
-$\khat\simeq0.89$--$0.94$ for $Z=-2$ instead of the bare $1$, and at
-$\khat\simeq0.42$--$0.52$ for $Z=Z_8$ instead of $0.586$; for
-$Z\gtrsim-1.05$ the peak moves to $k\to0$ as the transition is approached
-(Sec.~\ref{sec:sk}).  A lattice that is commensurate with the bare
-period is therefore not commensurate with the preferred period of the
-interacting system.  Where the mismatch is small, as at $Z=-2$, it only
-strains the lamellae slightly.  Where it is large, the system can prefer a
-lamella with a different wavevector, for instance one oriented along a
-lattice diagonal, and an analysis that assumes the bare wavevector then
-misidentifies the competing states.  For this reason our umbrella
-coordinates for the modulated phase measure the power in a band of momenta
-around the renormalized peak rather than on a single shell
-(Sec.~\ref{sec:methods}).
+\nm{Everything below here in this section might be better after mean field is discussed in more detail. Here it feels like too many things are being introduced too fast before the basic definitions have really been established.} \reply{Agreed and moved: ``Bare and renormalized couplings'' now opens the Fluctuations section (Sec.~\ref{sec:renorm}), and ``Commensurate lattices'' is now Sec.~\ref{sec:commensurate} in Numerical methods, just before the umbrella coordinates it motivates.  Your comments on those paragraphs moved with them.}
 
 %======================================================================
 \section{Mean-field theory}
@@ -311,18 +253,35 @@ This gives the skeleton of the phase diagram that the later sections refine.
 
 \subsection{Single-mode analysis}
 
-Consider first a uniform field $\phi_x=v$.  Its free-energy density is
-$f_u=\frac{m^2}{2}v^2+\frac{\lambda}{4}v^4$.  For $m^2<0$ it is minimized by
-$v^2=-m^2/\lambda$, which gives $f_u=-(m^2)^2/(4\lambda)$.  Next consider a
-single lamellar mode $\phi_x=A\cos(k\cdot x)$ with momentum on the moat,
-$\khat=\qs^2$.  Averaged over space, $\langle\phi^2\rangle=A^2/2$ and
-$\langle\phi^4\rangle=3A^4/8$, so that
+The simplest candidate state is a uniform field $\phi_x=v$, with
+free-energy density $f_u=\frac{m^2}{2}v^2+\frac{\lambda}{4}v^4$.  For
+$m^2\ge0$ it is minimized by $v=0$, the symmetric phase, with $f_u=0$.  For
+$m^2<0$ there are two minima, $v=\pm\sqrt{-m^2/\lambda}$, with
+$f_u=-(m^2)^2/(4\lambda)<0$.  The system must choose one of them, which
+breaks the $Z_2$ symmetry spontaneously: this is the uniform phase.  For
+$Z\ge0$ a uniform state always minimizes the free energy among ordered
+states.  For $Z<0$ the negative gradient term can favor modulated states.
+We probe them with a single lamellar mode $\phi_x=A\cos(k\cdot x)$, whose
+free energy is lowest for a momentum on the moat, $\khat=\qs^2$.  Averaged
+over space, $\langle\phi^2\rangle=A^2/2$ and $\langle\phi^4\rangle=3A^4/8$,
+so that
 \begin{equation}
  f_\ell=\frac{r_0}{4}A^2+\frac{3\lambda}{32}A^4
  \;\to\; -\frac{r_0^2}{6\lambda},\qquad A^2=\frac{4|r_0|}{3\lambda},
  \label{eq:flam}
 \end{equation}
-where the arrow denotes the value at the minimum, which exists for $r_0<0$.
+where the arrow denotes the value after minimizing with respect to $A$.
+Such a minimum exists for $r_0<0$, i.e., $Z^2>4m^2$.  For any $m^2$ there is a
+threshold value of $Z$ below which it lies below the uniform minimum; this is
+the lamellar phase.
+
+\nm{Suggestion to replace the above paragraph: The simplest candidate state to minimize the free-energy is a uniform field $\phi_x = v$. For such a field, the free-energy density is $f_u = m^2 v^2 / 2 + \lambda v^4 / 4$. If $m^2 \geq 0$ the free energy is minimized by $v = 0$, which corresponds to the symmetric phase and has $f_u = 0$. For $m^2 < 0$ there are two minima defined by $v^2 = -m^2 / \lambda$ which gives $f_u = -(m^2)^2 / 4 \lambda < 0$ at both minima. The system must then choose one value $v = \pm \sqrt{-m^2 / \lambda}$, and so the $\mathbb{Z}_2$ symmetry is spontaneously broken. This is the uniform phase. With $Z > 0$, one of these uniform states will always be a minimum of the free energy. However, when $Z < 0$ it is possible that there could be states in which the negative gradient-squared term dominates. This is probed with a single lamellar mode $\phi_x = A \cos (k \cdot x)$, in which case the minimum occurs when the momentum is on the moat $\khat = q_*^2$. Averaging over space, the free-energy density in this case becomes
+\begin{equation}
+ f_\ell=\frac{r_0}{4}A^2+\frac{3\lambda}{32}A^4
+ \;\to\; -\frac{r_0^2}{6\lambda},\qquad A^2=\frac{4|r_0|}{3\lambda} ,
+ \label{eq:flam-nm}
+\end{equation}
+where the arrow denotes the value after minimizing with respect to A. Such a minimum exists for $r_0 < 0$, i.e. $Z^2 > 4 m^2$. For any value of $m^2$, there is some threshold $Z$ below which this minimum dominates over the uniform field. This is a modulated phase, specifically the lamellar phase.} \reply{Adopted, with light edits, in place of the old paragraph.  The only change inside your comment is the equation label (eq:flam-nm), to avoid a duplicate label.}
 
 One may ask whether a superposition of several modes, forming a
 two-dimensional (square) or three-dimensional (cubic) pattern, could do
@@ -334,7 +293,9 @@ stabilized by a cubic term in the free energy, which favors triplets of
 momenta adding to zero and leads to hexagonal or body-centered-cubic (bcc)
 order.  Here a cubic term is forbidden by the $Z_2$ symmetry.  Lamellae
 therefore win, as for symmetric diblock copolymers~\cite{Leibler1980,
-Fredrickson1987,Kats1993}.
+Fredrickson1987,Kats1993}.  This comparison uses equal-amplitude
+single-wavevector ansätze; the unconstrained minimization of
+Sec.~\ref{sec:mf-exact} confirms it without that assumption. \nm{There are still some assumptions here, we have made a single-wavevector ansatz in each case. Technically we haven't shown that lamella always win in mean field, though it should be true. Not sure if this is worth getting into.} \reply{Added one sentence pointing to the unconstrained minimization of Sec.~\ref{sec:mf-exact}, which does not assume single modes and finds lamellae lowest everywhere.}
 
 The symmetric phase becomes unstable toward lamellar order at $r_0=0$, i.e.,
 at $m^2=Z^2/4$.  The uniform and lamellar free energies are equal on the line
@@ -350,6 +311,7 @@ by the dotted line in Fig.~\ref{fig:theory}, together with the order--disorder
 lines $m^2=0$ and $m^2=Z^2/4$, which are exact in mean field.
 
 \subsection{Exact lattice mean field}
+\label{sec:mf-exact}
 
 The single-mode analysis relies on an ansatz.  To check it, we minimized $H/V$
 numerically over static periodic configurations without imposing any
@@ -395,7 +357,52 @@ then use general arguments to discuss what they do to the LP and to the
 lamellar phase.  We close with the finite-size signatures used to identify
 the order of each transition in the simulations.
 
+\subsection{Bare and renormalized couplings}
+\label{sec:renorm}
+The statements of Secs.~\ref{sec:model} and~\ref{sec:mf} concern the \emph{bare} dispersion, i.e., the quadratic
+part of the Hamiltonian, and therefore describe mean-field theory.  Throughout
+this paper $Z$ and $m^2$ denote these bare couplings.  In the interacting
+theory the quantity that decides between uniform and modulated ordering is
+not $\varepsilon_k$ but the full inverse propagator,
+$G^{-1}(k)=m^2+\varepsilon_k+\Sigma(k;m^2,Z)$, where $\Sigma$ is the self-energy
+generated by fluctuations.  It depends on the couplings, so the location of
+the moat in the full propagator depends on $m^2$ as well as on $Z$ \nm{Maybe write $\Sigma(k, m^2)$ to make it clear that the location of the moat can also depend on $m^2$.} \reply{Done.}.  Expanding $\Sigma$ in powers of $\khat$ shows that
+fluctuations shift not only the mass but also the coefficient of $\khat$, which is
+$Z_\eff=Z+\partial\Sigma/\partial\khat|_{k=0}$.  The location of the moat in
+the full propagator, and with it the location of a would-be LP, is therefore
+not fixed at $Z=0$.  The momentum-independent part of $\Sigma$, which is the
+only part kept in the Hartree approximation of Sec.~\ref{sec:hartree}, shifts
+the mass alone; a momentum-dependent self-energy appears first at two loops.
+
+Even without a renormalization of $Z$, fluctuations act differently on the two
+kinds of order, because the size of the mass shift depends on how many modes
+are soft.  In the Hartree approximation the shift is proportional to
+$G_0=\int_k (r+\varepsilon_k)^{-1}$, where $r$ is the renormalized mass.  For $Z>0$
+the soft modes sit near the single point $k=0$, and $G_0$ stays finite as
+the symmetric phase approaches its instability.  For $Z=0$, where
+$\varepsilon_k\propto k^4$, it diverges as $(r-r_{\min})^{-1/4}$, and for
+$Z<0$, where a whole shell of momenta is soft, it diverges as
+$(r-r_{\min})^{-1/2}$.  Here $r_{\min}=-\min_k\varepsilon_k$ is the value of
+$r$ at which $r+\varepsilon_k$ first vanishes: $r_{\min}=0$ for $Z\ge0$ and
+$Z^2/4$ for $Z<0$ \nm{Define $r_{\min}$?} \reply{Defined.}.  The symmetric phase can then never reach its
+instability, ordering occurs by a first-order jump to a state of finite
+amplitude (Sec.~\ref{sec:braz}), and the onset of modulated order is pushed
+to much more negative $m^2$ than the onset of uniform order.  The
+first-order character and the shift of the junction away from $Z=0$
+therefore have a common origin, the phase space of soft fluctuations, which
+is effectively one-dimensional on a moat shell and three-dimensional near
+$k=0$.  Both this effect and the upward shift $Z_\eff-Z>0$ due to
+renormalization favor uniform order \nm{? I get what the point is, but this is worded strangely. Maybe just say ``Both this effect and the renormalization of Z $\ldots$" or ``Both this effect and the upward shift $Z_{\mathrm{eff}} - Z > 0$ due to renormalization favor uniform order".} \reply{Reworded as you suggest.}: what is a
+moat at the mean-field level, for small negative $Z$, may still order
+uniformly.  In mean-field theory the symmetric phase orders directly into the
+uniform phase only for $Z\ge0$.  Already in the Hartree approximation the
+junction of the ordering lines moves to $Z\simeq-0.81$
+[Eq.~\eqref{eq:hartree-meet}] without any renormalization of $Z$, and in the simulations a direct
+symmetric--uniform transition persists down to $Z\approx-0.95$
+(Sec.~\ref{sec:results}).
+
 \subsection{Hartree (Gibbs--Bogoliubov) approximation}
+\label{sec:hartree}
 
 The Hartree approximation describes the fluctuations of the field around a
 condensate $\Phi(x)$ as Gaussian, with a mass $r$ that is determined
@@ -842,7 +849,54 @@ implementation on CPUs and GPUs: the force against finite differences of $H$,
 energy conservation, reversibility of the trajectories, and the acceptance
 rate.
 
+\subsection{Commensurate lattices}
+\label{sec:commensurate}
+In a finite periodic box only the discrete momenta $k_\mu=2\pi n_\mu/L$, with
+integer $n_\mu$, are allowed.  In general none of them lies exactly on the
+surface $\khat=\qs^2$.  The ordered state then has to pick the allowed
+momentum closest to the optimal one, and which momentum this is depends on
+$L$ in an irregular way.  We call this effect ``shell locking.''  It can distort
+the finite-size behavior and make extrapolations to $L\to\infty$ unreliable.
+We avoid it by choosing $Z$ such that an allowed momentum lies on the
+moat.  A modulation of period $p$ along a lattice axis has
+$\khat=4\sin^2(\pi/p)$.  This momentum lies exactly on the moat surface when
+$4\sin^2(\pi/p)=\qs^2=-Z/2$, and it is allowed when $L$ is a multiple of $p$.
+This gives \nm{I'm not sure what is meant by exactly here, and since we haven't mentioned that lamellar states are always favored this might make it seem like we are choosing to only consider lamellar states} \reply{Rewritten: the condition is now stated for the momentum, not for a lamellar state.  It puts an allowed momentum on the moat; any pattern built from such momenta (lamellar, square, cubic) benefits, so the choice does not prejudge the morphology.  That lamellae win is shown in Sec.~\ref{sec:mf} and checked in Sec.~\ref{sec:lro}.}
+\begin{equation}
+ Z_p=-8\sin^2\frac{\pi}{p},\qquad L\in p\,\mathbb{N}.
+ \label{eq:commensurate}
+\end{equation}
+The commensurate values referred to in the text are $Z_4=-4$, $Z_6=-2$,
+$Z_8\simeq-1.1716$, and $Z_9\simeq-0.9358$.  Most of the shell-power
+umbrella runs and the long-range-order runs use them.  The other values of
+$Z$ in the figures are not commensurate; at those we use the band coordinate
+described next, or direct-coexistence boxes, both of which are insensitive
+to shell locking. \nm{More values are used in certain plots, there are just the ones that are referenced specifically in the text right? If so, clarify this.} \reply{Yes; clarified.}
+
+This construction must be read with care.  The optimal momentum
+$\qs^2=-Z/2$ is a property of the bare dispersion, that is, of mean-field
+theory.  Fluctuations renormalize $Z$ (Sec.~\ref{sec:renorm}) \nm{Why reference the section we are already in?} \reply{This paragraph is now in Numerical methods, so the reference points back to Sec.~\ref{sec:renorm}.}, and they move the peak of the structure
+factor, which is what selects the modulation in the interacting theory.  In
+the symmetric phase near the lamellar transition we find the peak at
+$\khat\simeq0.89$--$0.94$ for $Z=-2$ instead of the bare $1$, and at
+$\khat\simeq0.42$--$0.52$ for $Z=Z_8$ instead of $0.586$; for
+$Z\gtrsim-1.05$ the peak moves to $k\to0$ as the transition is approached
+(Sec.~\ref{sec:sk}).  A lattice that is commensurate with the bare
+period is therefore not commensurate with the preferred period of the
+interacting system.  Where the mismatch is small, as at $Z=-2$, it only
+strains the lamellae slightly.  Where it is large, the system can prefer a
+lamella with a different wavevector, for instance one oriented along a
+lattice diagonal, and an analysis that assumes the bare wavevector then
+misidentifies the competing states.  For this reason the collective
+variables we use to sample the modulated phase
+(Sec.~\ref{sec:umbrella}) are built from a band of momenta around the
+measured peak of the structure factor, not from a single shell.
+
+
+\nm{A number of things which don't appear until later are mentioned here, which might confuse a reader. I think the most potentially confusing is the reference to umbrella coordinates, I imagine most readers will have no idea what that means coming in. Maybe say ``For this reason, the collective variables we use to sample the modulated phase (Sec. umbrella) are built from a band of momenta around the measured peak of the structure factor, not from a single shell."}
+
 \subsection{Replica-exchange umbrella sampling in Fourier space}
+\label{sec:umbrella}
 
 Near a first-order transition, ordinary simulations become trapped in one
 phase.  Tunneling to the other phase requires passing through configurations
@@ -923,7 +977,7 @@ Before locating the transitions we measure how fluctuations reshape the
 propagator itself.  In the symmetric phase the static structure factor
 $S(k)=\langle|\tilde\phi_k|^2\rangle/V$ equals the full propagator $G(k)$,
 so $1/S(k)$ is the inverse propagator $m^2+\varepsilon_k+\Sigma(k)$ of
-Sec.~\ref{sec:model}.  We sample it with plain HMC (eight independent
+Sec.~\ref{sec:renorm}.  We sample it with plain HMC (eight independent
 chains per point, no bias) at $L=32$, $48$, and $64$, on a grid of masses
 approaching the ordering lines from the symmetric side, for
 $-2\le Z\le0$.  At the deepest masses some chains nucleate the ordered
@@ -945,7 +999,7 @@ from $0.69$ to $0.59$ at $Z=-1.5$ (bare $0.75$), and
 from $0.52$ to $0.42$ at $Z=Z_8$ (bare $0.586$), where it levels off at
 $0.43$ over the last $0.35$ in $m^2$.  This corresponds to
 $Z_\eff-Z\simeq0.2$--$0.3$.  Fluctuations thus make the moat shallower and
-move it toward $k=0$, as anticipated in Sec.~\ref{sec:model}.
+move it toward $k=0$, as anticipated in Sec.~\ref{sec:renorm}.
 
 For $Z\gtrsim-1.05$ the behavior is different.  Far from the
 transition the peak is still at finite momentum, but as $m^2$ decreases it
@@ -1194,24 +1248,49 @@ the barrier would grow as $L^2$.  Up to $L=32$ we see neither, which means
 that the correlation length at the transition is comparable to or larger
 than our largest boxes.  At $Z=-1.0$ and $-1.05$ the barrier at $L=24$ is
 $4.9$ and $6.1\,T$, and the cumulant minimum at $Z=-1.05$ is $-3.6$,
-compared with $-0.5$ at $Z=-1.0$.  At $Z=-1.05$ the symmetric phase still borders the uniform one: the
+compared with $-0.5$ at $Z=-1.0$.
+
+Larger boxes settle the question of barrier growth.  At $Z=-1.0$ the
+barrier is $4.85$, $4.54$, $4.73$ and $4.60\,T$ for $L=24$, $32$, $40$ and
+$48$, and at $Z=-0.95$ it is $4.20$, $4.07$ and $4.17\,T$ for $L=24$--$40$
+(Table~\ref{tab:barrier}).  Closer to the meeting point it decreases: from
+$6.06$ ($L=24$) to $5.48\,T$ ($L=40$) at $Z=-1.05$, and from $6.72$ ($L=24$) to
+$5.79\,T$ ($L=32$) at $Z=-1.075$.  An $L^2$ law would have multiplied the
+$L=24$ barrier by four at $L=48$.  A fit $\Delta F=a+2\sigma L^2$ to
+$L\ge24$ at $Z=-1.0$ bounds the symmetric--uniform interface tension by
+$\sigma\lesssim10^{-4}\,T$ per plaquette, a hundred times below the
+symmetric--lamellar value at $Z=-2$ ($\Delta F/2L^2\simeq0.011\,T$).  The other
+diagnostics do not look Ising either.  The ordered peak stays at
+$|M|=0.70$ from $L=20$ to $48$, where Ising scaling would move it in by
+$30\%$ between $L=24$ and $48$; $\chi_{\max}$ grows as $L^{2.8}$--$L^{3.2}$
+between successive sizes ($\chi_{\max}=1011$, $2418$, $4992$, $8336$ at
+$Z=-1.0$, $L=24$--$48$), close to the volume law of a discontinuity; and the
+cumulant minimum stays at $\Ufour^{\min}\approx-0.5$ to $-1.0$ for
+$L\ge20$ instead of either returning to positive values or diverging as
+$-L^3$.  The transition therefore has a finite jump of the
+magnetization on all scales we can reach, but the configurations between the
+two phases cost a free energy that does not grow with the area of the box.
+Either the interface tension is below our resolution, or the correlation
+length at the transition is well beyond $L=48$.  Both readings point to a
+soft interface between the symmetric and uniform phases for $Z<0$: a negative
+gradient term lowers the cost of the interface, and the $(\nabla^2\phi)^2$ term
+alone keeps it positive.  At $Z=-1.05$ the symmetric phase still borders the uniform one: the
 lamellar pocket lies above it (Sec.~\ref{sec:junction}).  Ordered and disordered starts agree on
 the position of $\chi_{\max}$ to within $0.004$ in $m^2$ at every $Z$ and $L$
 (within $0.0013$ for $L\ge24$).
-\pending{$L=40$ and $48$ at $Z=-0.9$, $-0.95$, $-1.0$ and $L=32$ at
-$Z=-1.0$, $-1.05$: does the barrier grow?  Verdict on gate G1 and the
-tricritical point.}
+\pending{Remaining: $L=40$ at $Z=-1.05$, $-1.075$ (runs in progress) and
+bootstrap errors on the $L\ge40$ barriers.}
 
 \begin{figure*}[t]
  \includegraphics[width=\textwidth]{figures/barriers}
  \caption{(a) Equal-height barrier versus $L$.  Symmetric--uniform transition
  (barrier between the disordered and ordered peaks of $P(|M|)$, $M^2$
- umbrella) for $-1.05\le Z\le-0.6$, and symmetric--lamellar transition at
+ umbrella) for $-1.075\le Z\le-0.6$, and symmetric--lamellar transition at
  $Z=-2$ (shell-power umbrella), with the first-order law $\Delta F\propto
  L^2$ through the $L=30$ point (dotted).  (b) $-\ln P(|M|)$ at the
- equal-height mass for $Z=-0.95$, $L=12$--$32$; the three-peak structure
- of the small boxes flattens and the barrier saturates near $4\,T$ while the
- ordered peak stays at $|M|\approx0.68$.}
+ equal-height mass for $Z=-1$, $L=12$--$48$; the three-peak structure
+ of the small boxes flattens and the barrier saturates near $4.6\,T$ while the
+ ordered peak stays at $|M|\approx0.70$.}
  \label{fig:barriers}
 \end{figure*}
 
@@ -1220,16 +1299,17 @@ tricritical point.}
 ordered peaks of $P(|M|)$ at the symmetric--uniform transition.}
 \label{tab:barrier}
 \begin{ruledtabular}
-\begin{tabular}{rccccc}
-$Z$ & $L=12$ & $16$ & $20$ & $24$ & $32$\\
+\begin{tabular}{rccccccc}
+$Z$ & $L=12$ & $16$ & $20$ & $24$ & $32$ & $40$ & $48$\\
 \hline
-$-0.6$  & $1.67$ & $1.39$ & $1.13$ & $0.82$ & $0.21$\\
-$-0.8$  & $4.00$ & $3.03$ & $2.84$ & $2.56$ & $2.28$\\
-$-0.85$ & $4.73$ & $3.67$ & $3.33$ & $3.17$ & $2.74$\\
-$-0.9$  & $5.37$ & $4.19$ & $3.67$ & $3.61$ & $3.57$\\
-$-0.95$ & $6.26$ & $4.86$ & $4.31$ & $4.20$ & $4.07$\\
-$-1.0$  & $7.03$ & $5.37$ & $4.89$ & $4.85$ & \\
-$-1.05$ &        &        &        & $6.06$ & \\
+$-0.6$  & $1.67$ & $1.39$ & $1.13$ & $0.82$ & $0.21$ & & \\
+$-0.8$  & $4.00$ & $3.03$ & $2.84$ & $2.56$ & $2.28$ & & \\
+$-0.85$ & $4.73$ & $3.67$ & $3.33$ & $3.17$ & $2.74$ & & \\
+$-0.9$  & $5.37$ & $4.19$ & $3.67$ & $3.61$ & $3.57$ & & \\
+$-0.95$ & $6.26$ & $4.86$ & $4.31$ & $4.20$ & $4.07$ & $4.17$ & \\
+$-1.0$  & $7.03$ & $5.37$ & $4.89$ & $4.85$ & $4.54$ & $4.73$ & $4.60$\\
+$-1.05$ &        &        &        & $6.06$ &        & $5.48$ & \\
+$-1.075$&        &        &        & $6.72$ & $5.79$ &        & \\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
@@ -1495,9 +1575,16 @@ lamellar minimum for $-2.8\le m^2\le-2.2$.  The lamellar pocket sits just
 where the moat of the renormalized dispersion closes at the transition
 (Sec.~\ref{sec:sk}): for $Z\gtrsim-1.05$ the symmetric phase that orders is no
 longer a moat.
-\pending{Order of the symmetric--uniform transition next to the meeting point
-($Z\approx-1.0$ to $-1.075$) from the barriers at $L=24$--$48$: critical endpoint or
-triple point.}
+The barriers of Sec.~\ref{sec:uline} answer this as far as our box sizes allow.
+Between $Z=-0.95$ and $-1.075$ the symmetric--uniform barrier does not grow
+with $L$ up to $L=48$; next to the meeting point it decreases.  A
+first-order symmetric--uniform line with an interface tension above
+$\sim10^{-4}\,T$ per plaquette, which would make the meeting point a triple
+point with three ordinary first-order lines, is therefore excluded.  The data
+favor the critical-endpoint picture, with a symmetric--uniform line whose
+correlation length exceeds our largest box as it approaches the lamellar
+boundary.  A triple point with an anomalously weak symmetric--uniform line,
+$\sigma<10^{-4}\,T$, cannot be excluded by simulations of this size.
 
 %======================================================================
 \section{Discussion}
@@ -1857,6 +1944,211 @@ $m^2_{\rm l}$, $L=16$ & \multicolumn{1}{c}{---} & $-1.6552$ & $-1.4682$\\
 $^a$\,At $r=1$.\quad $^b$\,At $r=2$.
 \end{flushleft}
 \end{table}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Phonons and phonon dispersion}
+\label{sec:phonons}
+In this section we discuss the spontaneous breaking of translation and rotation invariance by a modulated ground state. As for any continuous symmetry, the breaking leads to a gapless Goldstone mode, the phonon. Its dispersion, however, is unusual: it is quadratic in the momentum along the modulation and quartic in the momenta perpendicular to it. These properties are standard in the theory of smectic liquid crystals and other modulated phases~\cite{deGennesProst:1993,ChaikinLubensky:1995}, and they were worked out for pion condensates~\cite{Baym:1982ca} and for spatially modulated chiral condensates~\cite{Hidaka:2015xza,Lee:2015bva}. We review them here for a general scalar theory, in terms of the effective action, which is the form in which they enter our fRG analysis. In \cref{sec:phononsExplicit} we construct the phonon explicitly for the helix of the $O(2)$ model. \reply{sec:phononsExplicit (the $O(2)$ helix) is not in this file, so this reference is undefined.  I added the missing citation keys of this section to refs.bib and the cleveref package and the vb, vu and imag macros to the preamble so it compiles.  The label eq:caille below is also used for Eq.~(\ref{eq:caille}) in Sec.~\ref{sec:smectic}; one of the two needs renaming.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Broken translation invariance and the emergence of phonons}
+\label{sec:phononsGeneral}
+
+We define translations by
+%
+\begin{align}
+  [T_a \phi](\vb{x}) = \phi(\vb{x}+\vb{a})\,,
+\end{align}
+%
+with $\vb a$ a spatial vector, so that
+%
+\begin{align}
+  \left.\partial_{a_\mu}  [T_a \phi](\vb{x})\right|_{\vb{a}=0} = \partial_\mu\phi(\vb{x})\,.
+\end{align}
+%
+We take the classical action (and consequently the effective action) to be translation invariant,
+%
+\begin{align}
+  \Gamma[T_a\phi] = \Gamma[\phi]\,.
+\end{align}
+%
+Consider a solution of the equation of motion,
+%
+\begin{align}
+  \left.\frac{\delta \Gamma[\phi]}{\delta \phi(\vb{x})}\right|_{\phi=\phi_0} = 0\,,
+\end{align}
+%
+that is not homogeneous, $T_a \phi_0\neq\phi_0$. We set $\vu{e}_z \parallel \vb a$, from which follows $\partial_z\phi_0(\vb{x})\neq0$. By translation invariance, every shifted configuration $T_a\phi_0$ solves the equation of motion as well. Taking the derivative with respect to $a_z$ at $\vb a=0$, we arrive at
+%
+\begin{align}
+  0 &= \partial_{a_z}\left[\left.\frac{\delta \Gamma[\phi]}{\delta \phi(\vb{x})}\right|_{\phi=T_a\phi_0}\right]\nonumber\\
+  &= \int_y \Gamma^{(2)}[\phi_0](\vb{x},\vb{y})\,\partial_z\phi_0(\vb{y})\,.
+  \label{eq:masslessState}
+\end{align}
+%
+Hence $\partial_z\phi_0$ is an eigenvector of $\Gamma^{(2)}[\phi_0]$ with eigenvalue zero: the spontaneous breaking of translation invariance produces a gapless mode. The argument is the standard Goldstone construction~\cite{Goldstone:1961eq,Goldstone:1962es} and holds for any symmetry operation, not only for translations.
+
+In general, the zero mode $\partial_z\phi_0$ extends over the whole system. Like the constant Goldstone mode of a homogeneous condensate, it is not square integrable in infinite volume and should be read as the zero-momentum member of a family of fluctuations with small momentum $\bm p$, $\delta\phi(\vb{x})\propto\partial_z\phi_0(\vb{x})\,e^{i\bm p\cdot\vb{x}}$, whose energy vanishes as $\bm p\to0$. These long-wavelength modulations of the background are the phonons; their dispersion is derived in \cref{sec:dispersion}. % Since the background varies with wave number $Q$, $\Gamma^{(2)}[\phi_0]$ conserves momentum only up to multiples of $Q$: a fluctuation with momentum $\bm p$ mixes with those at $\bm p\pm nQ\vu{e}_z$, $n=1,2,\dots$. The momenta along $\bm Q$ can therefore be restricted to $|p_z|\leq Q/2$, and $\partial_z\phi_0$, which contains only the momenta of the background, is the $\bm p=0$ mode of this restricted set (\cref{sec:displacement}). For the helix of the $O(2)$ model the situation is simpler still: a rotation in field space that follows the helix makes the background homogeneous, and momentum is then conserved exactly (\cref{sec:phononsN2}).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{The displacement field}
+\label{sec:displacement}
+We now construct the gapless mode as a field describing local displacements of the background. For simplicity we restrict ourselves to one-dimensional, periodic modulations,
+%
+\begin{align}
+  \partial_x\phi_0 &= \partial_y \phi_0 = 0\,,\qquad \partial_z \phi_0\neq 0\,,\nonumber\\
+  \phi_0(\vb{x} + (2\pi/Q)\vu{e}_z) &= \phi_0(\vb{x}),
+\end{align}
+%
+with wave vector $Q\vu{e}_z$. The discussion generalises directly to multi-dimensional patterns. Close to the background we parametrise the field as
+%
+\begin{align}
+  \phi(\vb{x}) = \phi_0(\vb{x} + u(\vb{x})\vu{e}_z) + \chi(\vb{x})\,,
+  \label{eq:uchi}
+\end{align}
+%
+with new field variables $(u,\chi)$. To make the decomposition unique, $\chi$ must not contain fluctuations that can be expressed by $u$. We therefore restrict the Fourier modes of $u$ to $|q_z|\leq Q/2$ and demand
+%
+\begin{align}
+  \int_x e^{-\imag \vb{q}\cdot\vb{x}}\,\partial_z\phi_0(\vb{x})\,\chi(\vb{x}) = 0\qquad \forall\, |q_z|\leq Q/2\,.
+  \label{eq:constraint}
+\end{align}
+%
+The condition has a simple meaning. To linear order, a displacement changes the field by $\delta\phi=u\,\partial_z\phi_0$, so the fluctuations generated by $u$ are spanned by $\partial_z\phi_0(\vb{x})\,e^{\imag\vb{q}\cdot\vb{x}}$ with $|q_z|\leq Q/2$. \Cref{eq:constraint} states that $\chi$ is orthogonal to all of them: every fluctuation that can be described as a local displacement of the background is assigned to $u$, and only the remainder to $\chi$. Equivalently, for a given $\phi$ the displacement $u$ minimises $\int_x\chi^2$, i.e.\ $\phi_0(\vb{x}+u(\vb{x})\vu{e}_z)$ is the displaced background that comes closest to $\phi$. For a wave-like background, $u$ describes local shifts and bends of the wave fronts, while $\chi$ describes changes of the wave form.
+
+The two-point function in the new variables follows from that of $\phi$,
+%
+\begin{align}
+  \Gamma^{(2)}_{uu}(\vb{x}, \vb{y}) &= \partial_z\phi_0(\vb{x})\,\Gamma^{(2)}_{\phi\phi}(\vb{x}, \vb{y})\,\partial_z\phi_0(\vb{y})\,,\nonumber\\
+  \Gamma^{(2)}_{uu}(p=0) &= \int_{x}\partial_z\phi_0(\vb{x})\int_y\Gamma^{(2)}_{\phi\phi}(\vb{x}, \vb{y})\,\partial_z\phi_0(\vb{y}) = 0\,,
+\end{align}
+%
+where we used \labelcref{eq:masslessState}. In the same way, $\Gamma^{(2)}_{u\chi}(p=0) = 0$, and $\Gamma^{(2)}_{\chi\chi}(p=0)$ is $\Gamma^{(2)}_{\phi\phi}(p=0)$ restricted to the subspace orthogonal to $\partial_z\phi_0$. Thus $u$ is the gapless phonon, the Goldstone mode of the spontaneously broken translation invariance. It does not mix with $\chi$ at $p=0$, and, if the zero mode is non-degenerate, $\chi$ is gapped and decouples at small momenta.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Phonon dispersion}
+\label{sec:dispersion}
+We now derive the phonon dispersion. A one-dimensional modulation is characterised by its wave vector $\vb Q = Q\vu e_z$, amplitude $\Phi$ and shape function $f$,
+%
+\begin{align}
+  \phi_0(\vb{x}) = \Phi\, f(\vb{Q}\cdot\vb{x})\,,
+\end{align}
+%
+with $\Phi$ and $Q$ at a stationary point of the effective action,
+%
+\begin{align}
+  \Phi\partial_\Phi \Gamma[\phi_0] = Q\partial_Q\Gamma[\phi_0] = 0\,.
+  \label{eq:eomPhonon}
+\end{align}
+%
+The gradient expansion of the effective action of $u$ reads
+%
+\begin{align}
+  \Gamma[u] = \int_x \frac{1}{2}\Big[&B(\partial_zu)^2 + B_\perp (\nabla_\perp u)^2\nonumber\\
+  &+ K (\nabla_\perp^2 u)^2 + \cdots\Big] + \mathcal{O}(u^3)\,,
+\end{align}
+%
+with $\nabla_\perp$ the gradient perpendicular to $\vb Q$. Rotation invariance forces $B_\perp = 0$, as in smectic liquid crystals~\cite{deGennesProst:1993,ChaikinLubensky:1995}: a uniform transverse gradient of $u$ only rotates the wave vector, and a rotated modulation is again a ground state. To see this, consider $u(\vb{x}) = \alpha x$ with small $\alpha$, for which
+%
+\begin{align}
+  \frac{\Gamma[u = \alpha x]}{\mathcal{V}} = B_\perp \frac{\alpha^2}{2} + \mathcal{O}(\alpha^4)\,,
+\end{align}
+%
+with $\mathcal{V}$ the volume. This configuration is the same modulation with the wave vector $\vb{Q}'$,
+%
+\begin{align}
+  \phi_0(\vb{x} + \alpha x\vu{e}_z) &= \Phi f\big(\vb{Q}'\cdot\vb{x}\big)\,,\qquad \vb{Q}' = Q(\vu{e}_z + \alpha \vu{e}_x)\,,\nonumber\\
+  |\vb{Q}'| &= \sqrt{1+\alpha^2}\,Q\approx(1+\alpha^2/2)\,Q\,,
+\end{align}
+%
+that is, rotated and with a wave number larger by $\alpha^2Q/2$. The effective action depends only on the modulus of the wave vector, so
+%
+\begin{align}
+  \frac{\Gamma[\phi_0(\vb{x}+\alpha x \vu{e}_z)]}{\mathcal{V}} &= \frac{\Gamma[\phi_0]}{\mathcal{V}} + \frac{Q\partial_Q\Gamma[\phi_0]}{\mathcal{V}}\frac{\alpha^2}{2} + \mathcal{O}(\alpha^4)\,.
+\end{align}
+%
+Comparing the coefficients of $\alpha^2$ and using the equation of motion for $Q$,~\labelcref{eq:eomPhonon}, we arrive at
+%
+\begin{align}
+  B_\perp = \frac{Q\partial_Q\Gamma[\phi_0]}{\mathcal{V}} = 0\,.
+  \label{eq:wardPerp}
+\end{align}
+%
+The first transverse term is therefore the bending energy $K(\nabla_\perp^2u)^2$. A longitudinal gradient, $u(\vb{x}) = \epsilon z$, instead changes the wave vector to $(1+\epsilon)\vb Q$ already at first order in $\epsilon$, and the same argument gives
+%
+\begin{align}
+  B = \frac{Q^2\partial_Q^2 \Gamma[\phi_0]}{\mathcal{V}}\,,
+  \label{eq:ward}
+\end{align}
+%
+where the derivative is taken along the minimum in $\Phi$ at fixed $Q$; the term linear in $\epsilon$ vanishes by the equation of motion for $Q$. Hence the phonon dispersion is
+%
+\begin{align}
+  E_u(p) &= B p_z^2 + K p_\perp^4 + \mathcal{O}\big(p_z^4,\,p_z^2p_\perp^2,\,p_\perp^6\big)\,,
+  \label{eq:phononDispersion}
+\end{align}
+%
+the elasticity of a smectic liquid crystal~\cite{deGennesProst:1993,ChaikinLubensky:1995}. Only translation and rotation invariance and the stationarity in $Q$ enter, so \labelcref{eq:wardPerp,eq:ward,eq:phononDispersion} hold for the full effective action and in any truncation that respects both symmetries. For multi-dimensional patterns with wave vectors $\{\vb{Q}_1,\vb{Q}_2,\dots\}$, the dispersion is quadratic in the momenta in the span of the wave vectors and quartic in those perpendicular to it.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Phonon fluctuations and the Landau--Peierls instability}
+\label{sec:qlro}
+The anisotropic dispersion has drastic consequences for the order parameter. We review the Landau--Peierls argument and its consequence for the correlation functions~\cite{Peierls:1935,Landau:1937,Caille:1972,ChaikinLubensky:1995}; for pion and chiral condensates it was given in Refs.~\cite{Baym:1982ca,Hidaka:2015xza,Lee:2015bva}. Below the gap of $\chi$, only the phonon fluctuates, and to leading order
+%
+\begin{align}
+  \langle \phi(\vb{x})\rangle &=\langle \phi_0(\vb{x} + u(\vb{x})\vu{e}_z)\rangle
+  = \int_q \tilde{\phi}_0(q)\, e^{iqz} \langle e^{iqu}\rangle\nonumber\\
+  &\approx \int_q \tilde{\phi}_0(q)\, e^{iqz}\, e^{-\frac{q^2}{2}\langle u^2\rangle}\,,
+\end{align}
+%
+with the phonon fluctuations
+\begin{align}
+  \langle u^2 \rangle &= \int \frac{\mathrm{d}^3q}{(2\pi)^3}\frac{1}{E_u(q)}
+  \simeq \int_{q<Q}\frac{\mathrm{d}^3q}{(2\pi)^3}\frac{1}{B q_z^2 + K q_\perp^4}\nonumber\\
+  &= \frac{1}{4\pi\sqrt{BK}}\ln(QL)\,,
+\end{align}
+%
+where the system size $L\sim\mathcal V^{1/3}$ provides the infrared cutoff. In infinite volume the phonon fluctuations diverge logarithmically. Every Fourier component of the background with $q\neq0$ is then suppressed by $e^{-q^2\langle u^2\rangle/2}\to0$, and only its spatial average survives,
+%
+\begin{align}
+  \langle \phi(\vb x)\rangle = \tilde{\phi}_0(0)\,.
+\end{align}
+%
+For the helix, whose spatial average vanishes, $\langle\phi\rangle=0$. One-dimensional modulated long-range order is therefore impossible in three dimensions~\cite{Peierls:1935,Landau:1937,LandauLifshitz:SP1}.
+
+The dependence on the dimension follows from power counting. Since the phonon is soft in the transverse directions, the modes with a given small energy $E_u$ have $q_z\sim(E_u/B)^{1/2}$ but $q_\perp\sim(E_u/K)^{1/4}$, i.e.\ $q_z\sim q_\perp^2$. Substituting $q_z=q_\perp^2 s$ in the $d$-dimensional version of $\langle u^2\rangle$,
+%
+\begin{align}
+  \langle u^2\rangle\simeq\int\frac{\mathrm dq_z\,\mathrm d^{d-1}q_\perp}{(2\pi)^d}\,\frac{1}{Bq_z^2+Kq_\perp^4}
+  \propto\int\mathrm dq_\perp\,q_\perp^{d-4}\,,
+\end{align}
+%
+which diverges logarithmically in $d=3$, as a power for $d<3$, and is finite for $d>3$. Single-$Q$ order therefore has the lower critical dimension $d=3$, one higher than a homogeneous condensate, whose Goldstone modes disperse as $q^2$ and destroy long-range order only for $d\leq2$. Patterns modulated in two or three independent directions have fewer soft directions and can order in $d=3$~\cite{ChaikinLubensky:1995}.
+
+The modulation is not destroyed completely, however. For a background concentrated at $\pm Q$, $\tilde{\phi}_0(p)\propto \delta(p\pm Q)$, the correlation function is
+%
+\begin{align}
+  \langle \phi(\vb x)\phi(0)\rangle &= \big\langle  \phi_0(\vb{x} + u(\vb{x})\vu{e}_z)\, \phi_0( u(0)\vu{e}_z)\big\rangle\nonumber\\
+  &\approx \Phi^2 \cos(Qz)\, \big\langle e^{iQ(u(\vb x)-u(0))}\big\rangle\nonumber\\
+  &= \Phi^2 \cos(Qz)\,e^{-\frac{Q^2}{2}\langle[u(\vb x)-u(0)]^2\rangle}\nonumber\\
+  &\propto\Phi^2 \cos(Qz)\left\{
+    \begin{array}{lr}
+      |x_\perp|^{-2\eta}, & z=0\,,\\
+      |z|^{-\eta}, & x_\perp = 0\,,
+    \end{array}\right.
+\end{align}
+%
+with the Caill\'e exponent~\cite{Caille:1972}
+%
+\begin{align}
+  \eta = \frac{Q^2}{8\pi\sqrt{BK}}\,.
+  \label{eq:caille}
+\end{align}
+%
+Correlations decay algebraically instead of exponentially, i.e. the modulated phase in $d=3$ has quasi-long-range order.
+
+
 
 \bibliography{refs}
 
