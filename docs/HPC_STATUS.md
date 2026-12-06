@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-06 21:08 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-06 22:06 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -45,7 +45,7 @@ Generated 2026-12-06 21:08 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1
+Running GPUs: N/A 1, l40s 1
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -175,7 +175,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 |---|---|---|---|---|---|---|---|---|---|
 | Zm2/L24/m2m1p88_s132 | complete | collect | 160000 | 4000 | 0.796 / 0.713 | 0.388 | 0 | 0.02415 | 4 |
 | Zm2/L30/m2m1p9_s133 | complete | collect | 355000 | 4000 | 0.799 / 0.710 | 0.372 | 0 | 0.02 | 11 |
-| Zm2/L36/m2m1p92_s134 | PD l40s | therm | 1061703 | 0 | 0.800 / 0.781 | 0.400 | 110 | 0.0178 | 57 |
+| Zm2/L36/m2m1p92_s134 | R l40s | collect | 1067700 | 350 | 0.798 / 0.704 | 0.320 | 0 | 0.0178 | 57 |
 | Zm2/L36/m2m1p96_s135 | PD h100 | therm | 1001382 | 0 | 0.799 / 0.759 | 0.401 | 43 | 0.01745 | 47 |
 
 ### `ulamL` (12/12 complete)
