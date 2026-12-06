@@ -2,7 +2,7 @@
 """Order of the lamellar phase.
 
 (a) Shell power P_* vs L in unbiased HMC from lamellar starts at (Z, m2) = (-2, -3)
-    (runs lro L=12,18 and lro2 L=24-36; four replicas each), normalized to L = 12, with the
+    (runs lro L=12,18, lro2 L=24-36, lro3 L=48-72; four replicas each), normalized to L = 12, with the
     harmonic-smectic (Landau-Peierls) expectation P_* ~ L^{-eta}, eta = 0.030.
 (b) Rank: d_eff - 1 vs L, in the ordered peak of the shell umbrella at coexistence (Z = -2,
     reweighted to m_eq; reports/cv_umbrella/combined/Zm2) and deep in the lamellar phase
@@ -52,12 +52,12 @@ def main() -> int:
     p0 = z2.P.iloc[0]
     ax.errorbar(z2.L, z2.P / p0, yerr=z2.dP / p0, fmt="o-", ms=3.5, lw=0.9, color=OKABE_ITO[0],
                 label=r"simulation, $(Z,m^2)=(-2,-3)$")
-    x = np.linspace(11, 38, 100)
+    x = np.linspace(11, 76, 100)
     ax.plot(x, (x / 12) ** (-ETA_SMECTIC), "--", lw=0.9, color="0.35",
             label=rf"harmonic smectic, $L^{{-{ETA_SMECTIC:.3f}}}$")
     ax.set_xlabel(r"$L$")
     ax.set_ylabel(r"$P_*(L)/P_*(12)$")
-    ax.set_xlim(10, 38)
+    ax.set_xlim(10, 76)
     ax.set_ylim(0.955, 1.006)
     ax.legend(fontsize=6.5, frameon=False, loc="lower left")
     ax.text(0.97, 0.95, "(a)", transform=ax.transAxes, ha="right", va="top", fontsize=8)
@@ -76,8 +76,8 @@ def main() -> int:
         bx.errorbar(df.L, df.d1, yerr=df.dd1, fmt=m + "-", ms=3.2, lw=0.9, color=c, label=lab)
     bx.set_xscale("log")
     bx.set_yscale("log")
-    bx.set_xticks([12, 16, 24, 32, 40])
-    bx.set_xticklabels(["12", "16", "24", "32", "40"])
+    bx.set_xticks([12, 18, 24, 36, 48, 72])
+    bx.set_xticklabels(["12", "18", "24", "36", "48", "72"])
     bx.minorticks_off()
     bx.set_xlabel(r"$L$")
     bx.set_ylabel(r"$d_\mathrm{eff}-1$")

@@ -716,7 +716,7 @@ $P_*=\sum_{k\in\text{shell}}|\tilde\phi_k|^2/V^2$, the total power in the
 shell of the optimal momenta.  For QLRO it decays as $P_*\propto
 L^{-\eta_\eff}$, with $\eta\le\eta_\eff\le2\eta$ depending on how the
 anisotropic decay of correlations is averaged over directions.  Between $L=12$
-and $36$ this amounts to a decrease of less than $7\%$.
+and $72$ this amounts to a decrease of $5$--$10\%$.
 
 The Landau--Peierls argument needs two exact zero modes of the layers: a
 rigid translation and a rigid rotation.  The lattice removes both, and the
@@ -1438,11 +1438,13 @@ mean field predicts for the $Z_2$ theory without a cubic term
 (Sec.~\ref{sec:mf}).
 
 To test the order of the lamellar phase we run unbiased HMC from lamellar
-starts at $(Z,m^2)=(-2,-3)$ for $L=12$--$36$ and at $(-4,0)$ for
+starts at $(Z,m^2)=(-2,-3)$ for $L=12$--$72$ and at $(-4,0)$ for
 $L=12$--$40$, with independent replicas.  At $Z=-2$ the shell power is
 flat in $L$: a fit $P_*\propto L^{-\eta_\eff}$ gives
-$\eta_\eff=0.0003(2)$, two orders of magnitude below the harmonic smectic
-estimate $\eta\simeq0.030$ of Eq.~\eqref{eq:caille}
+$\eta_\eff=0.0001(1)$, more than two orders of magnitude below the harmonic smectic
+estimate $\eta\simeq0.030$ of Eq.~\eqref{eq:caille}.  Between $L=24$ and
+$72$, where the smectic estimate predicts a decrease by $3\%$, $P_*$ changes
+by less than $2\times10^{-4}$ in relative terms
 [Fig.~\ref{fig:lamorder}(a)].  At $Z=-4$ the shell power agrees between the
 replicas at each $L$ but changes non-monotonically with $L$, between $0.61$
 and $0.81$.  At this large amplitude each box keeps the layer arrangement it
@@ -1456,7 +1458,7 @@ falls from $8\times10^{-3}$ at $L=12$ to $3\times10^{-5}$ at $L=40$
  \includegraphics[width=\textwidth]{figures/lamellar_order}
  \caption{Order of the lamellar phase.  (a) Shell power $P_*$ versus $L$ in
  unbiased runs from lamellar starts at $(Z,m^2)=(-2,-3)$, normalized to
- $L=12$ (four replicas per size; errors smaller than the symbols), compared
+ $L=12$ ($L=12$--$72$, four replicas per size; errors smaller than the symbols), compared
  with the harmonic-smectic decay $L^{-\eta}$, $\eta=0.030$
  [Eq.~\eqref{eq:caille}].  (b) Rank: $d_\eff-1$ versus $L$ in the ordered
  peak of the shell umbrella at coexistence ($Z=-2$, reweighted to
@@ -1469,10 +1471,12 @@ modulation axis we compute the local layer phase
 $\theta(x_\perp)=\qs u(x_\perp)$ from the Fourier component of the field at
 $\qs$, and from it the spectrum $S_\theta(q_\perp)$ of the column-averaged
 displacements.  A harmonic smectic would give
-$S_\theta=2T/(LA^2\hat q_\perp^4)$, i.e., $S_\theta\approx45$ at the smallest
-transverse momentum of the $L=36$ box at $Z=-2$.  We find
-$S_\theta\approx0.02$--$0.04$ there, roughly constant in $q_\perp$ and more
-than three orders of magnitude smaller.  At $Z=-4$, $L=40$, it is
+$S_\theta=2T/(LA^2\hat q_\perp^4)$, i.e., $S_\theta\approx45$ and $370$ at
+the smallest transverse momentum of the $L=36$ and $L=72$ boxes at $Z=-2$.
+We find $S_\theta\approx0.01$--$0.04$ for all $L=36$--$72$, roughly constant
+in $q_\perp$ and three to four orders of magnitude smaller, and the rms layer
+phase decreases from $0.071$ ($L=36$) to $0.052$ ($L=72$) instead of growing
+as $\sqrt{\ln L}$.  At $Z=-4$, $L=40$, it is
 $\approx0.005$.  The spectrum does not grow toward small $q_\perp$, so
 neither the smectic $q_\perp^{-4}$ nor the $q_\perp^{-2}$ of orientational
 locking alone is visible: the layers are pinned by the lattice
