@@ -62,7 +62,7 @@ BASE = Path(os.environ.get("LP_HMC_RUNS", ROOT / "runs")) / "cv_umbrella"
 SCRIPT = ROOT / "scripts" / "cv_umbrella.jl"
 SK_SCRIPT = ROOT / "scripts" / "sk_symmetric.jl"
 SCRIPT_OF = {"zeff": SK_SCRIPT, "zeff2": SK_SCRIPT, "ulam": SK_SCRIPT, "ulam2": SK_SCRIPT, "zeff3": SK_SCRIPT, "zeff4": SK_SCRIPT,
-             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "junc3": SK_SCRIPT, "junc4": SK_SCRIPT, "junc5": SK_SCRIPT, "junc6": SK_SCRIPT, "trip": SK_SCRIPT, "snap": SK_SCRIPT, "trip2": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT,
+             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "junc3": SK_SCRIPT, "junc4": SK_SCRIPT, "junc5": SK_SCRIPT, "junc6": SK_SCRIPT, "trip": SK_SCRIPT, "snap": SK_SCRIPT, "trip2": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT, "qlro": SK_SCRIPT,
              "zeffL": SK_SCRIPT, "ulamL": SK_SCRIPT}          # stages not driven by cv_umbrella.jl
 Z_P8 = -8 * math.sin(math.pi / 8) ** 2           # -1.171573
 Q_P8 = 4 * math.sin(math.pi / 8) ** 2            # 0.585786
@@ -150,6 +150,26 @@ def stage_rows(stage: str) -> list[dict]:
             rows.append(lro_row(-2.0, 1.0, L, -3.0, 0.6, 50 + L))
         for L in (12, 16, 20, 24, 32, 40):
             rows.append(lro_row(-4.0, 2.0, L, 0.0, 0.6, 60 + L))
+        return rows
+    if stage == "qlro":
+        # LOCAL (user, 2026-12-06): search for quasi-long-range order at short distances.  Long
+        # period (the near-transition boxes of slam3 chose n=5 at L=48, period 9.6, k=0.654),
+        # close to the symmetric-lamellar line (Z8: -2.38..-2.30, Z=-1.1: -2.45..-2.40), periods
+        # not commensurate with the lattice where possible (n = 5, 7, 8, 10 for L = 48, 64, 80,
+        # 96).  Unbiased FA-HMC from lamellar starts, layer correlation G(r) of the demodulated
+        # order parameter recorded every sample (SK_GCORR).  A deeper Z8 point (-2.50) gives the
+        # amplitude dependence of the smectic exponent.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        Z8 = -8 * math.sin(math.pi / 8) ** 2
+        nL = {48: 5, 64: 7, 80: 8, 96: 10}
+        rows, seed = [], 9600
+        for Z, m2 in ((Z8, -2.40), (-1.1, -2.48), (Z8, -2.50)):
+            for L, n in nL.items():
+                seed += 1
+                r = sk_row(stage, Z, L, m2, seed, samples=4000, skip=25, therm=20000,
+                           reps=8 if L <= 64 else 4, init=("lamellar", n), fa=FA)
+                r["SK_GCORR"] = 1
+                rows.append(r)
         return rows
     if stage == "lro3":
         # LOCAL: long-range order of the lamellar phase on larger lattices (user, 2026-12-05):
@@ -903,7 +923,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro")
 
 
 def manifest(stage: str) -> Path:
