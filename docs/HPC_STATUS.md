@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-06 22:06 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-06 23:05 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -33,7 +33,7 @@ Generated 2026-12-06 22:06 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `p9_mixed` | 4/4 | 0 | 0 |
 | `p9_pilot` | 2/4 | 0 | 2 |
 | `s2_zm1172_prod` | 4/6 | 0 | 2 |
-| `s2_zm2_ext` | 2/4 | 2 | 0 |
+| `s2_zm2_ext` | 3/4 | 1 | 0 |
 | `ulamL` | 12/12 | 0 | 0 |
 | `uline` | 48/48 | 0 | 0 |
 | `uline48` | 0/16 | 0 | 16 |
@@ -169,14 +169,14 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p1716/L32/m2m2p51_s832 | IDLE | therm | 227220 | 0 | 0.798 / 0.732 | 0.443 | 4 | 0.01797 | 9 |
 | Zm1p1716/L32/m2m2p57_s842 | IDLE | therm | 270723 | 0 | 0.800 / 0.775 | 0.442 | 8 | 0.01833 | 9 |
 
-### `s2_zm2_ext` (2/4 complete)
+### `s2_zm2_ext` (3/4 complete)
 
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
 | Zm2/L24/m2m1p88_s132 | complete | collect | 160000 | 4000 | 0.796 / 0.713 | 0.388 | 0 | 0.02415 | 4 |
 | Zm2/L30/m2m1p9_s133 | complete | collect | 355000 | 4000 | 0.799 / 0.710 | 0.372 | 0 | 0.02 | 11 |
-| Zm2/L36/m2m1p92_s134 | R l40s | collect | 1067700 | 350 | 0.798 / 0.704 | 0.320 | 0 | 0.0178 | 57 |
-| Zm2/L36/m2m1p96_s135 | PD h100 | therm | 1001382 | 0 | 0.799 / 0.759 | 0.401 | 43 | 0.01745 | 47 |
+| Zm2/L36/m2m1p92_s134 | complete | collect | 1075000 | 4000 | 0.799 / 0.712 | 0.384 | 0 | 0.0178 | 57 |
+| Zm2/L36/m2m1p96_s135 | R l40s | therm | 1003000 | 0 | 0.801 / 0.787 | 0.401 | 43 | 0.0178 | 47 |
 
 ### `ulamL` (12/12 complete)
 
@@ -546,9 +546,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineM/Zm1p075/L40/m2m2p795_s4810_ordered
-
-## 2026-12-06 05:44 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineM/Zm1p05/L40/m2m2p71_s4910_ordered
 
 ## 2026-12-06 06:06 UTC
@@ -605,4 +602,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 - No job of ours was running (scavenger_gpu saturated, short_gpu unused by us). Moved the r21 priority-2 rows back to short_gpu (QOS change only; the r16 pend->scavenger rule moves them again after 2 h if short stays blocked):
 - s2_zm2_ext L36 m2m1p92_s134: scavenger job 2357174 pended (scavenger L40S/RTX full, 0 of our jobs on short_gpu); resubmitted on short_gpu: s2_zm2_ext: submit cvu_s2_zm2_ext_Zm2_L36_m2m1p92_s134 gpu=l40s
 - s2_zm2_ext L36 m2m1p96_s135: scavenger job 2357455 pended (scavenger L40S/RTX full, 0 of our jobs on short_gpu); resubmitted on short_gpu: s2_zm2_ext: submit cvu_s2_zm2_ext_Zm2_L36_m2m1p96_s135 gpu=h100
+
+## 2026-12-06 22:53 UTC
+- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/s2_zm2_ext/Zm2/L36/m2m1p92_s134
 
