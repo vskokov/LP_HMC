@@ -464,7 +464,7 @@ def campaign_name(run_dir: Path) -> str:
 
 
 def analyze_dir(run_dir: Path, bootstrap: int, block: int, nbins: int, ngrid: int,
-                ess_min: float, seed: int, thin_target: int) -> Path:
+                ess_min: float, seed: int, thin_target: int, pad: float | None = None) -> Path:
     t0 = time.time()
     files = [FileData(cache_path(p)) for p in discover(run_dir)]
     if not files:
@@ -474,7 +474,7 @@ def analyze_dir(run_dir: Path, bootstrap: int, block: int, nbins: int, ngrid: in
     out_dir.mkdir(parents=True, exist_ok=True)
     masses = sorted({fd.m2 for fd in files})
     spacing = np.min(np.diff(masses)) if len(masses) > 1 else 0.04
-    pad = max(0.5 * spacing, 0.01)
+    pad = max(0.5 * spacing, 0.01) if pad is None else pad
     m_grid = np.linspace(masses[0] - pad, masses[-1] + pad, ngrid)
     groups = {"all": files,
               "disordered": [f for f in files if f.phase == "disordered"],
@@ -669,6 +669,8 @@ def main(argv=None) -> int:
     a.add_argument("--ess-min", type=float, default=300.0)
     a.add_argument("--seed", type=int, default=12345)
     a.add_argument("--thin-target", type=int, default=3_000_000)
+    a.add_argument("--pad", type=float, default=None,
+                   help="m2 range beyond the outermost run masses (default max(spacing/2, 0.01))")
     s = sub.add_parser("submit")
     s.add_argument("--bootstrap", type=int, default=40)
     s.add_argument("--replace", action="store_true")
@@ -678,7 +680,7 @@ def main(argv=None) -> int:
         print(build_cache(args.csv))
     elif args.cmd == "analyze":
         print(analyze_dir(args.dir, args.bootstrap, args.block, args.bins, args.grid,
-                          args.ess_min, args.seed, args.thin_target))
+                          args.ess_min, args.seed, args.thin_target, args.pad))
     elif args.cmd == "submit":
         return cmd_submit(args)
     elif args.cmd == "summary":
