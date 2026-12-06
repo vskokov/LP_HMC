@@ -15,6 +15,8 @@
 #   SK_FA                        "c,Zfa,floor": Fourier-accelerated HMC with the mass matrix
 #                                M_k = max(c + Zfa k̂² + k̂⁴, floor) (src/quadratic_cv.jl);
 #                                unset = plain HMC.  SK_EPS is then in FA units (≈ 0.2-0.4).
+#   SK_GCORR                     1: also record the layer correlation G(r) of the demodulated
+#                                lamellar order parameter (gcorr.csv, see lamellar_gcorr below)
 #   SK_INIT                      random (default, small noise) | uniform | lamellar | slab |
 #                                symslab (x <= L/2 disordered noise, x > L/2 lamellar)
 #                                unisym  (x <= L/2 disordered noise, x > L/2 uniform)
@@ -28,6 +30,9 @@
 # Output in SK_OUT:
 #   sk.csv     block,replica,q,deg,S       S = <|φ_k|²>/V averaged over the shell and block
 #   obs.csv    sample,replica,M2,Q,P_max,q_max   per sample; P_max = largest shell power
+#   gcorr.csv  block,replica,n0x,n0y,n0z,axis,r,G,Gabs,A2   (SK_GCORR=1) block means of
+#              G(r ê_axis) = Re<ψ*(x)ψ(x+r ê_axis)>/<|ψ|²>, ψ = 2 e^{-ik0·x}(band-passed φ near k0),
+#              k0 = 2π n0/L the Bragg peak of the sample (n0 at the block end); A2 = <|ψ|²>
 #              Σ_shell|φ_k|²/V² for 0 < k̂² ≤ KMAX (an ordering detector), q_max its k̂²
 #   checkpoint.jld2, diagnostics.json, complete.json
 
@@ -71,12 +76,14 @@ const TAU = Float64(ε) * n_lf
 const INIT = env("SK_INIT", "random")
 const INIT_N = parse(Int, env("SK_INIT_N", "0"))
 const FA = env("SK_FA", "")
+const GCORR = env("SK_GCORR", "0") == "1"
 INIT in ("random", "uniform", "lamellar", "slab", "symslab", "unisym") || error("SK_INIT must be random|uniform|lamellar|slab|symslab|unisym")
 SAMPLES % BLOCK == 0 || error("SK_SAMPLES must be a multiple of SK_BLOCK")
 
 mkpath(OUT)
 const CKPT, SKF, OBSF = joinpath(OUT, "checkpoint.jld2"), joinpath(OUT, "sk.csv"), joinpath(OUT, "obs.csv")
 const DIAG, DONE = joinpath(OUT, "diagnostics.json"), joinpath(OUT, "complete.json")
+const GCF = joinpath(OUT, "gcorr.csv")
 
 # Shell map for 0 ≤ k̂² ≤ KMAX: linear site indices and their shell number.
 function shell_map()
@@ -109,6 +116,33 @@ function shell_sums(batch)
         out[SID[i], r] += sub[i, r]
     end
     return out
+end
+
+# Layer correlation of the demodulated lamellar order parameter, one replica (scripts/
+# lamellar_correlation.jl does the same offline): Gaussian band pass of width σ = |k0|/2
+# around the Bragg peak k0, ψ(x) = 2 e^{-ik0·x} bp(x), G(r) = <ψ*(x)ψ(x+r)>/<|ψ|²> along
+# the three lattice axes, r = 0..L/2.
+const KN = FloatType[2π * (n <= L ÷ 2 ? n : n - L) / L for n in 0:L-1]
+const XN = FloatType.(collect(0:L-1))
+function lamellar_gcorr(F)                  # F: fft of one replica (L×L×L, complex, device)
+    P = abs2.(F)
+    P[1:1, 1:1, 1:1] .= 0
+    I0 = Tuple(argmax(P))
+    n0 = [i - 1 <= L ÷ 2 ? i - 1 : i - 1 - L for i in I0]
+    k0 = FloatType.(2π .* n0 ./ L)
+    σ2 = 2 * (sum(abs2, k0) / 4)
+    T = cpu ? Array : CuArray
+    kx, ky, kz = T(reshape(KN, L, 1, 1)), T(reshape(KN, 1, L, 1)), T(reshape(KN, 1, 1, L))
+    W = exp.(-((kx .- k0[1]) .^ 2 .+ (ky .- k0[2]) .^ 2 .+ (kz .- k0[3]) .^ 2) ./ σ2)
+    bp = cpu ? ifft(F .* W) : CUFFT.ifft(F .* W)
+    x, y, z = T(reshape(XN, L, 1, 1)), T(reshape(XN, 1, L, 1)), T(reshape(XN, 1, 1, L))
+    ψ = 2 .* bp .* cis.(-(k0[1] .* x .+ k0[2] .* y .+ k0[3] .* z))
+    A2 = sum(abs2, ψ) / L^3
+    Fψ = cpu ? fft(ψ) : CUFFT.fft(ψ)
+    G = (cpu ? ifft(abs2.(Fψ)) : CUFFT.ifft(abs2.(Fψ))) ./ (L^3 * A2)
+    h = L ÷ 2 + 1
+    lines = Array(hcat(G[1:h, 1, 1], G[1, 1:h, 1], G[1, 1, 1:h]))   # (r+1, axis)
+    return n0, A2, lines
 end
 
 function initial_fields(rng)
@@ -199,11 +233,14 @@ function main()
             for f in (SKF, OBSF); isfile(f) && rm(f); end
             open(io -> println(io, "# L=$L Z=$(Float64(Z)) m2=$M2_VALUE replicas=$NR kmax=$KMAX\nblock,replica,q,deg,S"), SKF, "w")
             open(io -> println(io, "# L=$L Z=$(Float64(Z)) m2=$M2_VALUE\nsample,replica,M2,Q,P_max,q_max"), OBSF, "w")
+            GCORR && open(io -> println(io, "# L=$L Z=$(Float64(Z)) m2=$M2_VALUE\nblock,replica,n0x,n0y,n0z,axis,r,G,Gabs,A2"), GCF, "w")
             save("collect")
         end
     end
     # Truncate rows written after the last checkpoint (checkpoints sit at block ends).
-    for (f, rows) in ((SKF, (collected ÷ BLOCK) * NR * NS), (OBSF, collected * NR))
+    trunc = [(SKF, (collected ÷ BLOCK) * NR * NS), (OBSF, collected * NR)]
+    GCORR && push!(trunc, (GCF, (collected ÷ BLOCK) * NR * 3 * (L ÷ 2 + 1)))
+    for (f, rows) in trunc
         lines = readlines(f)
         keep = 2 + rows
         length(lines) != keep && open(fh -> foreach(l -> println(fh, l), lines[1:min(keep, end)]), f, "w")
@@ -211,6 +248,7 @@ function main()
     acc_all .= 0; att_all = 0
     sk, obs = open(SKF, "a"), open(OBSF, "a")
     blocksum = zeros(Float64, NS, NR)
+    gsum = zeros(ComplexF64, L ÷ 2 + 1, 3, NR); a2sum = zeros(NR); n0last = [zeros(Int, 3) for _ in 1:NR]
     try
         while collected < SAMPLES
             for _ in 1:SKIP
@@ -220,6 +258,13 @@ function main()
             collected += 1
             ss = shell_sums(batch)
             blocksum .+= ss
+            if GCORR
+                Fb = cpu ? fft(batch, (1, 2, 3)) : CUFFT.fft(batch, (1, 2, 3))
+                for r in 1:NR
+                    n0, A2, lines = lamellar_gcorr(Fb[:, :, :, r])
+                    gsum[:, :, r] .+= lines; a2sum[r] += A2; n0last[r] = n0
+                end
+            end
             V = L^3
             Qv = vec(Array(sum(abs2.(batch); dims=(1, 2, 3)))) ./ V
             for r in 1:NR
@@ -233,6 +278,16 @@ function main()
                     @printf(sk, "%d,%d,%.10g,%d,%.8g\n", b, r, QS[j], DEG[j], blocksum[j, r] / (BLOCK * DEG[j]))
                 end
                 blocksum .= 0
+                if GCORR
+                    open(GCF, "a") do g
+                        for r in 1:NR, ax in 1:3, i in 1:L÷2+1
+                            v = gsum[i, ax, r] / BLOCK
+                            @printf(g, "%d,%d,%d,%d,%d,%d,%d,%.7g,%.7g,%.7g\n", b, r, n0last[r]..., ax, i - 1,
+                                    real(v), abs(v), a2sum[r] / BLOCK)
+                        end
+                    end
+                    gsum .= 0; a2sum .= 0
+                end
                 flush(sk); flush(obs)
                 save("collect"); write_json(DIAG, diag())
                 @printf("collect %d/%d acc=%.3f\n", collected, SAMPLES, mean(acc_all) / att_all)
