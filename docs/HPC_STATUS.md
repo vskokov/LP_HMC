@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-06 17:10 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-06 18:08 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -25,7 +25,7 @@ Generated 2026-12-06 17:10 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `b15` | 2/5 | 2 | 1 |
 | `b8` | 2/6 | 0 | 4 |
 | `b8_mixed` | 1/4 | 0 | 3 |
-| `bline` | 3/8 | 3 | 2 |
+| `bline` | 3/8 | 0 | 5 |
 | `bline2` | 1/2 | 1 | 0 |
 | `p8_mixed` | 0/6 | 0 | 6 |
 | `p8_shift` | 2/5 | 0 | 3 |
@@ -39,13 +39,13 @@ Generated 2026-12-06 17:10 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `uline48` | 0/16 | 0 | 16 |
 | `ulineJ` | 4/4 | 0 | 0 |
 | `ulineM` | 12/12 | 0 | 0 |
-| `uline_ext` | 22/24 | 2 | 0 |
+| `uline_ext` | 23/24 | 1 | 0 |
 | `validate` | 1/1 | 0 | 0 |
 | `zeff` | 171/171 | 0 | 0 |
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, l40s 7
+Running GPUs: N/A 1, l40s 6
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -69,8 +69,8 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p5/L20/m2m2p17_s1920 | complete | collect | 231000 | 4000 | 0.799 / 0.710 | 0.397 | 0 | 0.02634 | 1 |
 | Zm1p5/L20/m2m2p23_s1930 | complete | collect | 243000 | 4000 | 0.798 / 0.722 | 0.383 | 0 | 0.02607 | 1 |
 | Zm1p5/L28/m2m2p2_s1948 | IDLE | therm | 900000 | 0 | 0.801 / 0.785 | 0.403 | 0 | 0.0207 | 19 |
-| Zm1p5/L32/m2m2p19_s1962 | R l40s | therm | 1524000 | 0 | 0.800 / 0.784 | 0.400 | 62 | 0.0187 | 45 |
-| Zm1p5/L32/m2m2p23_s1972 | R l40s | therm | 715000 | 0 | 0.800 / 0.785 | 0.399 | 16 | 0.0187 | 21 |
+| Zm1p5/L32/m2m2p19_s1962 | R l40s | therm | 1543000 | 0 | 0.800 / 0.786 | 0.400 | 63 | 0.0187 | 46 |
+| Zm1p5/L32/m2m2p23_s1972 | R l40s | therm | 726000 | 0 | 0.800 / 0.781 | 0.399 | 16 | 0.0187 | 22 |
 
 ### `b8` (2/6 complete)
 
@@ -101,16 +101,16 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p1716/L28/m2m2p4_s1648 | IDLE | therm | 164698 | 0 | 0.800 / 0.782 | 0.403 | 0 | 0.01989 | 4 |
 | Zm1p1716/L32/m2m2p34_s1662 | complete | collect | 1309000 | 4000 | 0.802 / 0.739 | 0.387 | 0 | 0.01797 | 40 |
 | Zm1p1716/L32/m2m2p4_s1672 | IDLE | therm | 114000 | 0 | 0.800 / 0.785 | 0.401 | 0 | 0.01797 | 4 |
-| Zm1p3/L28/m2m2p36_s1728 | R l40s | therm | 1506000 | 0 | 0.800 / 0.785 | 0.402 | 28 | 0.02029 | 34 |
-| Zm1p3/L32/m2m2p34_s1742 | PD l40s | therm | 1094272 | 0 | 0.800 / 0.750 | 0.400 | 5 | 0.01833 | 35 |
-| Zm1p3/L32/m2m2p4_s1752 | R l40s | therm | 1290000 | 0 | 0.799 / 0.783 | 0.400 | 8 | 0.01797 | 40 |
+| Zm1p3/L28/m2m2p36_s1728 | IDLE | therm | 1521000 | 0 | 0.800 / 0.787 | 0.402 | 29 | 0.01989 | 34 |
+| Zm1p3/L32/m2m2p34_s1742 | IDLE | therm | 1101000 | 0 | 0.800 / 0.782 | 0.400 | 5 | 0.01833 | 35 |
+| Zm1p3/L32/m2m2p4_s1752 | IDLE | therm | 1299000 | 0 | 0.800 / 0.781 | 0.401 | 8 | 0.01833 | 40 |
 
 ### `bline2` (1/2 complete)
 
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L28/m2m2p3_s1828 | complete | collect | 840000 | 4000 | 0.799 / 0.692 | 0.376 | 0 | 0.01989 | 19 |
-| Zm1p1716/L32/m2m2p3_s1832 | PD l40s | therm | 1168800 | 0 | 0.801 / 0.782 | 0.401 | 0 | 0.01797 | 38 |
+| Zm1p1716/L32/m2m2p3_s1832 | R l40s | therm | 1177000 | 0 | 0.799 / 0.784 | 0.401 | 0 | 0.01797 | 38 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -175,8 +175,8 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 |---|---|---|---|---|---|---|---|---|---|
 | Zm2/L24/m2m1p88_s132 | complete | collect | 160000 | 4000 | 0.796 / 0.713 | 0.388 | 0 | 0.02415 | 4 |
 | Zm2/L30/m2m1p9_s133 | complete | collect | 355000 | 4000 | 0.799 / 0.710 | 0.372 | 0 | 0.02 | 11 |
-| Zm2/L36/m2m1p92_s134 | R l40s | therm | 1037000 | 0 | 0.800 / 0.786 | 0.401 | 106 | 0.0178 | 55 |
-| Zm2/L36/m2m1p96_s135 | R l40s | therm | 972000 | 0 | 0.800 / 0.780 | 0.401 | 40 | 0.01745 | 45 |
+| Zm2/L36/m2m1p92_s134 | R l40s | therm | 1047000 | 0 | 0.800 / 0.787 | 0.400 | 108 | 0.01745 | 56 |
+| Zm2/L36/m2m1p96_s135 | R l40s | therm | 983000 | 0 | 0.800 / 0.782 | 0.401 | 41 | 0.01745 | 45 |
 
 ### `ulamL` (12/12 complete)
 
@@ -295,7 +295,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p05/L40/m2m2p71_s3910_disordered | complete | collect | 216000 | 8000 | 0.801 / 0.714 | 0.349 | 0 | 0.07885 | 9 |
 | Zm1p05/L40/m2m2p71_s4910_ordered | complete | collect | 216000 | 8000 | 0.801 / 0.716 | 0.349 | 0 | 0.07885 | 8 |
 
-### `uline_ext` (22/24 complete)
+### `uline_ext` (23/24 complete)
 
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
@@ -317,9 +317,9 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p05/L24/m2m2p68_s2634_ordered | complete | collect | 692000 | 8000 | 0.799 / 0.724 | 0.337 | 0 | 0.02229 | 2 |
 | Zm1p05/L24/m2m2p65_s1644_disordered | complete | collect | 1164000 | 8000 | 0.801 / 0.715 | 0.342 | 0 | 0.02229 | 5 |
 | Zm1p05/L24/m2m2p65_s2644_ordered | complete | collect | 1117000 | 8000 | 0.800 / 0.670 | 0.339 | 0 | 0.02185 | 5 |
-| Zm1p05/L32/m2m2p71_s1632_disordered | R l40s | therm | 1664991 | 0 | 0.799 / 0.784 | 0.342 | 96 | 0.01761 | 34 |
+| Zm1p05/L32/m2m2p71_s1632_disordered | R l40s | therm | 1685000 | 0 | 0.800 / 0.783 | 0.342 | 99 | 0.01797 | 34 |
 | Zm1p05/L32/m2m2p71_s2632_ordered | complete | collect | 1780000 | 8000 | 0.799 / 0.690 | 0.335 | 0 | 0.01761 | 38 |
-| Zm1p05/L32/m2m2p68_s1642_disordered | PD h100 | collect | 1763080 | 7540 | 0.800 / 0.696 | 0.350 | 0 | 0.01797 | 36 |
+| Zm1p05/L32/m2m2p68_s1642_disordered | complete | collect | 1764000 | 8000 | 0.800 / 0.695 | 0.350 | 0 | 0.01797 | 36 |
 | Zm1p05/L32/m2m2p68_s2642_ordered | complete | collect | 1735000 | 8000 | 0.801 / 0.699 | 0.349 | 0 | 0.01761 | 35 |
 | Zm1p05/L32/m2m2p65_s1652_disordered | complete | collect | 1257000 | 8000 | 0.800 / 0.707 | 0.347 | 0 | 0.01797 | 26 |
 | Zm1p05/L32/m2m2p65_s2652_ordered | complete | collect | 1355000 | 8000 | 0.800 / 0.720 | 0.353 | 0 | 0.01797 | 29 |
@@ -546,15 +546,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-- r21 applied (user-approved): bline Zm1p1716/L32/m2m2p34_s1662 continues with fixed warm-up: CVU_MIN_RT 0.3 -> 0 in bline/manifest.csv (backup manifest.csv.bak_r21) and job.sh via refresh, removed from escalated_rows.txt, resubmitted (goes straight to collection). Same rule to apply to bline2 Zm1p1716/L32/-2.30 if it hits its cap with flat transport.
-- Stopped p8_shift (3 L32 rows) and b13 (L28 -2.44): scancel 2342834 2344091 2342140 2342099, added to ops/cancelled_rows.txt, dropped from auto_resubmit/heartbeat; checkpoints and data kept.
-- Priority (r21 item 3): ops/priority.sh, run every cycle from auto_resubmit, sets Nice on pending jobs: 0 ulineM + uline_ext L32, 100 s2_zm2_ext L36, 200 bline/bline2 Z8 L32, 300 b15 L32, 400 others.
-
-## 2026-12-05 22:03 UTC
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineM/Zm1p05/L40/m2m2p7_s3900_disordered
-
-## 2026-12-05 23:10 UTC
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/bline/Zm1p1716/L32/m2m2p34_s1662
 
 ## 2026-12-06 02:43 UTC
 - exit3 rule uline_ext/Zm1p05/L32/m2m2p71_s1632_disordered: rt 53->64 rising at 1350000; CVU_MAX_THERM 1350000 -> 2025000 (raise 2/2); resubmitted (uline_ext: submit   cvu_uline_ext_Zm1p05_L32_m2m2p71_s1632  gpu=h100)
@@ -605,4 +596,13 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## 2026-12-06 17:08 UTC
 - to_scavenger (r16): bline/Zm1p3/L32/m2m2p34_s1742 short_gpu job 2356008 pended since 2026-12-06T10:03:34; resubmitted with hazel_scavenger.json: bline: submit cvu_bline_Zm1p3_L32_m2m2p34_s1742 gpu=l40s
+
+## 2026-12-06 17:19 UTC
+- QUESTION_bline_Zm1p3_flat_2026-12-06.md written (ops/ and sync folder): stop or fixed warm-up for bline Zm1p3 L28 -2.36 / L32 -2.34 / L32 -2.40 (flat transport). No change until answered.
+
+## 2026-12-06 17:33 UTC
+- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/uline_ext/Zm1p05/L32/m2m2p68_s1642_disordered
+
+## 2026-12-06 17:38 UTC
+- r22 applied (user-approved; answers QUESTION_bline_Zm1p3_flat): stopped bline Zm1p3 L28 -2.36 s1728, L32 -2.34 s1742, L32 -2.40 s1752 (scancel 2356683 2356344 2356345, no resubmit, checkpoints/data kept, bline/Zm1p3/ added to ops/cancelled_rows.txt); their data go with the next hourly sync. r16 pend->scavenger rule kept.
 
