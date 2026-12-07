@@ -17,6 +17,9 @@
 #                                unset = plain HMC.  SK_EPS is then in FA units (≈ 0.2-0.4).
 #   SK_GCORR                     1: also record the layer correlation G(r) of the demodulated
 #                                lamellar order parameter (gcorr.csv, see lamellar_gcorr below)
+#   SK_SPEC                      W > 0: also record the Bragg-peak structure factor S(k0+q) in a
+#                                window |dz|,|dx|,|dy| <= W around the peak (spec.csv, see
+#                                bragg_window below); only replicas with an axis-aligned peak
 #   SK_INIT                      random (default, small noise) | uniform | lamellar | slab |
 #                                symslab (x <= L/2 disordered noise, x > L/2 lamellar)
 #                                unisym  (x <= L/2 disordered noise, x > L/2 uniform)
@@ -33,6 +36,10 @@
 #   gcorr.csv  block,replica,n0x,n0y,n0z,axis,r,G,Gabs,A2   (SK_GCORR=1) block means of
 #              G(r ê_axis) = Re<ψ*(x)ψ(x+r ê_axis)>/<|ψ|²>, ψ = 2 e^{-ik0·x}(band-passed φ near k0),
 #              k0 = 2π n0/L the Bragg peak of the sample (n0 at the block end); A2 = <|ψ|²>
+#   spec.csv   block,replica,n0,nsamp,dz,p1,p2,S   (SK_SPEC=W) block means of S(k0+q) = |φ̃_{k0+q}|²/V,
+#              q = 2π(dz ê_a + dx ê_b + dy ê_c)/L with ê_a the peak axis, folded over ±dx, ±dy,
+#              dx↔dy (p1 = min(|dx|,|dy|) ≤ p2 = max); n0 = |peak index| at the block end, nsamp = samples
+#              of the block with an axis-aligned peak (rows with nsamp = 0 carry S = 0)
 #              Σ_shell|φ_k|²/V² for 0 < k̂² ≤ KMAX (an ordering detector), q_max its k̂²
 #   checkpoint.jld2, diagnostics.json, complete.json
 
@@ -77,6 +84,7 @@ const INIT = env("SK_INIT", "random")
 const INIT_N = parse(Int, env("SK_INIT_N", "0"))
 const FA = env("SK_FA", "")
 const GCORR = env("SK_GCORR", "0") == "1"
+const SPECW = parse(Int, env("SK_SPEC", "0"))
 INIT in ("random", "uniform", "lamellar", "slab", "symslab", "unisym") || error("SK_INIT must be random|uniform|lamellar|slab|symslab|unisym")
 SAMPLES % BLOCK == 0 || error("SK_SAMPLES must be a multiple of SK_BLOCK")
 
@@ -84,6 +92,9 @@ mkpath(OUT)
 const CKPT, SKF, OBSF = joinpath(OUT, "checkpoint.jld2"), joinpath(OUT, "sk.csv"), joinpath(OUT, "obs.csv")
 const DIAG, DONE = joinpath(OUT, "diagnostics.json"), joinpath(OUT, "complete.json")
 const GCF = joinpath(OUT, "gcorr.csv")
+const SPF = joinpath(OUT, "spec.csv")
+const NPAIR = (SPECW + 1) * (SPECW + 2) ÷ 2
+const PAIRS = [(p1, p2) for p2 in 0:SPECW for p1 in 0:p2]
 
 # Shell map for 0 ≤ k̂² ≤ KMAX: linear site indices and their shell number.
 function shell_map()
@@ -143,6 +154,34 @@ function lamellar_gcorr(F)                  # F: fft of one replica (L×L×L, co
     h = L ÷ 2 + 1
     lines = Array(hcat(G[1:h, 1, 1], G[1, 1:h, 1], G[1, 1, 1:h]))   # (r+1, axis)
     return n0, A2, lines
+end
+
+# Bragg-peak window, one replica: peak n0 (largest |φ̃_k|², k ≠ 0); if it lies on a lattice axis a,
+# return the folded window S(k0+q) (2W+1 × NPAIR, dz along +n0) and |n0|, else nothing.
+function bragg_window(F)
+    P = abs2.(F)
+    P[1:1, 1:1, 1:1] .= 0
+    I0 = Tuple(argmax(P))
+    n0 = [i - 1 <= L ÷ 2 ? i - 1 : i - 1 - L for i in I0]
+    count(!=(0), n0) == 1 || return nothing
+    a = findfirst(!=(0), n0); sg = sign(n0[a]); p = abs(n0[a])
+    o = [d for d in 1:3 if d != a]
+    W = SPECW
+    lin = LinearIndices((L, L, L))
+    idx = Vector{Int}(undef, (2W + 1)^3); key = similar(idx); k = 0
+    for dz in -W:W, dx in -W:W, dy in -W:W
+        v = zeros(Int, 3); v[a] = sg * (p + dz); v[o[1]] = dx; v[o[2]] = dy
+        k += 1
+        idx[k] = lin[mod(v[1], L) + 1, mod(v[2], L) + 1, mod(v[3], L) + 1]
+        p1, p2 = minmax(abs(dx), abs(dy))
+        key[k] = (dz + W) * NPAIR + findfirst(==((p1, p2)), PAIRS)
+    end
+    vals = Array(P[cpu ? idx : CuArray(idx)])        # P(k0) was not zeroed (k0 ≠ 0)
+    acc = zeros(Float64, (2W + 1) * NPAIR); cnt = zeros(Int, length(acc))
+    @inbounds for i in eachindex(idx)
+        acc[key[i]] += vals[i]; cnt[key[i]] += 1
+    end
+    return acc ./ (cnt .* L^3), p
 end
 
 function initial_fields(rng)
@@ -234,12 +273,14 @@ function main()
             open(io -> println(io, "# L=$L Z=$(Float64(Z)) m2=$M2_VALUE replicas=$NR kmax=$KMAX\nblock,replica,q,deg,S"), SKF, "w")
             open(io -> println(io, "# L=$L Z=$(Float64(Z)) m2=$M2_VALUE\nsample,replica,M2,Q,P_max,q_max"), OBSF, "w")
             GCORR && open(io -> println(io, "# L=$L Z=$(Float64(Z)) m2=$M2_VALUE\nblock,replica,n0x,n0y,n0z,axis,r,G,Gabs,A2"), GCF, "w")
+            SPECW > 0 && open(io -> println(io, "# L=$L Z=$(Float64(Z)) m2=$M2_VALUE W=$SPECW\nblock,replica,n0,nsamp,dz,p1,p2,S"), SPF, "w")
             save("collect")
         end
     end
     # Truncate rows written after the last checkpoint (checkpoints sit at block ends).
     trunc = [(SKF, (collected ÷ BLOCK) * NR * NS), (OBSF, collected * NR)]
     GCORR && push!(trunc, (GCF, (collected ÷ BLOCK) * NR * 3 * (L ÷ 2 + 1)))
+    SPECW > 0 && push!(trunc, (SPF, (collected ÷ BLOCK) * NR * (2SPECW + 1) * NPAIR))
     for (f, rows) in trunc
         lines = readlines(f)
         keep = 2 + rows
@@ -249,6 +290,7 @@ function main()
     sk, obs = open(SKF, "a"), open(OBSF, "a")
     blocksum = zeros(Float64, NS, NR)
     gsum = zeros(ComplexF64, L ÷ 2 + 1, 3, NR); a2sum = zeros(NR); n0last = [zeros(Int, 3) for _ in 1:NR]
+    ssum = zeros(Float64, (2SPECW + 1) * NPAIR, NR); scnt = zeros(Int, NR); splast = zeros(Int, NR)
     try
         while collected < SAMPLES
             for _ in 1:SKIP
@@ -258,11 +300,18 @@ function main()
             collected += 1
             ss = shell_sums(batch)
             blocksum .+= ss
-            if GCORR
+            if GCORR || SPECW > 0
                 Fb = cpu ? fft(batch, (1, 2, 3)) : CUFFT.fft(batch, (1, 2, 3))
                 for r in 1:NR
-                    n0, A2, lines = lamellar_gcorr(Fb[:, :, :, r])
-                    gsum[:, :, r] .+= lines; a2sum[r] += A2; n0last[r] = n0
+                    Fr = Fb[:, :, :, r]
+                    if GCORR
+                        n0, A2, lines = lamellar_gcorr(Fr)
+                        gsum[:, :, r] .+= lines; a2sum[r] += A2; n0last[r] = n0
+                    end
+                    if SPECW > 0
+                        w = bragg_window(Fr)
+                        w === nothing || (ssum[:, r] .+= w[1]; scnt[r] += 1; splast[r] = w[2])
+                    end
                 end
             end
             V = L^3
@@ -287,6 +336,15 @@ function main()
                         end
                     end
                     gsum .= 0; a2sum .= 0
+                end
+                if SPECW > 0
+                    open(SPF, "a") do g
+                        for r in 1:NR, dzi in 0:2SPECW, (j, (p1, p2)) in enumerate(PAIRS)
+                            @printf(g, "%d,%d,%d,%d,%d,%d,%d,%.7g\n", b, r, splast[r], scnt[r], dzi - SPECW, p1, p2,
+                                    scnt[r] > 0 ? ssum[dzi * NPAIR + j, r] / scnt[r] : 0.0)
+                        end
+                    end
+                    ssum .= 0; scnt .= 0
                 end
                 flush(sk); flush(obs)
                 save("collect"); write_json(DIAG, diag())

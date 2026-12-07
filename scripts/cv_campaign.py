@@ -62,7 +62,7 @@ BASE = Path(os.environ.get("LP_HMC_RUNS", ROOT / "runs")) / "cv_umbrella"
 SCRIPT = ROOT / "scripts" / "cv_umbrella.jl"
 SK_SCRIPT = ROOT / "scripts" / "sk_symmetric.jl"
 SCRIPT_OF = {"zeff": SK_SCRIPT, "zeff2": SK_SCRIPT, "ulam": SK_SCRIPT, "ulam2": SK_SCRIPT, "zeff3": SK_SCRIPT, "zeff4": SK_SCRIPT,
-             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "junc3": SK_SCRIPT, "junc4": SK_SCRIPT, "junc5": SK_SCRIPT, "junc6": SK_SCRIPT, "trip": SK_SCRIPT, "snap": SK_SCRIPT, "trip2": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT, "qlro": SK_SCRIPT,
+             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "junc3": SK_SCRIPT, "junc4": SK_SCRIPT, "junc5": SK_SCRIPT, "junc6": SK_SCRIPT, "trip": SK_SCRIPT, "snap": SK_SCRIPT, "trip2": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT, "qlro": SK_SCRIPT, "qlro0": SK_SCRIPT,
              "zeffL": SK_SCRIPT, "ulamL": SK_SCRIPT}          # stages not driven by cv_umbrella.jl
 Z_P8 = -8 * math.sin(math.pi / 8) ** 2           # -1.171573
 Q_P8 = 4 * math.sin(math.pi / 8) ** 2            # 0.585786
@@ -169,6 +169,28 @@ def stage_rows(stage: str) -> list[dict]:
                 r = sk_row(stage, Z, L, m2, seed, samples=4000, skip=25, therm=20000,
                            reps=8 if L <= 64 else 4, init=("lamellar", n), fa=FA)
                 r["SK_GCORR"] = 1
+                rows.append(r)
+        return rows
+    if stage == "qlro0":
+        # LOCAL (user, 2026-12-07): zero-strain QLRO test.  The Bragg-peak spectrum of the qlro
+        # boxes (scripts/fit_lamellar_spectrum.py) gives c/B = (k0 - q_pref)/k0 > 0: all qlro boxes
+        # compress the layers (preferred period ~10.1 at Z8 m2=-2.5, ~11.1 at Z=-1.1 m2=-2.48), and
+        # the strain-induced c q_perp^2 suppresses the in-plane phase fluctuations.  Here the box
+        # period matches q_pref (Z8: L = 60..120, n = L/10; Z=-1.1: L = 44..110, n = L/11).  Same
+        # sampler as qlro; G(r) (SK_GCORR) and the time-averaged S(k0+q), |dz|,|dx|,|dy| <= 4
+        # (SK_SPEC), recorded every sample.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        Z8 = -8 * math.sin(math.pi / 8) ** 2
+        sets = {(Z8, -2.50): {60: 6, 80: 8, 100: 10, 120: 12}, (-1.1, -2.48): {44: 4, 66: 6, 88: 8, 110: 10}}
+        rows, seed = [], 9700
+        for k in range(4):                          # small sizes of both points first
+            for (Z, m2), nL in sets.items():
+                L, n = list(nL.items())[k]
+                seed += 1
+                r = sk_row(stage, Z, L, m2, seed, samples=4000, skip=25, therm=20000,
+                           reps=8 if L <= 66 else 4, init=("lamellar", n), fa=FA)
+                r["SK_GCORR"] = 1
+                r["SK_SPEC"] = 4
                 rows.append(r)
         return rows
     if stage == "lro3":
@@ -923,7 +945,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0")
 
 
 def manifest(stage: str) -> Path:
