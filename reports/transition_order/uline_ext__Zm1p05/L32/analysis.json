@@ -10,48 +10,57 @@
   "files": [
     "/home/vskokov/Binder/LP_HMC/runs/_analysis_cache/uline_ext/Zm1p05/L32/statistics/m2m2p65_s1652_disordered.npz",
     "/home/vskokov/Binder/LP_HMC/runs/_analysis_cache/uline_ext/Zm1p05/L32/statistics/m2m2p65_s2652_ordered.npz",
+    "/home/vskokov/Binder/LP_HMC/runs/_analysis_cache/uline_ext/Zm1p05/L32/statistics/m2m2p68_s1642_disordered.npz",
     "/home/vskokov/Binder/LP_HMC/runs/_analysis_cache/uline_ext/Zm1p05/L32/statistics/m2m2p68_s2642_ordered.npz",
+    "/home/vskokov/Binder/LP_HMC/runs/_analysis_cache/uline_ext/Zm1p05/L32/statistics/m2m2p71_s1632_disordered.npz",
     "/home/vskokov/Binder/LP_HMC/runs/_analysis_cache/uline_ext/Zm1p05/L32/statistics/m2m2p71_s2632_ordered.npz"
   ],
   "groups": {
     "all": {
       "n_grid_good": 241,
-      "U4_min": -0.25341559666454616,
-      "m_U4_min": -2.6935,
-      "chi_max": 2183.0201233603193,
-      "m_chi_max": -2.7055,
-      "cq_max": 12.334595823965541,
-      "m_cq_max": -2.7055,
+      "U4_min": -0.24113196105996804,
+      "m_U4_min": -2.69425,
+      "chi_max": 2210.260034195252,
+      "m_chi_max": -2.705875,
+      "cq_max": 12.086179205201539,
+      "m_cq_max": -2.705875,
       "kind_at_chi_max": "three-peak",
-      "n_three_peak": 38,
-      "ess_at_chi_max": 279746.46721358015,
-      "U4_min_at_edge": false,
-      "chi_max_at_edge": false,
-      "thin": 4,
-      "n_files": 4
-    },
-    "disordered": {
-      "n_grid_good": 193,
-      "U4_min": -0.11444694649850229,
-      "m_U4_min": -2.6871249999999995,
-      "chi_max": 1292.5736210370214,
-      "m_chi_max": -2.7055,
-      "cq_max": 11.926089135581933,
-      "m_cq_max": -2.7055,
-      "kind_at_chi_max": "three-peak",
-      "n_three_peak": 44,
-      "ess_at_chi_max": 357.2573932928872,
+      "n_three_peak": 41,
+      "ess_at_chi_max": 304498.6781990755,
       "U4_min_at_edge": false,
       "chi_max_at_edge": false,
       "equal_height": {
-        "m_eq": -2.679779963281972,
-        "barrier": 0.08886260332390408,
-        "M0": 0.027866777753521386,
-        "Mmin": 0.015481543196400771,
-        "latent_q": 0.0011906436344988336
+        "m_eq": -2.678178739115826,
+        "barrier": 0.01656875883565251,
+        "M0": 0.021682821959594062,
+        "Mmin": 0.009292637982683169,
+        "latent_q": 0.001469770924878655
       },
-      "thin": 1,
-      "n_files": 1
+      "thin": 6,
+      "n_files": 6
+    },
+    "disordered": {
+      "n_grid_good": 241,
+      "U4_min": -0.25798279452907114,
+      "m_U4_min": -2.7002499999999996,
+      "chi_max": 2256.6696005991844,
+      "m_chi_max": -2.70625,
+      "cq_max": 11.937375964665094,
+      "m_cq_max": -2.70625,
+      "kind_at_chi_max": "ordered",
+      "n_three_peak": 74,
+      "ess_at_chi_max": 293953.5234079671,
+      "U4_min_at_edge": false,
+      "chi_max_at_edge": false,
+      "equal_height": {
+        "m_eq": -2.682557188081976,
+        "barrier": 0.023253809923409224,
+        "M0": 0.05041597626384186,
+        "Mmin": 0.021682062210741274,
+        "latent_q": 0.0016644312518191429
+      },
+      "thin": 3,
+      "n_files": 3
     },
     "ordered": {
       "n_grid_good": 241,
@@ -75,21 +84,21 @@
     "block": 50
   },
   "errors": {
-    "U4_min": 0.03710762899664054,
-    "m_U4_min": 0.002631448124278508,
-    "chi_max": 75.32030650165702,
-    "m_chi_max": 0.0003641457997307514,
-    "cq_max": 0.3380931191692692,
-    "m_cq_max": 0.0003868325517286962,
-    "equal_height_fraction": 0.6,
-    "eq_m_eq": 0.005305765981196928,
-    "eq_barrier": 0.021258903428247544,
-    "eq_latent_q": 0.00037287696915326986
+    "U4_min": 0.03408959352435543,
+    "m_U4_min": 0.0030257161024609936,
+    "chi_max": 64.13327398315253,
+    "m_chi_max": 0.0003055968309340432,
+    "cq_max": 0.2664094815494716,
+    "m_cq_max": 0.00032669675423973427,
+    "equal_height_fraction": 0.525,
+    "eq_m_eq": 0.012304079418545754,
+    "eq_barrier": 0.023768969026853125,
+    "eq_latent_q": 0.0005166973340940404
   },
   "source_difference": {
-    "m_chi_max": 0.0,
-    "U4_min": -0.12809864524015868,
-    "chi_max": 886.760741104109
+    "m_chi_max": 0.0007500000000000284,
+    "U4_min": 0.015437202790410165,
+    "chi_max": -77.33523845805394
   },
-  "elapsed_s": 2071.148882627487
+  "elapsed_s": 788.0171022415161
 }
