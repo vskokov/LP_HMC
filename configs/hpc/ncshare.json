@@ -1,7 +1,7 @@
 {
-  "_comment": "NCShare (login.ncshare.org). Use the gpu partition only (H200, 8 concurrent GPUs per user, 48 h max). Jobs must keep the GPU busy (time-weighted GPU Eff > 50%, check with `slurm-gpu report -r gpu-hp -S <date> -E <date> -u $USER`), so only large batched runs go here (uline48 L40/L48 umbrellas). Use 2 h self-restarting jobs: the queue backfills short jobs around full-node reservations, 47 h jobs sit pending indefinitely. Repo clone and runs live in /work/vskokov1/LP_HMC; julia from juliaup in $HOME.",
-  "partition": "gpu",
-  "qos": "",
+  "_comment": "NCShare (login.ncshare.org). Use the gpu-hp partition with QoS ncsu_h200_hp while the institutional GPU-hour quota lasts (check with get_gpu_quota_account.sh; same four H200 nodes as `gpu`, higher priority, 8 GPUs/user); fall back to partition gpu, qos \"\" when it is exhausted. Jobs must keep the GPU busy (time-weighted GPU Eff > 50%, check with `slurm-gpu report -r gpu-hp -S <date> -E <date> -u $USER`), so only large batched runs go here (uline48 L40/L48 umbrellas). Use 2 h self-restarting jobs: the queue backfills short jobs around full-node reservations, 47 h jobs sit pending indefinitely. Repo clone and runs live in /work/vskokov1/LP_HMC; julia from juliaup in $HOME.",
+  "partition": "gpu-hp",
+  "qos": "ncsu_h200_hp",
   "gpu_type": "h200",
   "time": "02:00:00",
   "runtime_minutes": 105,

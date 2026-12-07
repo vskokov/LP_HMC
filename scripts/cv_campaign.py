@@ -398,6 +398,31 @@ def stage_rows(stage: str) -> list[dict]:
                     r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
                     rows.append(r)
         return rows
+    if stage == "ulineC":
+        # Run plan r24 (user, 2026-12-07): bring every symmetric->uniform barrier curve to a common
+        # L = 48, and bracket the equal-height mass where it lies outside the simulated masses
+        # (Z=-1.075 L32: m_eq -2.7607 vs runs -2.77/-2.79; L40: m_eq -2.763 vs -2.775/-2.795, so
+        # the L40 barrier 6.66 is reweighted 0.012 beyond the nearest run).  Masses: m_eq(L)
+        # extrapolated with the L^-1.59 drift of the two largest sizes, +-0.004 at L48.  Profile as
+        # ulineM (M^2 CV, FA-HMC, fixed warm-up), ordered/disordered starts.  Listed in priority order.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        therm = {32: 300000, 40: 200000, 48: 250000}
+        pts = ((-1.075, 32, (-2.758,)), (-1.075, 40, (-2.760,)), (-1.075, 48, (-2.760, -2.768)),
+               (-1.05, 48, (-2.700, -2.708)), (-0.9, 40, (-2.380, -2.388)),
+               (-0.8, 40, (-2.194, -2.202)), (-0.8, 48, (-2.196, -2.204)),
+               (-0.6, 40, (-1.870, -1.878)), (-0.6, 48, (-1.872, -1.880)))
+        rows = []
+        for i, (Z, L, ms) in enumerate(pts):
+            for k, m2 in enumerate(ms):
+                for init in ("disordered", "ordered"):
+                    seed = 5500 + 20 * i + 10 * k + 1000 * (init == "ordered")
+                    r = umbrella_row(stage, Z, 0.0, L, m2, seed, smax=0.55, min_rt=0.0,
+                                     max_therm=therm[L] + 200000, samples=8000, kind="M2",
+                                     init=init, therm=therm[L], fa=FA)
+                    r.pop("CVU_SHELL_Q")
+                    r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
+                    rows.append(r)
+        return rows
     if stage == "uline28":
         # LOCAL: intermediate size L=28 for the symmetric->uniform barrier next to the meeting
         # point (L24 local/Hazel, L32/L40 Hazel ulineM/uline_ext).  FA-HMC, fixed warm-up.
@@ -964,7 +989,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC")
 
 
 def manifest(stage: str) -> Path:
