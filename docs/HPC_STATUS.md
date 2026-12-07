@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-07 03:06 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-07 04:03 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -69,8 +69,8 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p5/L20/m2m2p17_s1920 | complete | collect | 231000 | 4000 | 0.799 / 0.710 | 0.397 | 0 | 0.02634 | 1 |
 | Zm1p5/L20/m2m2p23_s1930 | complete | collect | 243000 | 4000 | 0.798 / 0.722 | 0.383 | 0 | 0.02607 | 1 |
 | Zm1p5/L28/m2m2p2_s1948 | IDLE | therm | 900000 | 0 | 0.801 / 0.785 | 0.403 | 0 | 0.0207 | 19 |
-| Zm1p5/L32/m2m2p19_s1962 | R l40s | therm | 1656000 | 0 | 0.800 / 0.786 | 0.400 | 75 | 0.0187 | 50 |
-| Zm1p5/L32/m2m2p23_s1972 | PD h100 | therm | 833970 | 0 | 0.800 / 0.785 | 0.399 | 18 | 0.01851 | 26 |
+| Zm1p5/L32/m2m2p19_s1962 | PD l40s | therm | 1671319 | 0 | 0.803 / 0.762 | 0.400 | 75 | 0.0187 | 51 |
+| Zm1p5/L32/m2m2p23_s1972 | R l40s | therm | 839000 | 0 | 0.800 / 0.783 | 0.399 | 19 | 0.01833 | 26 |
 
 ### `b8` (2/6 complete)
 
@@ -110,7 +110,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L28/m2m2p3_s1828 | complete | collect | 840000 | 4000 | 0.799 / 0.692 | 0.376 | 0 | 0.01989 | 19 |
-| Zm1p1716/L32/m2m2p3_s1832 | PD h100 | therm | 1278305 | 0 | 0.799 / 0.754 | 0.401 | 0 | 0.01833 | 42 |
+| Zm1p1716/L32/m2m2p3_s1832 | R l40s | therm | 1284000 | 0 | 0.800 / 0.779 | 0.401 | 0 | 0.01833 | 42 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -176,7 +176,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm2/L24/m2m1p88_s132 | complete | collect | 160000 | 4000 | 0.796 / 0.713 | 0.388 | 0 | 0.02415 | 4 |
 | Zm2/L30/m2m1p9_s133 | complete | collect | 355000 | 4000 | 0.799 / 0.710 | 0.372 | 0 | 0.02 | 11 |
 | Zm2/L36/m2m1p92_s134 | complete | collect | 1075000 | 4000 | 0.799 / 0.712 | 0.384 | 0 | 0.0178 | 57 |
-| Zm2/L36/m2m1p96_s135 | R l40s | therm | 1044000 | 0 | 0.800 / 0.783 | 0.401 | 52 | 0.01745 | 49 |
+| Zm2/L36/m2m1p96_s135 | PD l40s | therm | 1052068 | 0 | 0.800 / 0.632 | 0.401 | 54 | 0.01745 | 50 |
 
 ### `ulamL` (12/12 complete)
 
