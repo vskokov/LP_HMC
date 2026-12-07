@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-06 23:05 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-07 00:03 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -45,7 +45,7 @@ Generated 2026-12-06 23:05 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, l40s 1
+Running GPUs: N/A 1, h100 1, h200 1, l40s 2
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -69,8 +69,8 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p5/L20/m2m2p17_s1920 | complete | collect | 231000 | 4000 | 0.799 / 0.710 | 0.397 | 0 | 0.02634 | 1 |
 | Zm1p5/L20/m2m2p23_s1930 | complete | collect | 243000 | 4000 | 0.798 / 0.722 | 0.383 | 0 | 0.02607 | 1 |
 | Zm1p5/L28/m2m2p2_s1948 | IDLE | therm | 900000 | 0 | 0.801 / 0.785 | 0.403 | 0 | 0.0207 | 19 |
-| Zm1p5/L32/m2m2p19_s1962 | PD rtx_6000_pro | therm | 1585664 | 0 | 0.801 / 0.768 | 0.400 | 65 | 0.0187 | 48 |
-| Zm1p5/L32/m2m2p23_s1972 | PD rtx_6000_pro | therm | 776161 | 0 | 0.798 / 0.727 | 0.399 | 17 | 0.0187 | 24 |
+| Zm1p5/L32/m2m2p19_s1962 | R h100 | therm | 1599000 | 0 | 0.799 / 0.785 | 0.400 | 67 | 0.01833 | 48 |
+| Zm1p5/L32/m2m2p23_s1972 | R h200 | therm | 791000 | 0 | 0.800 / 0.785 | 0.399 | 17 | 0.01833 | 24 |
 
 ### `b8` (2/6 complete)
 
@@ -110,7 +110,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L28/m2m2p3_s1828 | complete | collect | 840000 | 4000 | 0.799 / 0.692 | 0.376 | 0 | 0.01989 | 19 |
-| Zm1p1716/L32/m2m2p3_s1832 | PD rtx_6000_pro | therm | 1223487 | 0 | 0.800 / 0.772 | 0.401 | 0 | 0.01797 | 40 |
+| Zm1p1716/L32/m2m2p3_s1832 | R l40s | therm | 1238000 | 0 | 0.800 / 0.781 | 0.401 | 0 | 0.01833 | 40 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -176,7 +176,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm2/L24/m2m1p88_s132 | complete | collect | 160000 | 4000 | 0.796 / 0.713 | 0.388 | 0 | 0.02415 | 4 |
 | Zm2/L30/m2m1p9_s133 | complete | collect | 355000 | 4000 | 0.799 / 0.710 | 0.372 | 0 | 0.02 | 11 |
 | Zm2/L36/m2m1p92_s134 | complete | collect | 1075000 | 4000 | 0.799 / 0.712 | 0.384 | 0 | 0.0178 | 57 |
-| Zm2/L36/m2m1p96_s135 | R l40s | therm | 1003000 | 0 | 0.801 / 0.787 | 0.401 | 43 | 0.0178 | 47 |
+| Zm2/L36/m2m1p96_s135 | R l40s | therm | 1014000 | 0 | 0.799 / 0.783 | 0.401 | 43 | 0.01745 | 47 |
 
 ### `ulamL` (12/12 complete)
 
@@ -546,12 +546,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineM/Zm1p05/L40/m2m2p71_s4910_ordered
-
-## 2026-12-06 06:06 UTC
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/uline_ext/Zm1/L32/m2m2p63_s1532_disordered
-
-## 2026-12-06 12:33 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineM/Zm1p05/L40/m2m2p7_s4900_ordered
 
 ## 2026-12-06 12:47 UTC
@@ -605,4 +599,10 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## 2026-12-06 22:53 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/s2_zm2_ext/Zm2/L36/m2m1p92_s134
+
+## 2026-12-06 23:08 UTC
+- Scavenger saturated for hours; moved the 3 waiting rows back to short_gpu (r16 QOS choice; to_scavenger moves them again after 2 h if short stays blocked):
+- bline2 m2m2p3_s1832: scavenger job 2358043 pended for hours (RTX/L40S scavenger ceilings full); resubmitted on short_gpu: bline2: submit cvu_bline2_Zm1p1716_L32_m2m2p3_s1832 gpu=l40s
+- b15 m2m2p19_s1962: scavenger job 2357726 pended for hours (RTX/L40S scavenger ceilings full); resubmitted on short_gpu: b15: submit cvu_b15_Zm1p5_L32_m2m2p19_s1962 gpu=h100
+- b15 m2m2p23_s1972: scavenger job 2358073 pended for hours (RTX/L40S scavenger ceilings full); resubmitted on short_gpu: b15: submit cvu_b15_Zm1p5_L32_m2m2p23_s1972 gpu=h200
 
