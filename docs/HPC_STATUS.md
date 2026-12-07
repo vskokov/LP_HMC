@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-07 05:02 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-07 06:11 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -26,7 +26,7 @@ Generated 2026-12-07 05:02 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `b8` | 2/6 | 0 | 4 |
 | `b8_mixed` | 1/4 | 0 | 3 |
 | `bline` | 3/8 | 0 | 5 |
-| `bline2` | 1/2 | 0 | 1 |
+| `bline2` | 2/2 | 0 | 0 |
 | `p8_mixed` | 0/6 | 0 | 6 |
 | `p8_shift` | 2/5 | 0 | 3 |
 | `p9_L27` | 0/2 | 0 | 2 |
@@ -45,7 +45,7 @@ Generated 2026-12-07 05:02 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, l40s 3
+Running GPUs: N/A 1, h200 1, l40s 2
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -69,8 +69,8 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p5/L20/m2m2p17_s1920 | complete | collect | 231000 | 4000 | 0.799 / 0.710 | 0.397 | 0 | 0.02634 | 1 |
 | Zm1p5/L20/m2m2p23_s1930 | complete | collect | 243000 | 4000 | 0.798 / 0.722 | 0.383 | 0 | 0.02607 | 1 |
 | Zm1p5/L28/m2m2p2_s1948 | IDLE | therm | 900000 | 0 | 0.801 / 0.785 | 0.403 | 0 | 0.0207 | 19 |
-| Zm1p5/L32/m2m2p19_s1962 | R l40s | therm | 1689000 | 0 | 0.800 / 0.788 | 0.400 | 77 | 0.0187 | 51 |
-| Zm1p5/L32/m2m2p23_s1972 | R l40s | therm | 859000 | 0 | 0.800 / 0.784 | 0.399 | 20 | 0.0187 | 26 |
+| Zm1p5/L32/m2m2p19_s1962 | R l40s | therm | 1708000 | 0 | 0.800 / 0.785 | 0.400 | 78 | 0.0187 | 52 |
+| Zm1p5/L32/m2m2p23_s1972 | R h200 | therm | 877000 | 0 | 0.800 / 0.787 | 0.399 | 21 | 0.0187 | 27 |
 
 ### `b8` (2/6 complete)
 
@@ -105,12 +105,12 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p3/L32/m2m2p34_s1742 | IDLE | therm | 1101000 | 0 | 0.800 / 0.782 | 0.400 | 5 | 0.01833 | 35 |
 | Zm1p3/L32/m2m2p4_s1752 | IDLE | therm | 1299000 | 0 | 0.800 / 0.781 | 0.401 | 8 | 0.01833 | 40 |
 
-### `bline2` (1/2 complete)
+### `bline2` (2/2 complete)
 
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L28/m2m2p3_s1828 | complete | collect | 840000 | 4000 | 0.799 / 0.692 | 0.376 | 0 | 0.01989 | 19 |
-| Zm1p1716/L32/m2m2p3_s1832 | IDLE | therm | 1300000 | 0 | 0.801 / 0.788 | 0.401 | 0 | 0.01797 | 42 |
+| Zm1p1716/L32/m2m2p3_s1832 | complete | collect | 1309000 | 4000 | 0.800 / 0.711 | 0.387 | 0 | 0.01797 | 42 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -176,7 +176,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm2/L24/m2m1p88_s132 | complete | collect | 160000 | 4000 | 0.796 / 0.713 | 0.388 | 0 | 0.02415 | 4 |
 | Zm2/L30/m2m1p9_s133 | complete | collect | 355000 | 4000 | 0.799 / 0.710 | 0.372 | 0 | 0.02 | 11 |
 | Zm2/L36/m2m1p92_s134 | complete | collect | 1075000 | 4000 | 0.799 / 0.712 | 0.384 | 0 | 0.0178 | 57 |
-| Zm2/L36/m2m1p96_s135 | R l40s | therm | 1062000 | 0 | 0.800 / 0.784 | 0.401 | 56 | 0.0178 | 50 |
+| Zm2/L36/m2m1p96_s135 | R l40s | therm | 1075000 | 0 | 0.800 / 0.783 | 0.401 | 57 | 0.0178 | 51 |
 
 ### `ulamL` (12/12 complete)
 
@@ -546,12 +546,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineM/Zm1p05/L40/m2m2p7_s4900_ordered
-
-## 2026-12-06 12:47 UTC
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineM/Zm1p075/L40/m2m2p775_s4800_ordered
-
-## 2026-12-06 13:29 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/uline_ext/Zm1p05/L32/m2m2p71_s2632_ordered
 
 ## 2026-12-06 14:10 UTC
@@ -605,4 +599,10 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 - bline2 m2m2p3_s1832: scavenger job 2358043 pended for hours (RTX/L40S scavenger ceilings full); resubmitted on short_gpu: bline2: submit cvu_bline2_Zm1p1716_L32_m2m2p3_s1832 gpu=l40s
 - b15 m2m2p19_s1962: scavenger job 2357726 pended for hours (RTX/L40S scavenger ceilings full); resubmitted on short_gpu: b15: submit cvu_b15_Zm1p5_L32_m2m2p19_s1962 gpu=h100
 - b15 m2m2p23_s1972: scavenger job 2358073 pended for hours (RTX/L40S scavenger ceilings full); resubmitted on short_gpu: b15: submit cvu_b15_Zm1p5_L32_m2m2p23_s1972 gpu=h200
+
+## 2026-12-07 05:05 UTC
+- r21 rule applied: bline2 Zm1p1716/L32/m2m2p3_s1832 hit its 1.3M cap with rt_walkers 0 (flat) -> fixed warm-up: CVU_MIN_RT 0.3 -> 0 in bline2/manifest.csv (backup .bak_r21) and job.sh via refresh, resubmitted from checkpoint (goes straight to collection). With bline Zm1p1716/L32/-2.34 (done) this gives the r11 combined Z8 L32 set.
+
+## 2026-12-07 06:10 UTC
+- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/bline2/Zm1p1716/L32/m2m2p3_s1832
 
