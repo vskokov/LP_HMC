@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-07 07:01 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-07 08:01 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -27,6 +27,7 @@ Generated 2026-12-07 07:01 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `b8_mixed` | 1/4 | 0 | 3 |
 | `bline` | 3/8 | 0 | 5 |
 | `bline2` | 2/2 | 0 | 0 |
+| `bline3` | 0/5 | 5 | 0 |
 | `p8_mixed` | 0/6 | 0 | 6 |
 | `p8_shift` | 2/5 | 0 | 3 |
 | `p9_L27` | 0/2 | 0 | 2 |
@@ -45,7 +46,7 @@ Generated 2026-12-07 07:01 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, l40s 2
+Running GPUs: N/A 1, h200 1, l40s 7
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -69,8 +70,8 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p5/L20/m2m2p17_s1920 | complete | collect | 231000 | 4000 | 0.799 / 0.710 | 0.397 | 0 | 0.02634 | 1 |
 | Zm1p5/L20/m2m2p23_s1930 | complete | collect | 243000 | 4000 | 0.798 / 0.722 | 0.383 | 0 | 0.02607 | 1 |
 | Zm1p5/L28/m2m2p2_s1948 | IDLE | therm | 900000 | 0 | 0.801 / 0.785 | 0.403 | 0 | 0.0207 | 19 |
-| Zm1p5/L32/m2m2p19_s1962 | R l40s | therm | 1724000 | 0 | 0.800 / 0.787 | 0.399 | 78 | 0.01833 | 52 |
-| Zm1p5/L32/m2m2p23_s1972 | PD h100 | therm | 890468 | 0 | 0.800 / 0.767 | 0.399 | 22 | 0.01833 | 28 |
+| Zm1p5/L32/m2m2p19_s1962 | R h200 | therm | 1736000 | 0 | 0.800 / 0.783 | 0.399 | 79 | 0.0187 | 53 |
+| Zm1p5/L32/m2m2p23_s1972 | R l40s | therm | 901000 | 0 | 0.800 / 0.783 | 0.399 | 23 | 0.0187 | 28 |
 
 ### `b8` (2/6 complete)
 
@@ -111,6 +112,16 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L28/m2m2p3_s1828 | complete | collect | 840000 | 4000 | 0.799 / 0.692 | 0.376 | 0 | 0.01989 | 19 |
 | Zm1p1716/L32/m2m2p3_s1832 | complete | collect | 1309000 | 4000 | 0.800 / 0.711 | 0.387 | 0 | 0.01797 | 42 |
+
+### `bline3` (0/5 complete)
+
+| run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
+|---|---|---|---|---|---|---|---|---|---|
+| Zm1p1716/L30/m2m2p28_s2330 | R l40s | therm | 21000 | 0 | 0.800 / 0.786 | 0.396 | 0 | 0.1043 | 0 |
+| Zm1p1716/L30/m2m2p31_s2340 | R l40s | therm | 24000 | 0 | 0.800 / 0.785 | 0.394 | 0 | 0.1043 | 0 |
+| Zm1p1716/L40/m2m2p285_s2360 | R l40s | therm | 6000 | 0 | 0.800 / 0.786 | 0.390 | 0 | 0.08372 | 0 |
+| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 6000 | 0 | 0.800 / 0.781 | 0.395 | 0 | 0.08289 | 0 |
+| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 6000 | 0 | 0.800 / 0.783 | 0.380 | 0 | 0.08372 | 0 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -176,7 +187,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm2/L24/m2m1p88_s132 | complete | collect | 160000 | 4000 | 0.796 / 0.713 | 0.388 | 0 | 0.02415 | 4 |
 | Zm2/L30/m2m1p9_s133 | complete | collect | 355000 | 4000 | 0.799 / 0.710 | 0.372 | 0 | 0.02 | 11 |
 | Zm2/L36/m2m1p92_s134 | complete | collect | 1075000 | 4000 | 0.799 / 0.712 | 0.384 | 0 | 0.0178 | 57 |
-| Zm2/L36/m2m1p96_s135 | R l40s | therm | 1084000 | 0 | 0.800 / 0.786 | 0.401 | 60 | 0.0178 | 51 |
+| Zm2/L36/m2m1p96_s135 | R l40s | therm | 1093000 | 0 | 0.800 / 0.785 | 0.401 | 62 | 0.01745 | 52 |
 
 ### `ulamL` (12/12 complete)
 
@@ -548,9 +559,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 
 ## 2026-12-06 14:38 UTC
-- to_scavenger (r16): bline/Zm1p3/L32/m2m2p4_s1752 short_gpu job 2352532 pended since 2026-12-06T02:07:13; resubmitted with hazel_scavenger.json: bline: submit cvu_bline_Zm1p3_L32_m2m2p4_s1752 gpu=l40s
-
-## 2026-12-06 14:38 UTC
 - to_scavenger (r16): bline/Zm1p3/L28/m2m2p36_s1728 short_gpu job 2352774 pended since 2026-12-06T02:40:12; resubmitted with hazel_scavenger.json: bline: submit cvu_bline_Zm1p3_L28_m2m2p36_s1728 gpu=l40s
 
 ## 2026-12-06 14:47 UTC
@@ -605,4 +613,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## 2026-12-07 06:39 UTC
 - r11 Z8 L32 analyses (committed 4e5546e; copied to sync reports/): combined bline_Z8 L32 (job 2363374): n_good 53, chi_s_max 25.0+-16.2 at m2 -2.3867+-0.0044, chi_at_edge TRUE, n_twopeak 2, coexistence fraction 0.35 (no coexistence in summary). Fraction < 0.5 -> single rows: bline -2.34 (2363835): n_good 37, chi_s_max 26.7+-15.8 at -2.3875 (edge), coex fraction 0.25, m_eq -2.385+-0.004, barrier 0.56+-0.27, latent_q 0.0012+-0.0005; bline2 -2.30 (2363836): n_good 44, chi_s_max 7.7+-1.3 at -2.355 (edge), n_twopeak 0, coex fraction 0.05. Both rows collected with 0 round trips (r21 fixed warm-up).
+
+## 2026-12-07 07:02 UTC
+- r23 applied (user-approved): Z8 L32 bline/bline2 excluded (incommensurate box), no further runs, data/analyses kept. New stage bline3: prepare once (5 rows: L30 -2.28/-2.31, L40 -2.285/-2.300/-2.315; band CV, FA-HMC; caps 1.1M/1.8M), manifest.orig.csv copied, submitted with hazel_scavenger.json. Ops: bline3 added to auto_resubmit/heartbeat; priority.sh now r23 order (s2_zm2_ext L36 0, bline3 100, b15 L32 200, others 400); exit3_raise applies the fixed-warm-up rule automatically for bline3 when flat at the cap (r23 item 3); r23 item 5: analyse each completed bline3 (Z,L) set.
 
