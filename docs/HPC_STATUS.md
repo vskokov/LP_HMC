@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-07 01:03 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-07 02:09 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -45,7 +45,7 @@ Generated 2026-12-07 01:03 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, h200 1, l40s 3
+Running GPUs: N/A 1, h200 1, l40s 2
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -69,8 +69,8 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p5/L20/m2m2p17_s1920 | complete | collect | 231000 | 4000 | 0.799 / 0.710 | 0.397 | 0 | 0.02634 | 1 |
 | Zm1p5/L20/m2m2p23_s1930 | complete | collect | 243000 | 4000 | 0.798 / 0.722 | 0.383 | 0 | 0.02607 | 1 |
 | Zm1p5/L28/m2m2p2_s1948 | IDLE | therm | 900000 | 0 | 0.801 / 0.785 | 0.403 | 0 | 0.0207 | 19 |
-| Zm1p5/L32/m2m2p19_s1962 | R l40s | therm | 1616000 | 0 | 0.800 / 0.783 | 0.400 | 69 | 0.0187 | 49 |
-| Zm1p5/L32/m2m2p23_s1972 | R l40s | therm | 810000 | 0 | 0.801 / 0.788 | 0.399 | 18 | 0.0187 | 25 |
+| Zm1p5/L32/m2m2p19_s1962 | R l40s | therm | 1638000 | 0 | 0.801 / 0.785 | 0.400 | 73 | 0.0187 | 49 |
+| Zm1p5/L32/m2m2p23_s1972 | R l40s | therm | 832000 | 0 | 0.800 / 0.785 | 0.399 | 18 | 0.0187 | 25 |
 
 ### `b8` (2/6 complete)
 
@@ -110,7 +110,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L28/m2m2p3_s1828 | complete | collect | 840000 | 4000 | 0.799 / 0.692 | 0.376 | 0 | 0.01989 | 19 |
-| Zm1p1716/L32/m2m2p3_s1832 | R h200 | therm | 1252000 | 0 | 0.800 / 0.774 | 0.401 | 0 | 0.01797 | 41 |
+| Zm1p1716/L32/m2m2p3_s1832 | R h200 | therm | 1272000 | 0 | 0.800 / 0.787 | 0.401 | 0 | 0.01797 | 41 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -176,7 +176,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm2/L24/m2m1p88_s132 | complete | collect | 160000 | 4000 | 0.796 / 0.713 | 0.388 | 0 | 0.02415 | 4 |
 | Zm2/L30/m2m1p9_s133 | complete | collect | 355000 | 4000 | 0.799 / 0.710 | 0.372 | 0 | 0.02 | 11 |
 | Zm2/L36/m2m1p92_s134 | complete | collect | 1075000 | 4000 | 0.799 / 0.712 | 0.384 | 0 | 0.0178 | 57 |
-| Zm2/L36/m2m1p96_s135 | R l40s | therm | 1026000 | 0 | 0.800 / 0.784 | 0.401 | 48 | 0.01745 | 48 |
+| Zm2/L36/m2m1p96_s135 | PD l40s | therm | 1035343 | 0 | 0.799 / 0.752 | 0.401 | 50 | 0.0178 | 49 |
 
 ### `ulamL` (12/12 complete)
 
