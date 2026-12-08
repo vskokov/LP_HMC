@@ -99,8 +99,15 @@ class SlurmBackendTest(unittest.TestCase):
             self.assertEqual(out.returncode, 0)
             self.assertIn("still running after the wait", out.stdout)
             self.assertFalse(ran.exists())
-            # a NEWER running copy does not stop the older one
+            # a NEWER running copy means this one is a stale Slurm requeue: it exits at once
+            # (the newer one waits for it, so two jobs starting together still keep one)
             job, log, env = self._chain(tmp, ["bash", "-c", f"echo x >> {ran}"], squeue_out="501 R\\n")
+            out = subprocess.run(["bash", str(job)], capture_output=True, text=True, env=env)
+            self.assertIn("stale requeue", out.stdout)
+            self.assertFalse(ran.exists())
+            self.assertEqual(log.read_text().strip(), "")
+            # no other job of the chain: it runs
+            job, log, env = self._chain(tmp, ["bash", "-c", f"echo x >> {ran}"], squeue_out="")
             subprocess.run(["bash", str(job)], capture_output=True, text=True, env=env)
             self.assertTrue(ran.exists())
 
