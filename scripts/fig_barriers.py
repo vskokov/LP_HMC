@@ -40,8 +40,8 @@ SOURCES = {
            24: "uline_ext__Zm1", 32: "uline_ext__Zm1", 40: "uline48__Zm1", 48: "ulineJ__Zm1"},
     # Z = -1.05 L = 32: all 6 runs; Z = -1.075 L = 40 analyzed
     # with --pad 0.02 (equal-height mass -2.763 lies 0.012 above the nearest run, ESS 1527)
-    -1.05: {24: "uline_ext__Zm1p05", 32: "uline_ext__Zm1p05", 40: "ulineM__Zm1p05"},
-    -1.075: {24: "uline1075__Zm1p075", 32: "ulineM__Zm1p075", 40: "ulineM__Zm1p075"},
+    -1.05: {12: "ulineS__Zm1p05", 16: "ulineS__Zm1p05", 24: "uline_ext__Zm1p05", 32: "uline_ext__Zm1p05", 40: "ulineM__Zm1p05"},
+    -1.075: {12: "ulineS__Zm1p075", 16: "ulineS__Zm1p075", 20: "ulineS__Zm1p075", 24: "uline1075__Zm1p075", 32: "ulineM__Zm1p075", 40: "ulineM__Zm1p075"},
 }
 
 
