@@ -1,6 +1,6 @@
 # Hazel run plan — which stages to run
 
-**Revision:** 25 (2026-12-07). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
+**Revision:** 26 (2026-12-08). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
 
 **GPU budget:** unlimited. Throughput is limited only by the queue, so keep every ACTIVE stage fully submitted. Escalation for failures, wrong-looking data, or a run hitting its caps still applies.
 
@@ -86,6 +86,7 @@ Report in `$LP_HMC_RUNS/OPS_JOURNAL.md`, and to the user when asked, in these ca
 
 ## Revision log
 
+- **r26 (2026-12-08):** answer to the 06:12 UTC duplicate report (bline3 L40). `slurm_backend.py` (aa8e83b): a job that finds a NEWER running job of its chain is a stale Slurm requeue and exits at once; `job.sh` is now written atomically (new inode), so `refresh` no longer shifts the script under a running job. After `git pull`, run `python3 scripts/cv_campaign.py refresh --stage <s>` (with the stage's usual `--config`) for every ACTIVE stage with incomplete rows; physics env lines are unchanged. Keep `ops/dedupe.sh` as a second line of defence.
 - **r25 (2026-12-07):** the NCShare high-priority quota was reset (user), so the 8 `ulineC` L48 rows at Z = −1.075 (m² −2.760, −2.768) and Z = −1.05 (−2.700, −2.708), both starts, run on **NCShare** (submitted 2026-12-07, jobs 847524–847531). Hazel runs the other 24 `ulineC` rows only, with the three filtered submit commands above (`--lmax 40`; `--lmin 48 --match Zm0p8/`; `--lmin 48 --match Zm0p6/`). If `ulineC` is already prepared or submitted on Hazel, cancel any chain whose directory is under `ulineC/Zm1p075/L48/` or `ulineC/Zm1p05/L48/` and do not resubmit it (keep any checkpoint; report it in the journal). Priority among the Hazel rows is unchanged.
 - **r24 (2026-12-07):** requested by the user ("continue all those curves to the same common L ... 48 or more").
   1. **New stage `ulineC`** (32 rows, table row 5p). Every symmetric→uniform barrier curve gets L = 48 (Z = −0.6, −0.8, −1.05, −1.075 here; Z = −0.9 / −0.95 L48 are the `uline48` rows on NCShare, Z = −1.0 L48 is `ulineJ`, done), plus the missing L40 at Z = −0.6, −0.8, −0.9.
