@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-09 20:08 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-09 21:07 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -47,7 +47,7 @@ Generated 2026-12-09 20:08 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, h100 1, l40s 4, rtx_6000_pro 4
+Running GPUs: N/A 1, l40s 5, rtx_6000_pro 4
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -120,8 +120,8 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L30/m2m2p28_s2330 | complete | collect | 771000 | 4000 | 0.798 / 0.714 | 0.386 | 0 | 0.1043 | 18 |
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
-| Zm1p1716/L40/m2m2p285_s2360 | R rtx_6000_pro | therm | 429000 | 0 | 0.800 / 0.784 | 0.405 | 0 | 0.08372 | 30 |
-| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 365000 | 0 | 0.800 / 0.783 | 0.405 | 0 | 0.08372 | 24 |
+| Zm1p1716/L40/m2m2p285_s2360 | R rtx_6000_pro | therm | 442000 | 0 | 0.800 / 0.784 | 0.405 | 0 | 0.08372 | 30 |
+| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 374000 | 0 | 0.800 / 0.784 | 0.405 | 0 | 0.08372 | 24 |
 | Zm1p1716/L40/m2m2p315_s2380 | PD rtx_6000_pro | therm | 426000 | 0 | 0.800 / 0.782 | 0.404 | 0 | 0.08372 | 31 |
 
 ### `p8_mixed` (0/6 complete)
@@ -306,17 +306,17 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm0p8/L40/m2m2p202_s5610_disordered | complete | collect | 216000 | 8000 | 0.799 / 0.708 | 0.388 | 0 | 0.08044 | 10 |
 | Zm0p8/L40/m2m2p202_s6610_ordered | complete | collect | 216000 | 8000 | 0.797 / 0.700 | 0.388 | 0 | 0.08206 | 10 |
 | Zm0p8/L48/m2m2p196_s5620_disordered | PD rtx_6000_pro | therm | 112000 | 0 | 0.800 / 0.785 | 0.395 | 0 | 0.06993 | 13 |
-| Zm0p8/L48/m2m2p196_s6620_ordered | R l40s | therm | 150357 | 0 | 0.801 / 0.762 | 0.397 | 0 | 0.07134 | 16 |
-| Zm0p8/L48/m2m2p204_s5630_disordered | R h100 | therm | 138000 | 0 | 0.800 / 0.782 | 0.396 | 0 | 0.06993 | 15 |
-| Zm0p8/L48/m2m2p204_s6630_ordered | R l40s | therm | 96000 | 0 | 0.800 / 0.784 | 0.395 | 0 | 0.06993 | 10 |
+| Zm0p8/L48/m2m2p196_s6620_ordered | R l40s | therm | 155000 | 0 | 0.800 / 0.784 | 0.397 | 0 | 0.06993 | 16 |
+| Zm0p8/L48/m2m2p204_s5630_disordered | R l40s | therm | 144000 | 0 | 0.800 / 0.780 | 0.397 | 0 | 0.06993 | 16 |
+| Zm0p8/L48/m2m2p204_s6630_ordered | R l40s | therm | 101000 | 0 | 0.800 / 0.772 | 0.395 | 0 | 0.06993 | 11 |
 | Zm0p6/L40/m2m1p87_s5640_disordered | complete | collect | 216000 | 8000 | 0.801 / 0.702 | 0.397 | 0 | 0.08044 | 11 |
 | Zm0p6/L40/m2m1p87_s6640_ordered | complete | collect | 216000 | 8000 | 0.798 / 0.694 | 0.392 | 0 | 0.08206 | 11 |
 | Zm0p6/L40/m2m1p878_s5650_disordered | complete | collect | 216000 | 8000 | 0.800 / 0.719 | 0.390 | 0 | 0.08044 | 10 |
-| Zm0p6/L40/m2m1p878_s6650_ordered | PD rtx_6000_pro | therm | 163804 | 0 | 0.800 / 0.781 | 0.399 | 0 | 0.08044 | 8 |
-| Zm0p6/L48/m2m1p872_s5660_disordered | R rtx_6000_pro | therm | 201000 | 0 | 0.800 / 0.780 | 0.396 | 0 | 0.06993 | 23 |
-| Zm0p6/L48/m2m1p872_s6660_ordered | R l40s | therm | 149000 | 0 | 0.800 / 0.786 | 0.395 | 0 | 0.06993 | 17 |
-| Zm0p6/L48/m2m1p88_s5670_disordered | R rtx_6000_pro | therm | 163000 | 0 | 0.800 / 0.783 | 0.397 | 0 | 0.07134 | 19 |
-| Zm0p6/L48/m2m1p88_s6670_ordered | R rtx_6000_pro | therm | 147830 | 0 | 0.800 / 0.778 | 0.397 | 0 | 0.06993 | 15 |
+| Zm0p6/L40/m2m1p878_s6650_ordered | PD l40s | therm | 163804 | 0 | 0.800 / 0.781 | 0.399 | 0 | 0.08044 | 8 |
+| Zm0p6/L48/m2m1p872_s5660_disordered | R rtx_6000_pro | therm | 210000 | 0 | 0.800 / 0.785 | 0.396 | 0 | 0.06993 | 23 |
+| Zm0p6/L48/m2m1p872_s6660_ordered | R l40s | therm | 153000 | 0 | 0.800 / 0.777 | 0.395 | 0 | 0.06993 | 18 |
+| Zm0p6/L48/m2m1p88_s5670_disordered | R rtx_6000_pro | therm | 173000 | 0 | 0.801 / 0.782 | 0.397 | 0 | 0.07134 | 19 |
+| Zm0p6/L48/m2m1p88_s6670_ordered | R rtx_6000_pro | therm | 157000 | 0 | 0.800 / 0.786 | 0.397 | 0 | 0.07064 | 15 |
 
 ### `ulineJ` (4/4 complete)
 
