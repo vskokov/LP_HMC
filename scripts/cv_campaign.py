@@ -423,6 +423,27 @@ def stage_rows(stage: str) -> list[dict]:
                     r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
                     rows.append(r)
         return rows
+    if stage == "uline07L":
+        # NCSHARE (user, 2026-12-09): Z=-0.7 barrier curve of Fig. 6a to the common L=48.  No Z=-0.7
+        # data yet (local uline07 L12-24 queued behind uline36), so m_eq(L) = quadratic interpolation
+        # in Z of m_eq at Z=-0.6/-0.75/-0.8 (L24: -2.0167), plus the L24->L32/40/48 drift seen at
+        # Z=-0.6/-0.8/-0.95 (-0.007, -0.002, -0.0015).  Two masses 0.008 apart at L40/48 cover the
+        # interpolation uncertainty (quadratic vs linear differ by 0.007).  Profile as ulineC.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        therm = {32: 300000, 40: 200000, 48: 250000}
+        pts = ((32, (-2.024,)), (40, (-2.022, -2.030)), (48, (-2.024, -2.032)))
+        rows = []
+        for i, (L, ms) in enumerate(pts):
+            for k, m2 in enumerate(ms):
+                for init in ("disordered", "ordered"):
+                    seed = 7700 + 20 * i + 10 * k + 1000 * (init == "ordered")
+                    r = umbrella_row(stage, -0.7, 0.0, L, m2, seed, smax=0.55, min_rt=0.0,
+                                     max_therm=therm[L] + 200000, samples=8000, kind="M2",
+                                     init=init, therm=therm[L], fa=FA)
+                    r.pop("CVU_SHELL_Q")
+                    r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
+                    rows.append(r)
+        return rows
     if stage == "ulineS":
         # LOCAL (user, 2026-12-07): the Z=-1.05/-1.075 barrier curves of Fig. 6 start at L=24;
         # add L=12/16/20 as for Z<=-1.0.  At Z=-1.0 m_eq(L<=20) stays within 0.007 of m_eq(24),
@@ -1042,7 +1063,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC", "ulineS", "uline36", "uline07")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC", "ulineS", "uline36", "uline07", "uline07L")
 
 
 def manifest(stage: str) -> Path:

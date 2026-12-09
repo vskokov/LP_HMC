@@ -29,7 +29,8 @@ REP = ROOT / "reports" / "transition_order"
 # Z -> {L: campaign}; the largest-statistics campaign at each (Z, L)
 SOURCES = {
     -0.6: {L: "umbrella_binder_Zm06" for L in (12, 16, 20, 24, 32)},
-    -0.7: {L: "uline07__Zm0p7" for L in (12, 16, 20, 24)},   # local uline07; L>=32 to follow
+    -0.7: {**{L: "uline07__Zm0p7" for L in (12, 16, 20, 24)},    # local uline07
+           **{L: "uline07L__Zm0p7" for L in (32, 40, 48)}},  # NCShare uline07L
     -0.8: {12: "umbrella_binder_termination__Zm0p8", 16: "umbrella_binder_termination__Zm0p8",
            20: "umbrella_binder_termination__Zm0p8", 24: "uline__Zm0p8", 32: "uline__Zm0p8",
            40: "ulineC__Zm0p8"},
