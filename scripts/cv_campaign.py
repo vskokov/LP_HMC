@@ -442,6 +442,24 @@ def stage_rows(stage: str) -> list[dict]:
                     r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
                     rows.append(r)
         return rows
+    if stage == "uline07":
+        # LOCAL: Z=-0.7 symmetric->uniform barrier, small L (Fig. 6a, between Z=-0.6 and -0.8).
+        # Mass = quadratic interpolation of the equal-height masses at Z=-0.6/-0.75/-0.8, same L.
+        # Settings as ulineS.  L>=32 follow once these fix m2_eq(L) at Z=-0.7.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        therm = {12: 50000, 16: 75000, 20: 100000, 24: 125000}
+        m2s = {12: -1.970, 16: -1.994, 20: -2.010, 24: -2.017}
+        rows = []
+        for L in (12, 16, 20, 24):
+            for init in ("disordered", "ordered"):
+                seed = 4700 + L + 1000 * (init == "ordered")
+                r = umbrella_row(stage, -0.7, 0.0, L, m2s[L], seed, smax=0.55, min_rt=0.0,
+                                 max_therm=therm[L] + 100000, samples=8000, kind="M2",
+                                 init=init, therm=therm[L], fa=FA)
+                r.pop("CVU_SHELL_Q")
+                r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
+                rows.append(r)
+        return rows
     if stage == "uline36":
         # LOCAL: L=36 for the symmetric->uniform barrier next to the meeting point, between the
         # bracketed L32/L40 points (Z=-1.075: 5.73 -> 5.90; Z=-1.05: 5.47 -> 5.01).  One mass per Z
@@ -1024,7 +1042,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC", "ulineS", "uline36")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC", "ulineS", "uline36", "uline07")
 
 
 def manifest(stage: str) -> Path:

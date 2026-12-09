@@ -29,6 +29,7 @@ REP = ROOT / "reports" / "transition_order"
 # Z -> {L: campaign}; the largest-statistics campaign at each (Z, L)
 SOURCES = {
     -0.6: {L: "umbrella_binder_Zm06" for L in (12, 16, 20, 24, 32)},
+    -0.7: {L: "uline07__Zm0p7" for L in (12, 16, 20, 24)},   # local uline07; L>=32 to follow
     -0.8: {12: "umbrella_binder_termination__Zm0p8", 16: "umbrella_binder_termination__Zm0p8",
            20: "umbrella_binder_termination__Zm0p8", 24: "uline__Zm0p8", 32: "uline__Zm0p8"},
     -0.9: {12: "umbrella_binder_termination__Zm0p9", 16: "umbrella_binder_termination__Zm0p9",
@@ -72,9 +73,9 @@ def main() -> int:
 
     use_prd()
     fig, (ax, bx) = plt.subplots(1, 2, figsize=figsize("double", 0.36))
-    zcol = {-0.6: OKABE_ITO[2], -0.8: OKABE_ITO[5 % len(OKABE_ITO)], -0.9: OKABE_ITO[3],
+    zcol = {-0.6: OKABE_ITO[2], -0.7: "#999933", -0.8: OKABE_ITO[5 % len(OKABE_ITO)], -0.9: OKABE_ITO[3],
             -0.95: OKABE_ITO[4], -1.0: OKABE_ITO[0], -1.05: "0.3", -1.075: "0.0"}
-    marks = {-0.6: "o", -0.8: "s", -0.9: "^", -0.95: "v", -1.0: "D", -1.05: "P", -1.075: "X"}
+    marks = {-0.6: "o", -0.7: "<", -0.8: "s", -0.9: "^", -0.95: "v", -1.0: "D", -1.05: "P", -1.075: "X"}
     for Z, src in SOURCES.items():
         Ls, bars = [], []
         for L, camp in sorted(src.items()):
