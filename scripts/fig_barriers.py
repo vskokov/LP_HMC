@@ -36,7 +36,7 @@ SOURCES = {
            40: "ulineC__Zm0p8"},
     -0.9: {12: "umbrella_binder_termination__Zm0p9", 16: "umbrella_binder_termination__Zm0p9",
            20: "umbrella_binder_termination__Zm0p9", 24: "uline__Zm0p9", 32: "uline__Zm0p9",
-           40: "ulineC__Zm0p9"},
+           40: "ulineC__Zm0p9", 48: "uline48__Zm0p9"},
     -0.95: {12: "umbrella_binder_termination__Zm0p95", 16: "umbrella_binder_termination__Zm0p95",
             20: "umbrella_binder_termination__Zm0p95", 24: "uline__Zm0p95", 32: "uline__Zm0p95",
             40: "uline48__Zm0p95", 48: "uline48__Zm0p95"},
