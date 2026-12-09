@@ -31,13 +31,14 @@ SOURCES = {
     -0.6: {L: "umbrella_binder_Zm06" for L in (12, 16, 20, 24, 32)},
     -0.7: {L: "uline07__Zm0p7" for L in (12, 16, 20, 24)},   # local uline07; L>=32 to follow
     -0.8: {12: "umbrella_binder_termination__Zm0p8", 16: "umbrella_binder_termination__Zm0p8",
-           20: "umbrella_binder_termination__Zm0p8", 24: "uline__Zm0p8", 32: "uline__Zm0p8"},
+           20: "umbrella_binder_termination__Zm0p8", 24: "uline__Zm0p8", 32: "uline__Zm0p8",
+           40: "ulineC__Zm0p8"},
     -0.9: {12: "umbrella_binder_termination__Zm0p9", 16: "umbrella_binder_termination__Zm0p9",
            20: "umbrella_binder_termination__Zm0p9", 24: "uline__Zm0p9", 32: "uline__Zm0p9",
            40: "ulineC__Zm0p9"},
     -0.95: {12: "umbrella_binder_termination__Zm0p95", 16: "umbrella_binder_termination__Zm0p95",
             20: "umbrella_binder_termination__Zm0p95", 24: "uline__Zm0p95", 32: "uline__Zm0p95",
-            40: "uline48__Zm0p95"},
+            40: "uline48__Zm0p95", 48: "uline48__Zm0p95"},
     -1.0: {12: "umbrella_binder_Zm1", 16: "umbrella_binder_Zm1", 20: "umbrella_binder_Zm1",
            24: "uline_ext__Zm1", 32: "uline_ext__Zm1", 40: "uline48__Zm1", 48: "ulineJ__Zm1"},
     # Z = -1.075 L = 32: ulineC (bracketed, m2 -2.758; ulineM gave 5.79). Z = -1.05 L = 32: all 6 runs; Z = -1.075 L = 40: ulineC (bracketed, m2 -2.76; 5.90, ulineM reweighted
@@ -84,6 +85,8 @@ def main() -> int:
                 Ls.append(L)
                 bars.append(equal_weight(f)[2])
         print(Z, dict(zip(Ls, np.round(bars, 2))))
+        if not Ls:
+            continue
         ax.plot(Ls, bars, marker=marks[Z], ms=3.5, lw=0.9, color=zcol[Z], mfc="white" if Z < -0.97 else zcol[Z],
                 label=fr"sym–uni, $Z={Z:g}$")
     Ls, bars = [], []
