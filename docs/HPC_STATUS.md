@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-10 12:12 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-10 13:11 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -22,7 +22,7 @@ Generated 2026-12-10 12:12 UTC by `scripts/hpc_status_report.py` on the cluster 
 | stage | complete | queued/running | idle |
 |---|---|---|---|
 | `b13` | 2/6 | 0 | 4 |
-| `b15` | 3/5 | 1 | 1 |
+| `b15` | 4/5 | 0 | 1 |
 | `b8` | 2/6 | 0 | 4 |
 | `b8_mixed` | 1/4 | 0 | 3 |
 | `bline` | 3/8 | 0 | 5 |
@@ -47,7 +47,7 @@ Generated 2026-12-10 12:12 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, l40s 4, rtx_6000_pro 6
+Running GPUs: N/A 1, l40s 6, rtx_6000_pro 4
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -64,7 +64,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p3/L32/m2m2p47_s1332 | IDLE | therm | 102293 | 0 | 0.801 / 0.741 | 0.395 | 0 | 0.01833 | 3 |
 | Zm1p3/L32/m2m2p57_s1342 | IDLE | therm | 112394 | 0 | 0.800 / 0.754 | 0.397 | 0 | 0.01833 | 4 |
 
-### `b15` (3/5 complete)
+### `b15` (4/5 complete)
 
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
@@ -72,7 +72,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p5/L20/m2m2p23_s1930 | complete | collect | 243000 | 4000 | 0.798 / 0.722 | 0.383 | 0 | 0.02607 | 1 |
 | Zm1p5/L28/m2m2p2_s1948 | IDLE | therm | 900000 | 0 | 0.801 / 0.785 | 0.403 | 0 | 0.0207 | 19 |
 | Zm1p5/L32/m2m2p19_s1962 | complete | collect | 1899000 | 4000 | 0.798 / 0.713 | 0.398 | 0 | 0.0187 | 59 |
-| Zm1p5/L32/m2m2p23_s1972 | R rtx_6000_pro | therm | 1647000 | 0 | 0.800 / 0.783 | 0.399 | 93 | 0.01833 | 50 |
+| Zm1p5/L32/m2m2p23_s1972 | complete | collect | 1658000 | 4000 | 0.801 / 0.718 | 0.392 | 0 | 0.01833 | 51 |
 
 ### `b8` (2/6 complete)
 
@@ -120,9 +120,9 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L30/m2m2p28_s2330 | complete | collect | 771000 | 4000 | 0.798 / 0.714 | 0.386 | 0 | 0.1043 | 18 |
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
-| Zm1p1716/L40/m2m2p285_s2360 | R rtx_6000_pro | therm | 577000 | 0 | 0.799 / 0.783 | 0.405 | 0 | 0.08372 | 39 |
-| Zm1p1716/L40/m2m2p3_s2370 | R rtx_6000_pro | therm | 495000 | 0 | 0.800 / 0.781 | 0.405 | 0 | 0.08372 | 31 |
-| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 581000 | 0 | 0.800 / 0.786 | 0.404 | 0 | 0.08372 | 39 |
+| Zm1p1716/L40/m2m2p285_s2360 | R rtx_6000_pro | therm | 587000 | 0 | 0.800 / 0.783 | 0.405 | 0 | 0.08372 | 40 |
+| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 503000 | 0 | 0.800 / 0.785 | 0.405 | 0 | 0.08372 | 32 |
+| Zm1p1716/L40/m2m2p315_s2380 | R rtx_6000_pro | therm | 590000 | 0 | 0.800 / 0.781 | 0.404 | 0 | 0.08372 | 40 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -305,18 +305,18 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm0p8/L40/m2m2p194_s6600_ordered | complete | collect | 216000 | 8000 | 0.800 / 0.703 | 0.393 | 0 | 0.08044 | 11 |
 | Zm0p8/L40/m2m2p202_s5610_disordered | complete | collect | 216000 | 8000 | 0.799 / 0.708 | 0.388 | 0 | 0.08044 | 10 |
 | Zm0p8/L40/m2m2p202_s6610_ordered | complete | collect | 216000 | 8000 | 0.797 / 0.700 | 0.388 | 0 | 0.08206 | 10 |
-| Zm0p8/L48/m2m2p196_s5620_disordered | R l40s | therm | 196000 | 0 | 0.800 / 0.777 | 0.395 | 0 | 0.06993 | 21 |
-| Zm0p8/L48/m2m2p196_s6620_ordered | R l40s | therm | 242744 | 0 | 0.799 / 0.776 | 0.397 | 0 | 0.06993 | 25 |
-| Zm0p8/L48/m2m2p204_s5630_disordered | PD l40s | therm | 227522 | 0 | 0.800 / 0.764 | 0.397 | 0 | 0.06993 | 25 |
-| Zm0p8/L48/m2m2p204_s6630_ordered | R l40s | therm | 171000 | 0 | 0.800 / 0.786 | 0.396 | 0 | 0.06993 | 19 |
+| Zm0p8/L48/m2m2p196_s5620_disordered | R rtx_6000_pro | therm | 202000 | 0 | 0.800 / 0.784 | 0.395 | 0 | 0.06993 | 22 |
+| Zm0p8/L48/m2m2p196_s6620_ordered | R l40s | therm | 247000 | 0 | 0.800 / 0.784 | 0.397 | 0 | 0.06993 | 25 |
+| Zm0p8/L48/m2m2p204_s5630_disordered | R l40s | therm | 232000 | 0 | 0.800 / 0.782 | 0.397 | 0 | 0.06993 | 25 |
+| Zm0p8/L48/m2m2p204_s6630_ordered | R l40s | therm | 176000 | 0 | 0.800 / 0.782 | 0.396 | 0 | 0.06993 | 20 |
 | Zm0p6/L40/m2m1p87_s5640_disordered | complete | collect | 216000 | 8000 | 0.801 / 0.702 | 0.397 | 0 | 0.08044 | 11 |
 | Zm0p6/L40/m2m1p87_s6640_ordered | complete | collect | 216000 | 8000 | 0.798 / 0.694 | 0.392 | 0 | 0.08206 | 11 |
 | Zm0p6/L40/m2m1p878_s5650_disordered | complete | collect | 216000 | 8000 | 0.800 / 0.719 | 0.390 | 0 | 0.08044 | 10 |
 | Zm0p6/L40/m2m1p878_s6650_ordered | complete | collect | 216000 | 8000 | 0.800 / 0.713 | 0.386 | 0 | 0.08044 | 11 |
 | Zm0p6/L48/m2m1p872_s5660_disordered | complete | collect | 266000 | 8000 | 0.800 / 0.711 | 0.389 | 0 | 0.07134 | 30 |
-| Zm0p6/L48/m2m1p872_s6660_ordered | R rtx_6000_pro | therm | 236000 | 0 | 0.800 / 0.779 | 0.396 | 0 | 0.06993 | 26 |
-| Zm0p6/L48/m2m1p88_s5670_disordered | R rtx_6000_pro | collect | 251900 | 950 | 0.802 / 0.700 | 0.356 | 0 | 0.06993 | 28 |
-| Zm0p6/L48/m2m1p88_s6670_ordered | R rtx_6000_pro | collect | 256300 | 3150 | 0.800 / 0.717 | 0.379 | 0 | 0.07134 | 24 |
+| Zm0p6/L48/m2m1p872_s6660_ordered | R rtx_6000_pro | therm | 244000 | 0 | 0.800 / 0.756 | 0.396 | 0 | 0.07134 | 27 |
+| Zm0p6/L48/m2m1p88_s5670_disordered | R l40s | collect | 256400 | 3200 | 0.802 / 0.703 | 0.371 | 0 | 0.06993 | 29 |
+| Zm0p6/L48/m2m1p88_s6670_ordered | R l40s | collect | 260700 | 5350 | 0.799 / 0.714 | 0.377 | 0 | 0.07134 | 25 |
 
 ### `ulineJ` (4/4 complete)
 
@@ -595,10 +595,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-## 2026-12-09 11:43 UTC
-- to_scavenger (r16): ulineC/Zm0p6/L40/m2m1p87_s6640_ordered short_gpu job 2475338 pended since 2026-12-09T00:01:16; resubmitted with hazel_scavenger.json: ulineC: submit cvu_ulineC_Zm0p6_L40_m2m1p87_s6640 gpu=l40s
-
-## 2026-12-09 11:44 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineC/Zm0p8/L40/m2m2p194_s6600_ordered
 
 - ulineC Zm0p8/L40 complete (4/4): -2.194 ord 216k cont 11 hmc 0.800/0.703 min_swap 0.393 (2026-12-09 11:45 UTC); -2.194 dis (02:00 UTC), -2.202 dis (05:51 UTC), -2.202 ord (12-08 20:25 UTC), all 216k. No ulineM at Z-0.8. Sync submitted at once (r24 item 4).
@@ -654,4 +650,8 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 - 2026-12-10 11:43 UTC: sync 2560954 (ulineC Zm0p6/L40 set) COMPLETED 06:14 EST.
 ## 2026-12-10 12:10 UTC
 - dedupe cvu_ulineC_Zm0p8_L48_m2m2p196_s6620: stale requeued job 2555249 pending next to newer 2564045 (none running); cancelled 2555249
+
+- 2026-12-10 12:38 UTC: gpu_fill.sh: the rtx→l40s/h100 rule now skips a type whose scavenger group limit was hit (QOSGrpGRES) in the last 60 min (marker ops/scav_blocked_<type>), so it cannot bounce a job back into a blocked type. Backup gpu_fill.sh.bak_pingpong.
+## 2026-12-10 12:59 UTC
+- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/b15/Zm1p5/L32/m2m2p23_s1972
 
