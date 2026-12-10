@@ -28,7 +28,7 @@ REP = ROOT / "reports" / "transition_order"
 
 # Z -> {L: campaign}; the largest-statistics campaign at each (Z, L)
 SOURCES = {
-    -0.6: {L: "umbrella_binder_Zm06" for L in (12, 16, 20, 24, 32)},
+    -0.6: {**{L: "umbrella_binder_Zm06" for L in (12, 16, 20, 24, 32)}, 40: "ulineC__Zm0p6"},
     -0.7: {**{L: "uline07__Zm0p7" for L in (12, 16, 20, 24)},    # local uline07
            **{L: "uline07L__Zm0p7" for L in (32, 40, 48)}},  # NCShare uline07L
     -0.8: {12: "umbrella_binder_termination__Zm0p8", 16: "umbrella_binder_termination__Zm0p8",
@@ -105,7 +105,7 @@ def main() -> int:
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(10, 52)
-    ax.set_ylim(0.15, 150)
+    ax.set_ylim(0.05, 600)
     ax.set_xticks([12, 16, 20, 24, 32, 40, 48])
     ax.set_xticklabels(["12", "16", "20", "24", "32", "40", "48"])
     ax.minorticks_off()
