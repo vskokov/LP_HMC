@@ -44,8 +44,8 @@ SOURCES = {
            24: "uline_ext__Zm1", 32: "uline_ext__Zm1", 40: "uline48__Zm1", 48: "ulineJ__Zm1"},
     # Z = -1.075 L = 32: ulineC (bracketed, m2 -2.758; ulineM gave 5.79). Z = -1.05 L = 32: all 6 runs; Z = -1.075 L = 40: ulineC (bracketed, m2 -2.76; 5.90, ulineM reweighted
     # with --pad 0.02 gave 6.66)
-    -1.05: {12: "ulineS__Zm1p05", 16: "ulineS__Zm1p05", 20: "ulineS__Zm1p05", 24: "uline_ext__Zm1p05", 28: "uline28__Zm1p05", 32: "uline_ext__Zm1p05", 40: "ulineM__Zm1p05"},
-    -1.075: {12: "ulineS__Zm1p075", 16: "ulineS__Zm1p075", 20: "ulineS__Zm1p075", 24: "uline1075__Zm1p075", 28: "uline28__Zm1p075", 32: "ulineC__Zm1p075", 40: "ulineC__Zm1p075"},
+    -1.05: {12: "ulineS__Zm1p05", 16: "ulineS__Zm1p05", 20: "ulineS__Zm1p05", 24: "uline_ext__Zm1p05", 28: "uline28__Zm1p05", 32: "uline_ext__Zm1p05", 40: "ulineM__Zm1p05", 48: "ulineC__Zm1p05"},
+    -1.075: {12: "ulineS__Zm1p075", 16: "ulineS__Zm1p075", 20: "ulineS__Zm1p075", 24: "uline1075__Zm1p075", 28: "uline28__Zm1p075", 32: "ulineC__Zm1p075", 40: "ulineC__Zm1p075", 48: "ulineC__Zm1p075"},
 }
 
 
