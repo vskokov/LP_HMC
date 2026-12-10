@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-10 17:12 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-10 18:06 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -47,7 +47,7 @@ Generated 2026-12-10 17:12 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, h100 1, l40s 4, rtx_6000_pro 1
+Running GPUs: N/A 1, h100 3, l40s 2, rtx_6000_pro 1
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -120,9 +120,9 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L30/m2m2p28_s2330 | complete | collect | 771000 | 4000 | 0.798 / 0.714 | 0.386 | 0 | 0.1043 | 18 |
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
-| Zm1p1716/L40/m2m2p285_s2360 | R l40s | therm | 624000 | 0 | 0.800 / 0.783 | 0.405 | 0 | 0.08372 | 42 |
-| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 552000 | 0 | 0.800 / 0.783 | 0.405 | 0 | 0.08372 | 35 |
-| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 628000 | 0 | 0.800 / 0.784 | 0.404 | 0 | 0.08372 | 42 |
+| Zm1p1716/L40/m2m2p285_s2360 | R rtx_6000_pro | therm | 631289 | 0 | 0.800 / 0.744 | 0.405 | 0 | 0.08372 | 43 |
+| Zm1p1716/L40/m2m2p3_s2370 | R h100 | therm | 557000 | 0 | 0.800 / 0.785 | 0.405 | 0 | 0.08372 | 35 |
+| Zm1p1716/L40/m2m2p315_s2380 | R h100 | therm | 636000 | 0 | 0.800 / 0.783 | 0.404 | 0 | 0.08372 | 43 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -305,10 +305,10 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm0p8/L40/m2m2p194_s6600_ordered | complete | collect | 216000 | 8000 | 0.800 / 0.703 | 0.393 | 0 | 0.08044 | 11 |
 | Zm0p8/L40/m2m2p202_s5610_disordered | complete | collect | 216000 | 8000 | 0.799 / 0.708 | 0.388 | 0 | 0.08044 | 10 |
 | Zm0p8/L40/m2m2p202_s6610_ordered | complete | collect | 216000 | 8000 | 0.797 / 0.700 | 0.388 | 0 | 0.08206 | 10 |
-| Zm0p8/L48/m2m2p196_s5620_disordered | R rtx_6000_pro | therm | 232000 | 0 | 0.800 / 0.785 | 0.397 | 0 | 0.06993 | 24 |
+| Zm0p8/L48/m2m2p196_s5620_disordered | R l40s | therm | 237000 | 0 | 0.800 / 0.783 | 0.397 | 0 | 0.06993 | 25 |
 | Zm0p8/L48/m2m2p196_s6620_ordered | complete | collect | 266000 | 8000 | 0.801 / 0.714 | 0.390 | 0 | 0.06993 | 28 |
-| Zm0p8/L48/m2m2p204_s5630_disordered | R l40s | collect | 258700 | 4350 | 0.802 / 0.710 | 0.386 | 0 | 0.06993 | 28 |
-| Zm0p8/L48/m2m2p204_s6630_ordered | R h100 | therm | 202000 | 0 | 0.801 / 0.736 | 0.395 | 0 | 0.06993 | 23 |
+| Zm0p8/L48/m2m2p204_s5630_disordered | R l40s | collect | 262700 | 6350 | 0.802 / 0.709 | 0.387 | 0 | 0.06993 | 28 |
+| Zm0p8/L48/m2m2p204_s6630_ordered | R h100 | therm | 208000 | 0 | 0.800 / 0.783 | 0.395 | 0 | 0.07134 | 23 |
 | Zm0p6/L40/m2m1p87_s5640_disordered | complete | collect | 216000 | 8000 | 0.801 / 0.702 | 0.397 | 0 | 0.08044 | 11 |
 | Zm0p6/L40/m2m1p87_s6640_ordered | complete | collect | 216000 | 8000 | 0.798 / 0.694 | 0.392 | 0 | 0.08206 | 11 |
 | Zm0p6/L40/m2m1p878_s5650_disordered | complete | collect | 216000 | 8000 | 0.800 / 0.719 | 0.390 | 0 | 0.08044 | 10 |
@@ -595,11 +595,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-- dedupe cvu_bline3_Zm1p1716_L40_m2m2p3_s2370: stale requeued job 2504576 pending while 2515774 runs; cancelled 2504576
-
-- 2026-12-09 23:38 UTC: bline3 Zm1p1716/L40/m2m2p315_s2380 had two PENDING jobs: 2512180 (requeued after preemption at 17:43 near its time limit, same edge case as ISSUE_requeue_after_timelimit) and its continuation 2524799; dedupe only handles pending-vs-running, so cancelled the stale requeue 2512180 by hand. Also moved 5 scavenger jobs blocked on h100 (QOSGrpGRES) to l40s (5 L40S idle).
-## 2026-12-10 04:22 UTC
-- dedupe cvu_bline3_Zm1p1716_L40_m2m2p3_s2370: stale requeued job 2524885 pending next to newer 2540896 (none running); cancelled 2524885
 
 ## 2026-12-10 06:10 UTC
 - dedupe cvu_b15_Zm1p5_L32_m2m2p23_s1972: stale requeued job 2524874 pending while 2545230 runs; cancelled 2524874
@@ -654,4 +649,9 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 - 2026-12-10 16:15 UTC: COMPLETE ulineC/Zm0p6/L48/m2m1p872_s6660_ordered — 266000 sweeps, HMC 0.801/0.705, min swap 0.387 (med 0.464), 28 continuations; sacct: 28 jobs, 2026-12-07 11:07 → 2026-12-10 10:59, 42.2 GPU-h. ulineC Zm0p6/L48 set 4/4 — sync 2580673 submitted. ulineC 20/32 (24 on Hazel; remaining 4 = Zm0p8/L48).
 ## 2026-12-10 17:10 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineC/Zm0p8/L48/m2m2p196_s6620_ordered
+
+- 2026-12-10 17:15 UTC: COMPLETE ulineC/Zm0p8/L48/m2m2p196_s6620_ordered — 266000 sweeps, HMC 0.801/0.714, min swap 0.390 (med 0.462), 28 continuations; sacct: 28 jobs, 2026-12-07 11:27 → 2026-12-10 12:08, 41.1 GPU-h. Zm0p8/L48 set 1/4. ulineC 21/32.
+- 2026-12-10 17:54 UTC: bline3 L40 -2.300 job 2583006 waited 15 min on l40s (Priority) with 4 H100 idle; retyped to h100.
+## 2026-12-10 18:03 UTC
+- dedupe cvu_bline3_Zm1p1716_L40_m2m2p285_s2360: stale requeued job 2579068 pending while 2588246 runs; cancelled 2579068
 
