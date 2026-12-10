@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-10 07:09 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-10 08:08 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -72,7 +72,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p5/L20/m2m2p23_s1930 | complete | collect | 243000 | 4000 | 0.798 / 0.722 | 0.383 | 0 | 0.02607 | 1 |
 | Zm1p5/L28/m2m2p2_s1948 | IDLE | therm | 900000 | 0 | 0.801 / 0.785 | 0.403 | 0 | 0.0207 | 19 |
 | Zm1p5/L32/m2m2p19_s1962 | complete | collect | 1899000 | 4000 | 0.798 / 0.713 | 0.398 | 0 | 0.0187 | 59 |
-| Zm1p5/L32/m2m2p23_s1972 | R l40s | therm | 1549000 | 0 | 0.800 / 0.785 | 0.399 | 84 | 0.0187 | 47 |
+| Zm1p5/L32/m2m2p23_s1972 | R l40s | therm | 1567000 | 0 | 0.800 / 0.779 | 0.399 | 85 | 0.01851 | 48 |
 
 ### `b8` (2/6 complete)
 
@@ -120,9 +120,9 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L30/m2m2p28_s2330 | complete | collect | 771000 | 4000 | 0.798 / 0.714 | 0.386 | 0 | 0.1043 | 18 |
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
-| Zm1p1716/L40/m2m2p285_s2360 | R l40s | therm | 532000 | 0 | 0.800 / 0.773 | 0.405 | 0 | 0.08372 | 37 |
-| Zm1p1716/L40/m2m2p3_s2370 | R h200 | therm | 447000 | 0 | 0.800 / 0.780 | 0.405 | 0 | 0.08372 | 28 |
-| Zm1p1716/L40/m2m2p315_s2380 | R h100 | therm | 522000 | 0 | 0.800 / 0.785 | 0.404 | 0 | 0.08372 | 36 |
+| Zm1p1716/L40/m2m2p285_s2360 | R l40s | therm | 539000 | 0 | 0.800 / 0.787 | 0.405 | 0 | 0.08372 | 37 |
+| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 456000 | 0 | 0.800 / 0.783 | 0.405 | 0 | 0.08372 | 29 |
+| Zm1p1716/L40/m2m2p315_s2380 | PD rtx_6000_pro | therm | 532526 | 0 | 0.800 / 0.772 | 0.404 | 0 | 0.08372 | 37 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -305,18 +305,18 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm0p8/L40/m2m2p194_s6600_ordered | complete | collect | 216000 | 8000 | 0.800 / 0.703 | 0.393 | 0 | 0.08044 | 11 |
 | Zm0p8/L40/m2m2p202_s5610_disordered | complete | collect | 216000 | 8000 | 0.799 / 0.708 | 0.388 | 0 | 0.08044 | 10 |
 | Zm0p8/L40/m2m2p202_s6610_ordered | complete | collect | 216000 | 8000 | 0.797 / 0.700 | 0.388 | 0 | 0.08206 | 10 |
-| Zm0p8/L48/m2m2p196_s5620_disordered | R l40s | therm | 171000 | 0 | 0.801 / 0.699 | 0.395 | 0 | 0.06993 | 19 |
-| Zm0p8/L48/m2m2p196_s6620_ordered | R rtx_6000_pro | therm | 214000 | 0 | 0.800 / 0.785 | 0.397 | 0 | 0.06993 | 22 |
-| Zm0p8/L48/m2m2p204_s5630_disordered | R l40s | therm | 193000 | 0 | 0.800 / 0.782 | 0.397 | 0 | 0.06993 | 22 |
-| Zm0p8/L48/m2m2p204_s6630_ordered | R l40s | therm | 149036 | 0 | 0.803 / 0.528 | 0.395 | 0 | 0.07134 | 17 |
+| Zm0p8/L48/m2m2p196_s5620_disordered | R l40s | therm | 175000 | 0 | 0.800 / 0.780 | 0.395 | 0 | 0.06993 | 19 |
+| Zm0p8/L48/m2m2p196_s6620_ordered | R h100 | therm | 223000 | 0 | 0.800 / 0.785 | 0.397 | 0 | 0.06993 | 23 |
+| Zm0p8/L48/m2m2p204_s5630_disordered | R h200 | therm | 200000 | 0 | 0.800 / 0.783 | 0.397 | 0 | 0.06993 | 23 |
+| Zm0p8/L48/m2m2p204_s6630_ordered | R l40s | therm | 154000 | 0 | 0.800 / 0.779 | 0.395 | 0 | 0.06993 | 17 |
 | Zm0p6/L40/m2m1p87_s5640_disordered | complete | collect | 216000 | 8000 | 0.801 / 0.702 | 0.397 | 0 | 0.08044 | 11 |
 | Zm0p6/L40/m2m1p87_s6640_ordered | complete | collect | 216000 | 8000 | 0.798 / 0.694 | 0.392 | 0 | 0.08206 | 11 |
 | Zm0p6/L40/m2m1p878_s5650_disordered | complete | collect | 216000 | 8000 | 0.800 / 0.719 | 0.390 | 0 | 0.08044 | 10 |
-| Zm0p6/L40/m2m1p878_s6650_ordered | PD rtx_6000_pro | therm | 197508 | 0 | 0.800 / 0.766 | 0.400 | 1 | 0.08044 | 10 |
-| Zm0p6/L48/m2m1p872_s5660_disordered | R l40s | collect | 261300 | 5650 | 0.800 / 0.710 | 0.385 | 0 | 0.07134 | 29 |
-| Zm0p6/L48/m2m1p872_s6660_ordered | PD rtx_6000_pro | therm | 211382 | 0 | 0.801 / 0.762 | 0.396 | 0 | 0.07134 | 24 |
-| Zm0p6/L48/m2m1p88_s5670_disordered | R l40s | therm | 224489 | 0 | 0.800 / 0.767 | 0.398 | 0 | 0.06993 | 26 |
-| Zm0p6/L48/m2m1p88_s6670_ordered | R l40s | therm | 215000 | 0 | 0.799 / 0.785 | 0.396 | 0 | 0.06993 | 21 |
+| Zm0p6/L40/m2m1p878_s6650_ordered | PD l40s | therm | 197508 | 0 | 0.800 / 0.766 | 0.400 | 1 | 0.08044 | 10 |
+| Zm0p6/L48/m2m1p872_s5660_disordered | R l40s | collect | 264200 | 7100 | 0.800 / 0.710 | 0.386 | 0 | 0.07134 | 30 |
+| Zm0p6/L48/m2m1p872_s6660_ordered | R l40s | therm | 214000 | 0 | 0.801 / 0.780 | 0.396 | 0 | 0.07134 | 24 |
+| Zm0p6/L48/m2m1p88_s5670_disordered | R l40s | therm | 228000 | 0 | 0.800 / 0.780 | 0.398 | 0 | 0.06993 | 26 |
+| Zm0p6/L48/m2m1p88_s6670_ordered | R rtx_6000_pro | therm | 221000 | 0 | 0.800 / 0.784 | 0.395 | 0 | 0.07134 | 22 |
 
 ### `ulineJ` (4/4 complete)
 
@@ -595,10 +595,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-- auto-resubmit ulineC/Zm0p6/L48/m2m1p872_s5660_disordered: exit=75 then failed self-sbatch (transient); ulineC: submit   cvu_ulineC_Zm0p6_L48_m2m1p872_s5660  gpu=l40s
-
-## 2026-12-09 01:24 UTC
-- auto-resubmit ulineC/Zm0p8/L40/m2m2p202_s5610_disordered: exit=75 then failed self-sbatch (transient); ulineC: submit   cvu_ulineC_Zm0p8_L40_m2m2p202_s5610  gpu=l40s
 
 ## 2026-12-09 01:24 UTC
 - auto-resubmit bline3/Zm1p1716/L40/m2m2p315_s2380: exit=75 then failed self-sbatch (transient); bline3: submit   cvu_bline3_Zm1p1716_L40_m2m2p315_s2380  gpu=l40s
@@ -654,4 +650,8 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## 2026-12-10 06:10 UTC
 - dedupe cvu_b15_Zm1p5_L32_m2m2p23_s1972: stale requeued job 2524874 pending while 2545230 runs; cancelled 2524874
+
+- 2026-12-10 07:34 UTC: moved 3 pending scavenger jobs (2546965, 2549325, 2549700; Resources/Priority on rtx_6000_pro) to l40s, which had 9 idle cards.
+## 2026-12-10 07:43 UTC
+- dedupe cvu_ulineC_Zm0p8_L48_m2m2p204_s5630: stale requeued job 2545841 pending next to newer 2550391 (none running); cancelled 2545841
 
