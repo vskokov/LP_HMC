@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-10 20:12 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-10 21:02 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -47,7 +47,7 @@ Generated 2026-12-10 20:12 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, h100 3, l40s 2
+Running GPUs: N/A 1, h100 2, rtx_6000_pro 3
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -120,9 +120,9 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L30/m2m2p28_s2330 | complete | collect | 771000 | 4000 | 0.798 / 0.714 | 0.386 | 0 | 0.1043 | 18 |
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
-| Zm1p1716/L40/m2m2p285_s2360 | R h100 | therm | 658000 | 0 | 0.800 / 0.782 | 0.405 | 0 | 0.08372 | 44 |
-| Zm1p1716/L40/m2m2p3_s2370 | R h100 | therm | 582000 | 0 | 0.800 / 0.788 | 0.405 | 0 | 0.08372 | 36 |
-| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 657000 | 0 | 0.800 / 0.783 | 0.404 | 0 | 0.08206 | 44 |
+| Zm1p1716/L40/m2m2p285_s2360 | R h100 | therm | 669000 | 0 | 0.800 / 0.785 | 0.405 | 0 | 0.08372 | 44 |
+| Zm1p1716/L40/m2m2p3_s2370 | R h100 | therm | 592000 | 0 | 0.800 / 0.785 | 0.405 | 0 | 0.08372 | 36 |
+| Zm1p1716/L40/m2m2p315_s2380 | R rtx_6000_pro | therm | 666000 | 0 | 0.801 / 0.782 | 0.404 | 0 | 0.08372 | 45 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -305,10 +305,10 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm0p8/L40/m2m2p194_s6600_ordered | complete | collect | 216000 | 8000 | 0.800 / 0.703 | 0.393 | 0 | 0.08044 | 11 |
 | Zm0p8/L40/m2m2p202_s5610_disordered | complete | collect | 216000 | 8000 | 0.799 / 0.708 | 0.388 | 0 | 0.08044 | 10 |
 | Zm0p8/L40/m2m2p202_s6610_ordered | complete | collect | 216000 | 8000 | 0.797 / 0.700 | 0.388 | 0 | 0.08206 | 10 |
-| Zm0p8/L48/m2m2p196_s5620_disordered | R l40s | therm | 245000 | 0 | 0.800 / 0.784 | 0.396 | 0 | 0.06993 | 25 |
+| Zm0p8/L48/m2m2p196_s5620_disordered | R rtx_6000_pro | collect | 252000 | 1000 | 0.798 / 0.701 | 0.370 | 0 | 0.07134 | 26 |
 | Zm0p8/L48/m2m2p196_s6620_ordered | complete | collect | 266000 | 8000 | 0.801 / 0.714 | 0.390 | 0 | 0.06993 | 28 |
 | Zm0p8/L48/m2m2p204_s5630_disordered | complete | collect | 266000 | 8000 | 0.802 / 0.708 | 0.385 | 0 | 0.06993 | 28 |
-| Zm0p8/L48/m2m2p204_s6630_ordered | R h100 | therm | 220000 | 0 | 0.800 / 0.785 | 0.395 | 0 | 0.06993 | 24 |
+| Zm0p8/L48/m2m2p204_s6630_ordered | R rtx_6000_pro | therm | 228000 | 0 | 0.800 / 0.780 | 0.395 | 0 | 0.06993 | 25 |
 | Zm0p6/L40/m2m1p87_s5640_disordered | complete | collect | 216000 | 8000 | 0.801 / 0.702 | 0.397 | 0 | 0.08044 | 11 |
 | Zm0p6/L40/m2m1p87_s6640_ordered | complete | collect | 216000 | 8000 | 0.798 / 0.694 | 0.392 | 0 | 0.08206 | 11 |
 | Zm0p6/L40/m2m1p878_s5650_disordered | complete | collect | 216000 | 8000 | 0.800 / 0.719 | 0.390 | 0 | 0.08044 | 10 |
@@ -595,9 +595,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-- dedupe cvu_ulineC_Zm0p8_L48_m2m2p204_s5630: stale requeued job 2545841 pending next to newer 2550391 (none running); cancelled 2545841
-
-## 2026-12-10 08:33 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineC/Zm0p6/L48/m2m1p872_s5660_disordered
 
 - 2026-12-10 08:34 UTC: COMPLETE ulineC/Zm0p6/L48/m2m1p872_s5660_disordered — 266000 sweeps, HMC 0.800/0.711, min swap 0.389 (med 0.462), 30 continuations; sacct: 31 jobs, 2026-12-07 11:58 → 2026-12-10 03:33 (~63.6 h wall), 46.5 GPU-h. Zm0p6/L48 set 1/4; Zm0p6/L40 still 3/4 (−1.878 ord pending).
@@ -655,3 +652,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 - 2026-12-10 19:25 UTC: COMPLETE ulineC/Zm0p8/L48/m2m2p204_s5630_disordered — 266000 sweeps, HMC 0.802/0.708, min swap 0.385 (med 0.462), 28 continuations; sacct -D: 31 runs, 2026-12-07 11:27 → 2026-12-10 14:19, 45.6 GPU-h. Its last job 2582673 wrote complete.json at 14:19 and was then preempted+requeued by Slurm; cancelled the requeue (pending, row already complete; no files touched). Zm0p8/L48 set 2/4. ulineC 22/32.
 - Correction: GPU-h figures in today's completion entries used sacct -X without -D and missed preempted-and-requeued runs of the same job id. Corrected (sacct -D -X): Zm0p6/L48 −1.872 dis 46.7 (32 runs); Zm0p6/L40 −1.878 ord 17.1 (unchanged); b15 L32 −2.23 79.4 (56 runs); Zm0p6/L48 −1.88 ord 39.3 (27); Zm0p6/L48 −1.88 dis 47.0 (32); Zm0p6/L48 −1.872 ord 44.3 (30); Zm0p8/L48 −2.196 ord 43.3 (30). Start/end times unchanged.
+## 2026-12-10 20:24 UTC
+- dedupe cvu_ulineC_Zm0p8_L48_m2m2p196_s5620: stale requeued job 2584021 pending while 2596338 runs; cancelled 2584021
+
