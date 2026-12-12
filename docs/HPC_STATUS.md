@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-12 17:17 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-12 18:07 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -38,6 +38,7 @@ Generated 2026-12-12 17:17 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `ulamL` | 12/12 | 0 | 0 |
 | `uline` | 48/48 | 0 | 0 |
 | `uline48` | 0/16 | 0 | 16 |
+| `uline64` | 0/2 | 2 | 0 |
 | `ulineC` | 24/32 | 0 | 8 |
 | `ulineJ` | 4/4 | 0 | 0 |
 | `ulineM` | 12/12 | 0 | 0 |
@@ -47,7 +48,7 @@ Generated 2026-12-12 17:17 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1
+Running GPUs: N/A 1, l40s 2, rtx_6000_pro 2
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -120,9 +121,9 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L30/m2m2p28_s2330 | complete | collect | 771000 | 4000 | 0.798 / 0.714 | 0.386 | 0 | 0.1043 | 18 |
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
-| Zm1p1716/L40/m2m2p285_s2360 | PD h200 | therm | 837469 | 0 | 0.799 / 0.757 | 0.405 | 0 | 0.08372 | 57 |
-| Zm1p1716/L40/m2m2p3_s2370 | PD h200 | therm | 692353 | 0 | 0.801 / 0.759 | 0.405 | 0 | 0.08372 | 43 |
-| Zm1p1716/L40/m2m2p315_s2380 | PD h200 | therm | 758619 | 0 | 0.800 / 0.771 | 0.404 | 0 | 0.08372 | 51 |
+| Zm1p1716/L40/m2m2p285_s2360 | R l40s | therm | 843000 | 0 | 0.800 / 0.781 | 0.405 | 0 | 0.08372 | 57 |
+| Zm1p1716/L40/m2m2p3_s2370 | R rtx_6000_pro | therm | 700000 | 0 | 0.800 / 0.783 | 0.405 | 0 | 0.08372 | 43 |
+| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 764000 | 0 | 0.800 / 0.782 | 0.404 | 0 | 0.08372 | 51 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -280,6 +281,13 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm0p9/L48/m2m2p382_s3248_ordered | IDLE | therm | 12774 | 0 | 0.800 / 0.780 | 0.380 | 0 | 0.013 | 1 |
 | Zm0p9/L48/m2m2p39_s2258_disordered | IDLE | therm | 12554 | 0 | 0.800 / 0.765 | 0.383 | 0 | 0.013 | 1 |
 | Zm0p9/L48/m2m2p39_s3258_ordered | IDLE | therm | 17062 | 0 | 0.803 / 0.629 | 0.377 | 0 | 0.013 | 2 |
+
+### `uline64` (0/2 complete)
+
+| run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
+|---|---|---|---|---|---|---|---|---|---|
+| Zm0p6/L64/m2m1p874_s6400_disordered | R rtx_6000_pro | not started | | | | | | | 0 |
+| Zm0p6/L64/m2m1p874_s7400_ordered | PD rtx_6000_pro | not started | | | | | | | 0 |
 
 ### `ulineC` (24/32 complete)
 
@@ -595,11 +603,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-- dedupe cvu_ulineC_Zm0p8_L48_m2m2p204_s5630: stale requeued job 2550391 pending while 2558955 runs; cancelled 2550391
-
-## 2026-12-10 10:59 UTC
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineC/Zm0p6/L40/m2m1p878_s6650_ordered
-
 - 2026-12-10 11:13 UTC: COMPLETE ulineC/Zm0p6/L40/m2m1p878_s6650_ordered — 216000 sweeps, HMC 0.800/0.713, min swap 0.386 (med 0.468), 11 continuations; sacct: 12 jobs, 2026-12-07 11:37 → 2026-12-10 05:51, 17.1 GPU-h. ulineC Zm0p6/L40 set now 4/4 — sync submitted. ulineC 17/32.
 - 2026-12-10 11:43 UTC: sync 2560954 (ulineC Zm0p6/L40 set) COMPLETED 06:14 EST.
 ## 2026-12-10 12:10 UTC
@@ -655,3 +658,8 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineC/Zm0p8/L48/m2m2p204_s6630_ordered
 
 - 2026-12-12 16:00 UTC: Slurm controller timeouts 10:53–10:59 EST. The keeper's resubmit reported failure on tries 1–4 and succeeded on try 5, but some of the 'failed' sbatch calls had in fact gone through: 3 keeper jobs existed (2742266 running on c050n03; 2742300 and 2742303 pending). Cancelled the two pending duplicates. The bline3 chains have one job each.
+## 2026-12-12 17:58 UTC
+- pull: merged origin/phase-diagram-paper (24 commits; r26, r27) into hazel-ops as 65881f6, pushed.
+- r26 applied: refresh --stage bline3 with hazel_scavenger.json; the 3 job.sh files now exit if a NEWER job of the chain is running (stale-requeue guard) and are written atomically. Physics env lines unchanged. dedupe.sh stays as a second line of defence. (ulineC/b15 have no incomplete Hazel rows, so they were not refreshed.)
+- r27 applied: prepare --stage uline64 (once; 2 rows Z −0.6, L64, m² −1.874, disordered s6400 and ordered s7400; M2 CV, FA 1,-1,0.5, 976 windows, warm-up 350k, cap 600k, min_rt 0, 8000 samples). manifest.orig.csv copied. Submitted with hazel_scavenger.json (jobs 2745988, 2745989, gpu=h200). Added uline64 to auto_resubmit.sh, heartbeat.sh (status) and priority.sh (Nice 150, after bline3 at 100). qlro10/ulineR/bline11 (NCSHARE) and trip3 (LOCAL) are not prepared on Hazel.
+
