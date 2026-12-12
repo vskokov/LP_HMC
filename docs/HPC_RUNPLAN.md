@@ -43,6 +43,7 @@ Submit ACTIVE stages in the order listed. When the queue is congested, earlier r
 | 5n | `ulineM` | **ACTIVE (new, r18), first priority** | 12 | order of the symmetric→uniform line at the meeting point of the three phases (critical endpoint vs triple point) | M² CV, **Fourier-accelerated HMC** (`CVU_FA=1,-1,0.5`, ε 0.12, n_lf 13; adapts as usual). Z = −1.075: L32 (m² −2.77, −2.79), L40 (−2.775, −2.795); Z = −1.05: L40 (−2.700, −2.710); disordered/ordered starts. Fixed warm-up 300k (L32) / 200k (L40) sweeps, `min_rt` 0, cap +200k; 8000 samples. Submit on `short_gpu` until the r19 scavenger re-test passes, then the scavenger config. |
 | — | `qlro10` | **NCSHARE (r27)** | 4 | — | Z = −1.1 lamellar QLRO series at period 10. Never submit on Hazel. |
 | — | `ulineR` | **NCSHARE (r27)** | 10 | — | independent barrier repeats. Never submit on Hazel. |
+| — | `bline11` | **NCSHARE (r27)** | 4 | — | Z = −1.1 symmetric→lamellar barrier, L20/L30. Never submit on Hazel (an L40 row may be added here later). |
 | — | `trip3` | **LOCAL (r27)** | 45 | — | junction grid. Never submit on Hazel. |
 | — | `uline40` | **DROPPED (r17)** | 4 | — | Never prepared; replaced by `ulineJ`. Do not prepare or submit. |
 | 5m | `b15` | **ACTIVE (new, r16)** | 5 | symmetric→lamellar barrier vs L at Z = −1.5 | Band CV k̂² ∈ [0.45, 0.85]; L20 (m² −2.17, −2.23), L28 (−2.20), L32 (−2.19, −2.23); caps as `bline`. Same submission rule as `uline40`. Priority after `bline2`. |

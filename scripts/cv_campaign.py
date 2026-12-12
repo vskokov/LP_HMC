@@ -1075,6 +1075,24 @@ def stage_rows(stage: str) -> list[dict]:
             r.update({"CVU_BAND_LO": 0.36, "CVU_BAND_HI": 0.62})
             rows.append(r)
         return rows
+    if stage == "bline11":
+        # NCSHARE (user, 2026-12-12): symmetric->lamellar barrier vs L at Z = -1.1, right at the
+        # junction, to contrast with the flat symmetric->uniform barriers of Fig. 6.  Protocol and
+        # band exactly as bline3 (Z8): band CV k2 in [0.36, 0.62], start shell 0.382, boxes that
+        # hold period-10 lamellae (L20 n=2, L30 n=3), FA-HMC, transport gate min_rt 0.3.  Masses:
+        # the L=48 coexistence bracket moves from (-2.38, -2.30) at Z8 to (-2.45, -2.40) at -1.1,
+        # and m_eq(Z8) = -2.301 (L20), -2.291 (L28), so m_eq(-1.1) ~ -2.42 +- 0.03.  L40 follows
+        # (Hazel) once L20/L30 fix m_eq.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        pts = ((20, -2.39), (20, -2.44), (30, -2.40), (30, -2.43))
+        caps = {20: 600000, 30: 1100000}
+        rows = []
+        for i, (L, m2) in enumerate(pts):
+            r = umbrella_row(stage, -1.1, 0.382, L, m2, 11000 + 10 * i + L, smax=0.5,
+                             max_therm=caps[L], kind="band", fa=FA)
+            r.update({"CVU_BAND_LO": 0.36, "CVU_BAND_HI": 0.62})
+            rows.append(r)
+        return rows
     if stage == "uline48":
         # Run plan r13 (user-approved 2026-11-28): G1 at larger L.  At L <= 32 the equal-weight
         # barrier stops shrinking for Z <= -0.9 (3.6-4.1 kT) with the ordered peak fixed at
@@ -1132,7 +1150,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC", "ulineS", "uline36", "uline07", "uline07L", "qlro10", "ulineR", "trip3", "uline64")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC", "ulineS", "uline36", "uline07", "uline07L", "qlro10", "ulineR", "trip3", "uline64", "bline11")
 
 
 def manifest(stage: str) -> Path:
