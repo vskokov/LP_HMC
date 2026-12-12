@@ -411,6 +411,32 @@ def equal_height(ev: dict) -> dict | None:
     return best
 
 
+def equal_weight_hist(m: np.ndarray, centers: np.ndarray, H: np.ndarray) -> dict | None:
+    """Equal-height point as in Fig. 6 (scripts/fig_barriers.equal_weight): the mass where
+    min F(|M| < 0.2) = min F(|M| > 0.5); barrier = max F between the two minima, measured
+    from the higher one.  Also returns the ordered-peak position M1 and the position Mb of
+    the barrier maximum (the basin separator)."""
+    c = np.abs(centers)
+    a, b = c < 0.2, c > 0.5
+    best = None
+    for i in range(len(m)):
+        if H[i].sum() <= 0:
+            continue
+        with np.errstate(divide="ignore"):
+            F = -np.log(H[i] / H[i].sum())
+        fa, fb = np.min(np.where(a, F, np.inf)), np.min(np.where(b, F, np.inf))
+        if not (np.isfinite(fa) and np.isfinite(fb)):
+            continue
+        if best is None or abs(fa - fb) < abs(best["dF"]):
+            ia, ib = np.argmin(np.where(a, F, np.inf)), np.argmin(np.where(b, F, np.inf))
+            lo, hi = min(ia, ib), max(ia, ib)
+            seg = np.where(np.isfinite(F[lo:hi + 1]), F[lo:hi + 1], -np.inf)
+            j = lo + int(np.argmax(seg))
+            best = {"m_eq": float(m[i]), "dF": float(fa - fb), "barrier": float(F[j] - max(fa, fb)),
+                    "M1": float(c[ib]), "M0": float(c[ia]), "Mb": float(c[j]), "i": i}
+    return best
+
+
 def latent_jump(ens: Ensemble, state: dict, m: float, Mmin: float) -> float:
     """Difference of <Q>/V between the broken (|M|>Mmin) and symmetric basins at m."""
     M, Q = state["M"], state["Q"]
@@ -497,6 +523,11 @@ def analyze_dir(run_dir: Path, bootstrap: int, block: int, nbins: int, ngrid: in
             ens_all, st_all = ens, st
             np.savez_compressed(out_dir / "hist_all.npz", m=m_grid, centers=ev["hist_centers"],
                                 hist=ev["hist"], kind=ev["kind"])
+            ew = equal_weight_hist(m_grid, ev["hist_centers"], ev["hist"])
+            if ew is not None:
+                ew["latent_q"] = latent_jump(ens, st, ew["m_eq"], max(ew["Mb"], 0.2))
+                ew.pop("i")
+                summ["equal_weight"] = ew
             # Joint P(|M|, Q/V) at chi_max and (if present) the equal-height point.
             for tag, mm in (("chi_max", summ.get("m_chi_max")),
                             ("equal_height", summ.get("equal_height", {}).get("m_eq"))):
@@ -511,6 +542,7 @@ def analyze_dir(run_dir: Path, bootstrap: int, block: int, nbins: int, ngrid: in
     boots = []
     if bootstrap > 0 and "all" in groups and groups["all"]:
         rng = np.random.default_rng(seed + 17)
+        boot_hist = []
         ens = ens_all
         ens.free_init = st_all["wham_free"]
         ens.f_init = st_all["f"]
@@ -522,8 +554,14 @@ def analyze_dir(run_dir: Path, bootstrap: int, block: int, nbins: int, ngrid: in
                 t = np.concatenate([np.arange(s, s + block) for s in starts])[: fd.spw]
                 times.append(np.sort(t))
             st_b = ens.build(times)
-            ev_b = ens.evaluate(st_b, m_grid, nbins)
+            ev_b = ens.evaluate(st_b, m_grid, nbins, keep_hist=True)
             sb = summarize(ens, st_b, ev_b, ess_min)
+            ew = equal_weight_hist(m_grid, ev_b["hist_centers"], ev_b["hist"])
+            if ew is not None:
+                ew["latent_q"] = latent_jump(ens, st_b, ew["m_eq"], max(ew["Mb"], 0.2))
+                ew.pop("i")
+                sb["equal_weight"] = ew
+            boot_hist.append(ev_b["hist"].astype(np.float32))
             boots.append({"summary": sb, "U4": ev_b["U4"].tolist(), "chi": ev_b["chi"].tolist(),
                           "cq": ev_b["cq"].tolist()})
         result["bootstrap"] = {"draws": bootstrap, "block": block}
@@ -539,6 +577,13 @@ def analyze_dir(run_dir: Path, bootstrap: int, block: int, nbins: int, ngrid: in
             vals = [e[k] for e in eqs if np.isfinite(e.get(k, np.nan))]
             if len(vals) > 1:
                 errs[f"eq_{k}"] = float(np.std(vals, ddof=1))
+        ews = [bb["summary"]["equal_weight"] for bb in boots if "equal_weight" in bb["summary"]]
+        for k in ("m_eq", "barrier", "M1", "Mb", "latent_q"):
+            vals = [e[k] for e in ews if np.isfinite(e.get(k, np.nan))]
+            if len(vals) > 1:
+                errs[f"ew_{k}"] = float(np.std(vals, ddof=1))
+        result["boot_equal_weight"] = ews
+        np.savez_compressed(out_dir / "hist_boot.npz", m=m_grid, hist=np.array(boot_hist))
         result["errors"] = errs
         for k in ("U4", "chi", "cq"):
             arr = np.array([bb[k] for bb in boots])

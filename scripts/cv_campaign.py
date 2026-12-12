@@ -62,7 +62,7 @@ BASE = Path(os.environ.get("LP_HMC_RUNS", ROOT / "runs")) / "cv_umbrella"
 SCRIPT = ROOT / "scripts" / "cv_umbrella.jl"
 SK_SCRIPT = ROOT / "scripts" / "sk_symmetric.jl"
 SCRIPT_OF = {"zeff": SK_SCRIPT, "zeff2": SK_SCRIPT, "ulam": SK_SCRIPT, "ulam2": SK_SCRIPT, "zeff3": SK_SCRIPT, "zeff4": SK_SCRIPT,
-             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "junc3": SK_SCRIPT, "junc4": SK_SCRIPT, "junc5": SK_SCRIPT, "junc6": SK_SCRIPT, "trip": SK_SCRIPT, "snap": SK_SCRIPT, "trip2": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT, "qlro": SK_SCRIPT, "qlro0": SK_SCRIPT,
+             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "junc3": SK_SCRIPT, "junc4": SK_SCRIPT, "junc5": SK_SCRIPT, "junc6": SK_SCRIPT, "trip": SK_SCRIPT, "snap": SK_SCRIPT, "trip2": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT, "qlro": SK_SCRIPT, "qlro0": SK_SCRIPT, "qlro10": SK_SCRIPT, "trip3": SK_SCRIPT,
              "zeffL": SK_SCRIPT, "ulamL": SK_SCRIPT}          # stages not driven by cv_umbrella.jl
 Z_P8 = -8 * math.sin(math.pi / 8) ** 2           # -1.171573
 Q_P8 = 4 * math.sin(math.pi / 8) ** 2            # 0.585786
@@ -191,6 +191,42 @@ def stage_rows(stage: str) -> list[dict]:
                            reps=8 if L <= 66 else 4, init=("lamellar", n), fa=FA)
                 r["SK_GCORR"] = 1
                 r["SK_SPEC"] = 4
+                rows.append(r)
+        return rows
+    if stage == "qlro10":
+        # NCSHARE (user, 2026-12-12): Z=-1.1 zero-strain QLRO series redone at period 10.  In qlro0
+        # the larger Z=-1.1 boxes (n = L/11) switched layer number during the run, so the series
+        # did not hold one period.  Here L = 50..110, n = L/10 (k-hat^2 at the band centre, as at
+        # Z8).  Same point (m2 = -2.48), sampler and recording (SK_GCORR, SK_SPEC = 4) as qlro0.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        rows, seed = [], 9800
+        for L in (50, 70, 90, 110):
+            seed += 1
+            r = sk_row(stage, -1.1, L, -2.48, seed, samples=4000, skip=25, therm=20000,
+                       reps=8 if L <= 66 else 4, init=("lamellar", L // 10), fa=FA)
+            r["SK_GCORR"] = 1
+            r["SK_SPEC"] = 4
+            rows.append(r)
+        return rows
+    if stage == "ulineR":
+        # NCSHARE (user, 2026-12-12): statistical errors of the symmetric->uniform barriers.  An
+        # independent repeat (new seeds, ordered + disordered start) at the measured equal-height
+        # mass of the largest sizes next to the meeting point, where the L-dependence carries the
+        # CEP argument: Z=-1.075 L32/40/48 (m_eq -2.7597/-2.7612/-2.7612; tests the L32->40
+        # uptick 5.73->5.90) and Z=-1.05 L40/48 (-2.7031/-2.7042).  Profile as ulineC.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        therm = {32: 300000, 40: 200000, 48: 250000}
+        pts = ((-1.075, 32, -2.760), (-1.075, 40, -2.761), (-1.075, 48, -2.761),
+               (-1.05, 40, -2.703), (-1.05, 48, -2.704))
+        rows = []
+        for i, (Z, L, m2) in enumerate(pts):
+            for init in ("disordered", "ordered"):
+                seed = 7900 + 20 * i + 1000 * (init == "ordered")
+                r = umbrella_row(stage, Z, 0.0, L, m2, seed, smax=0.55, min_rt=0.0,
+                                 max_therm=therm[L] + 200000, samples=8000, kind="M2",
+                                 init=init, therm=therm[L], fa=FA)
+                r.pop("CVU_SHELL_Q")
+                r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
                 rows.append(r)
         return rows
     if stage == "lro3":
@@ -423,6 +459,95 @@ def stage_rows(stage: str) -> list[dict]:
                     r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
                     rows.append(r)
         return rows
+    if stage == "uline64":
+        # HAZEL (user, 2026-12-12): third large size at Z=-0.6, where the barrier is gone at L48
+        # (0.08 at L40, none at L48): Ising regime directly (Binder crossing with L32-48, ordered-
+        # peak drift L^-beta/nu).  m_eq(L) = -1.8702, -1.8726, -1.8736 at L32/40/48 (chi_max
+        # -1.8723, -1.8733, -1.8734), so m2 = -1.874 at L64.  Profile as ulineC; warm-up 350k.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        rows = []
+        for init in ("disordered", "ordered"):
+            seed = 6400 + 1000 * (init == "ordered")
+            r = umbrella_row(stage, -0.6, 0.0, 64, -1.874, seed, smax=0.55, min_rt=0.0,
+                             max_therm=600000, samples=8000, kind="M2", init=init, therm=350000, fa=FA)
+            r.pop("CVU_SHELL_Q")
+            r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
+            rows.append(r)
+        return rows
+    if stage == "uline07L":
+        # NCSHARE (user, 2026-12-09): Z=-0.7 barrier curve of Fig. 6a to the common L=48.  No Z=-0.7
+        # data yet (local uline07 L12-24 queued behind uline36), so m_eq(L) = quadratic interpolation
+        # in Z of m_eq at Z=-0.6/-0.75/-0.8 (L24: -2.0167), plus the L24->L32/40/48 drift seen at
+        # Z=-0.6/-0.8/-0.95 (-0.007, -0.002, -0.0015).  Two masses 0.008 apart at L40/48 cover the
+        # interpolation uncertainty (quadratic vs linear differ by 0.007).  Profile as ulineC.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        therm = {32: 300000, 40: 200000, 48: 250000}
+        pts = ((32, (-2.024,)), (40, (-2.022, -2.030)), (48, (-2.024, -2.032)))
+        rows = []
+        for i, (L, ms) in enumerate(pts):
+            for k, m2 in enumerate(ms):
+                for init in ("disordered", "ordered"):
+                    seed = 7700 + 20 * i + 10 * k + 1000 * (init == "ordered")
+                    r = umbrella_row(stage, -0.7, 0.0, L, m2, seed, smax=0.55, min_rt=0.0,
+                                     max_therm=therm[L] + 200000, samples=8000, kind="M2",
+                                     init=init, therm=therm[L], fa=FA)
+                    r.pop("CVU_SHELL_Q")
+                    r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
+                    rows.append(r)
+        return rows
+    if stage == "ulineS":
+        # LOCAL (user, 2026-12-07): the Z=-1.05/-1.075 barrier curves of Fig. 6 start at L=24;
+        # add L=12/16/20 as for Z<=-1.0.  At Z=-1.0 m_eq(L<=20) stays within 0.007 of m_eq(24),
+        # so one mass per point near m_eq(24) (-2.6995, -2.7597); small boxes reweight widely.
+        # Profile as uline28 (M^2 CV, FA-HMC, fixed warm-up), ordered/disordered starts.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        therm = {12: 50000, 16: 75000, 20: 100000}
+        rows = []
+        for iz, (Z, m2) in enumerate(((-1.075, -2.755), (-1.05, -2.695))):
+            for L in (12, 16, 20):
+                for init in ("disordered", "ordered"):
+                    seed = 4300 + 100 * iz + L + 1000 * (init == "ordered")
+                    r = umbrella_row(stage, Z, 0.0, L, m2, seed, smax=0.55, min_rt=0.0,
+                                     max_therm=therm[L] + 100000, samples=8000, kind="M2",
+                                     init=init, therm=therm[L], fa=FA)
+                    r.pop("CVU_SHELL_Q")
+                    r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
+                    rows.append(r)
+        return rows
+    if stage == "uline07":
+        # LOCAL: Z=-0.7 symmetric->uniform barrier, small L (Fig. 6a, between Z=-0.6 and -0.8).
+        # Mass = quadratic interpolation of the equal-height masses at Z=-0.6/-0.75/-0.8, same L.
+        # Settings as ulineS.  L>=32 follow once these fix m2_eq(L) at Z=-0.7.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        therm = {12: 50000, 16: 75000, 20: 100000, 24: 125000}
+        m2s = {12: -1.970, 16: -1.994, 20: -2.010, 24: -2.017}
+        rows = []
+        for L in (12, 16, 20, 24):
+            for init in ("disordered", "ordered"):
+                seed = 4700 + L + 1000 * (init == "ordered")
+                r = umbrella_row(stage, -0.7, 0.0, L, m2s[L], seed, smax=0.55, min_rt=0.0,
+                                 max_therm=therm[L] + 100000, samples=8000, kind="M2",
+                                 init=init, therm=therm[L], fa=FA)
+                r.pop("CVU_SHELL_Q")
+                r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
+                rows.append(r)
+        return rows
+    if stage == "uline36":
+        # LOCAL: L=36 for the symmetric->uniform barrier next to the meeting point, between the
+        # bracketed L32/L40 points (Z=-1.075: 5.73 -> 5.90; Z=-1.05: 5.47 -> 5.01).  One mass per Z
+        # at the L32/L40 equal-height mass, both starts; same settings as uline28.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        rows = []
+        for Z, m2, s0 in ((-1.075, -2.760, 4400), (-1.05, -2.702, 4500)):
+            for init in ("disordered", "ordered"):
+                seed = s0 + 36 + 1000 * (init == "ordered")
+                r = umbrella_row(stage, Z, 0.0, 36, m2, seed, smax=0.55, min_rt=0.0,
+                                 max_therm=500000, samples=8000, kind="M2", init=init,
+                                 therm=300000, fa=FA)
+                r.pop("CVU_SHELL_Q")
+                r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
+                rows.append(r)
+        return rows
     if stage == "uline28":
         # LOCAL: intermediate size L=28 for the symmetric->uniform barrier next to the meeting
         # point (L24 local/Hazel, L32/L40 Hazel ulineM/uline_ext).  FA-HMC, fixed warm-up.
@@ -632,6 +757,24 @@ def stage_rows(stage: str) -> list[dict]:
                 seed += 1
                 rows.append(sk_row(stage, Z, 48, m2, seed, samples=4000, skip=25, therm=2000,
                                    init=("slab", n), fa=FA))
+        return rows
+    if stage == "trip3":
+        # LOCAL (user, 2026-12-12): denser grid where the symmetric, lamellar and uniform phases
+        # meet (Fig. 11b): between Z = -1.09 (lam -2.82 / uni -2.86) and -1.08 (sym -2.76 / uni
+        # -2.80), and the symmetric strip at Z = -1.075 .. -1.0625.  Every point gets all three
+        # two-phase starts (symslab, unisym, slab) so each pair of phases is tested directly.
+        # L=48, FA-HMC, protocol as trip/trip2.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        grid = {-1.09: (-2.74, -2.80, -2.84), -1.085: (-2.74, -2.77, -2.80, -2.83),
+                -1.08: (-2.72, -2.78), -1.075: (-2.72, -2.78), -1.0625: (-2.66, -2.70, -2.74, -2.78)}
+        rows, seed = [], 12000
+        for Z, ms in grid.items():
+            n = 6 if Z <= -1.07 else 5
+            for m2 in ms:
+                for init in ("symslab", "unisym", "slab"):
+                    seed += 1
+                    rows.append(sk_row(stage, Z, 48, m2, seed, samples=4000, skip=25, therm=2000,
+                                       init=(init, n), fa=FA))
         return rows
     if stage == "trip2":
         # LOCAL: refine the triple point (~(-1.085,-2.77)) and the pocket tip (~Z=-1.02), with
@@ -932,6 +1075,24 @@ def stage_rows(stage: str) -> list[dict]:
             r.update({"CVU_BAND_LO": 0.36, "CVU_BAND_HI": 0.62})
             rows.append(r)
         return rows
+    if stage == "bline11":
+        # NCSHARE (user, 2026-12-12): symmetric->lamellar barrier vs L at Z = -1.1, right at the
+        # junction, to contrast with the flat symmetric->uniform barriers of Fig. 6.  Protocol and
+        # band exactly as bline3 (Z8): band CV k2 in [0.36, 0.62], start shell 0.382, boxes that
+        # hold period-10 lamellae (L20 n=2, L30 n=3), FA-HMC, transport gate min_rt 0.3.  Masses:
+        # the L=48 coexistence bracket moves from (-2.38, -2.30) at Z8 to (-2.45, -2.40) at -1.1,
+        # and m_eq(Z8) = -2.301 (L20), -2.291 (L28), so m_eq(-1.1) ~ -2.42 +- 0.03.  L40 follows
+        # (Hazel) once L20/L30 fix m_eq.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        pts = ((20, -2.39), (20, -2.44), (30, -2.40), (30, -2.43))
+        caps = {20: 600000, 30: 1100000}
+        rows = []
+        for i, (L, m2) in enumerate(pts):
+            r = umbrella_row(stage, -1.1, 0.382, L, m2, 11000 + 10 * i + L, smax=0.5,
+                             max_therm=caps[L], kind="band", fa=FA)
+            r.update({"CVU_BAND_LO": 0.36, "CVU_BAND_HI": 0.62})
+            rows.append(r)
+        return rows
     if stage == "uline48":
         # Run plan r13 (user-approved 2026-11-28): G1 at larger L.  At L <= 32 the equal-weight
         # barrier stops shrinking for Z <= -0.9 (3.6-4.1 kT) with the ordered peak fixed at
@@ -989,7 +1150,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC", "ulineS", "uline36", "uline07", "uline07L", "qlro10", "ulineR", "trip3", "uline64", "bline11")
 
 
 def manifest(stage: str) -> Path:

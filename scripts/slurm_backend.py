@@ -196,6 +196,12 @@ def job_script(*, label: str, env: dict, command: list[str], workdir: Path,
         # A continuation can start while its parent is still finishing (epilog): wait up to
         # 6 min for an older running job of the chain to leave before calling it a duplicate.
         'older_running() { others | awk -v me="${SLURM_JOB_ID:-0}" \'$2 == "R" && $1 + 0 < me + 0 {f=1} END {exit !f}\'; }',
+        # A preempted job that was near its time limit both resubmits the chain (job.sh treats
+        # the SIGTERM as the limit) and is requeued by Slurm under its OLD id.  When that stale
+        # requeue starts, a NEWER job of the chain is already running: the stale one exits.
+        # (Hazel 2026-12-08: bline3 L40 ran twice on one checkpoint for 2 min.)
+        'newer_running() { others | awk -v me="${SLURM_JOB_ID:-0}" \'$2 == "R" && $1 + 0 > me + 0 {f=1} END {exit !f}\'; }',
+        'if newer_running; then echo "a newer job of this chain is running (stale requeue); exiting"; exit 0; fi',
         'for _w in $(seq 1 ${CHAIN_WAIT_STEPS:-36}); do older_running || break; sleep ${CHAIN_WAIT_SLEEP:-10}; done',
         'if older_running; then echo "an older job of this chain is still running after the wait; exiting"; exit 0; fi',
         # Preemption (scavenger) and scancel send SIGTERM; Slurm requeues a preempted job itself,
@@ -245,9 +251,13 @@ def write_job_script(row: dict, *, env_of, command, workdir_of, done_of, label, 
     script = wd / "slurm" / "job.sh"
     env = dict(env_of(row))
     env["CVU_RUNTIME"] = str(int(cfg["runtime_minutes"]) * 60)
-    script.write_text(job_script(label=label(row), env=env, command=command, workdir=wd,
-                                 done_marker=done_of(row), cfg=cfg))
-    script.chmod(0o755)
+    # Atomic replace (new inode): a RUNNING job's bash reads job.sh by byte offset, so an
+    # in-place rewrite (refresh) would make it resume at a shifted position after its step.
+    tmp = script.with_name(script.name + ".new")
+    tmp.write_text(job_script(label=label(row), env=env, command=command, workdir=wd,
+                              done_marker=done_of(row), cfg=cfg))
+    tmp.chmod(0o755)
+    os.replace(tmp, script)
     return script
 
 

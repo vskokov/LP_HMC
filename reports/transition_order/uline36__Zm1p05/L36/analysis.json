@@ -1,0 +1,84 @@
+{
+  "run_dir": "runs/uline36/Zm1p05/L36",
+  "L": 36,
+  "Z": -1.0499999523162842,
+  "masses": [
+    -2.702
+  ],
+  "files": [
+    "/home/vskokov/Binder/LP_HMC/runs/_analysis_cache/uline36/Zm1p05/L36/statistics/m2m2p702_s4536_disordered.npz",
+    "/home/vskokov/Binder/LP_HMC/runs/_analysis_cache/uline36/Zm1p05/L36/statistics/m2m2p702_s5536_ordered.npz"
+  ],
+  "groups": {
+    "all": {
+      "n_grid_good": 241,
+      "U4_min": -0.4961032796320861,
+      "m_U4_min": -2.7005,
+      "chi_max": 3465.9267557597072,
+      "m_chi_max": -2.7045,
+      "cq_max": 16.423929003465215,
+      "m_cq_max": -2.7045,
+      "kind_at_chi_max": "three-peak",
+      "n_three_peak": 91,
+      "ess_at_chi_max": 280482.27410461876,
+      "U4_min_at_edge": false,
+      "chi_max_at_edge": false,
+      "thin": 3,
+      "n_files": 2
+    },
+    "disordered": {
+      "n_grid_good": 241,
+      "U4_min": -0.6803924737927056,
+      "m_U4_min": -2.6998333333333333,
+      "chi_max": 3616.5036109355924,
+      "m_chi_max": -2.7038333333333333,
+      "cq_max": 17.47408704018202,
+      "m_cq_max": -2.7038333333333333,
+      "kind_at_chi_max": "three-peak",
+      "n_three_peak": 31,
+      "ess_at_chi_max": 189236.83376764227,
+      "U4_min_at_edge": false,
+      "chi_max_at_edge": false,
+      "thin": 2,
+      "n_files": 1
+    },
+    "ordered": {
+      "n_grid_good": 240,
+      "U4_min": -0.32706170442715465,
+      "m_U4_min": -2.7011666666666665,
+      "chi_max": 3313.6800471839592,
+      "m_chi_max": -2.7051666666666665,
+      "cq_max": 15.494054716021068,
+      "m_cq_max": -2.7051666666666665,
+      "kind_at_chi_max": "ordered",
+      "n_three_peak": 141,
+      "ess_at_chi_max": 216125.51387186753,
+      "U4_min_at_edge": false,
+      "chi_max_at_edge": false,
+      "thin": 2,
+      "n_files": 1
+    }
+  },
+  "bootstrap": {
+    "draws": 40,
+    "block": 50
+  },
+  "errors": {
+    "U4_min": 0.09803071848451807,
+    "m_U4_min": 0.0003245641390262274,
+    "chi_max": 90.06818100854882,
+    "m_chi_max": 0.00033330662286143643,
+    "cq_max": 0.42654957387738063,
+    "m_cq_max": 0.00034010221356161935,
+    "equal_height_fraction": 0.15,
+    "eq_m_eq": 0.0014492585650916368,
+    "eq_barrier": 0.019233459984477442,
+    "eq_latent_q": 0.000779258846047598
+  },
+  "source_difference": {
+    "m_chi_max": -0.0013333333333331865,
+    "U4_min": 0.35333076936555097,
+    "chi_max": -302.8235637516332
+  },
+  "elapsed_s": 2427.4860031604767
+}
