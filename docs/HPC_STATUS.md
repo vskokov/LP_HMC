@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-12 15:05 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-12 16:03 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -120,9 +120,9 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L30/m2m2p28_s2330 | complete | collect | 771000 | 4000 | 0.798 / 0.714 | 0.386 | 0 | 0.1043 | 18 |
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
-| Zm1p1716/L40/m2m2p285_s2360 | R l40s | therm | 819000 | 0 | 0.800 / 0.786 | 0.405 | 0 | 0.08372 | 55 |
-| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 675000 | 0 | 0.800 / 0.784 | 0.405 | 0 | 0.08372 | 41 |
-| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 740000 | 0 | 0.800 / 0.788 | 0.404 | 0 | 0.08372 | 49 |
+| Zm1p1716/L40/m2m2p285_s2360 | R l40s | therm | 827000 | 0 | 0.800 / 0.783 | 0.405 | 0 | 0.08372 | 56 |
+| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 683000 | 0 | 0.800 / 0.781 | 0.405 | 0 | 0.08372 | 42 |
+| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 748000 | 0 | 0.800 / 0.787 | 0.404 | 0 | 0.08372 | 50 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -595,7 +595,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-## 2026-12-10 10:46 UTC
 - dedupe cvu_ulineC_Zm0p8_L48_m2m2p204_s5630: stale requeued job 2550391 pending while 2558955 runs; cancelled 2550391
 
 ## 2026-12-10 10:59 UTC
@@ -655,3 +654,4 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 ## 2026-12-12 14:04 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineC/Zm0p8/L48/m2m2p204_s6630_ordered
 
+- 2026-12-12 16:00 UTC: Slurm controller timeouts 10:53–10:59 EST. The keeper's resubmit reported failure on tries 1–4 and succeeded on try 5, but some of the 'failed' sbatch calls had in fact gone through: 3 keeper jobs existed (2742266 running on c050n03; 2742300 and 2742303 pending). Cancelled the two pending duplicates. The bline3 chains have one job each.
