@@ -62,7 +62,7 @@ BASE = Path(os.environ.get("LP_HMC_RUNS", ROOT / "runs")) / "cv_umbrella"
 SCRIPT = ROOT / "scripts" / "cv_umbrella.jl"
 SK_SCRIPT = ROOT / "scripts" / "sk_symmetric.jl"
 SCRIPT_OF = {"zeff": SK_SCRIPT, "zeff2": SK_SCRIPT, "ulam": SK_SCRIPT, "ulam2": SK_SCRIPT, "zeff3": SK_SCRIPT, "zeff4": SK_SCRIPT,
-             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "junc3": SK_SCRIPT, "junc4": SK_SCRIPT, "junc5": SK_SCRIPT, "junc6": SK_SCRIPT, "trip": SK_SCRIPT, "snap": SK_SCRIPT, "trip2": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT, "qlro": SK_SCRIPT, "qlro0": SK_SCRIPT,
+             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "junc3": SK_SCRIPT, "junc4": SK_SCRIPT, "junc5": SK_SCRIPT, "junc6": SK_SCRIPT, "trip": SK_SCRIPT, "snap": SK_SCRIPT, "trip2": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT, "qlro": SK_SCRIPT, "qlro0": SK_SCRIPT, "qlro10": SK_SCRIPT,
              "zeffL": SK_SCRIPT, "ulamL": SK_SCRIPT}          # stages not driven by cv_umbrella.jl
 Z_P8 = -8 * math.sin(math.pi / 8) ** 2           # -1.171573
 Q_P8 = 4 * math.sin(math.pi / 8) ** 2            # 0.585786
@@ -191,6 +191,42 @@ def stage_rows(stage: str) -> list[dict]:
                            reps=8 if L <= 66 else 4, init=("lamellar", n), fa=FA)
                 r["SK_GCORR"] = 1
                 r["SK_SPEC"] = 4
+                rows.append(r)
+        return rows
+    if stage == "qlro10":
+        # NCSHARE (user, 2026-12-12): Z=-1.1 zero-strain QLRO series redone at period 10.  In qlro0
+        # the larger Z=-1.1 boxes (n = L/11) switched layer number during the run, so the series
+        # did not hold one period.  Here L = 50..110, n = L/10 (k-hat^2 at the band centre, as at
+        # Z8).  Same point (m2 = -2.48), sampler and recording (SK_GCORR, SK_SPEC = 4) as qlro0.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        rows, seed = [], 9800
+        for L in (50, 70, 90, 110):
+            seed += 1
+            r = sk_row(stage, -1.1, L, -2.48, seed, samples=4000, skip=25, therm=20000,
+                       reps=8 if L <= 66 else 4, init=("lamellar", L // 10), fa=FA)
+            r["SK_GCORR"] = 1
+            r["SK_SPEC"] = 4
+            rows.append(r)
+        return rows
+    if stage == "ulineR":
+        # NCSHARE (user, 2026-12-12): statistical errors of the symmetric->uniform barriers.  An
+        # independent repeat (new seeds, ordered + disordered start) at the measured equal-height
+        # mass of the largest sizes next to the meeting point, where the L-dependence carries the
+        # CEP argument: Z=-1.075 L32/40/48 (m_eq -2.7597/-2.7612/-2.7612; tests the L32->40
+        # uptick 5.73->5.90) and Z=-1.05 L40/48 (-2.7031/-2.7042).  Profile as ulineC.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        therm = {32: 300000, 40: 200000, 48: 250000}
+        pts = ((-1.075, 32, -2.760), (-1.075, 40, -2.761), (-1.075, 48, -2.761),
+               (-1.05, 40, -2.703), (-1.05, 48, -2.704))
+        rows = []
+        for i, (Z, L, m2) in enumerate(pts):
+            for init in ("disordered", "ordered"):
+                seed = 7900 + 20 * i + 1000 * (init == "ordered")
+                r = umbrella_row(stage, Z, 0.0, L, m2, seed, smax=0.55, min_rt=0.0,
+                                 max_therm=therm[L] + 200000, samples=8000, kind="M2",
+                                 init=init, therm=therm[L], fa=FA)
+                r.pop("CVU_SHELL_Q")
+                r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
                 rows.append(r)
         return rows
     if stage == "lro3":
@@ -1063,7 +1099,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC", "ulineS", "uline36", "uline07", "uline07L")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC", "ulineS", "uline36", "uline07", "uline07L", "qlro10", "ulineR")
 
 
 def manifest(stage: str) -> Path:
