@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-12 19:07 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-12 20:06 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -48,7 +48,7 @@ Generated 2026-12-12 19:07 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, l40s 3, rtx_6000_pro 1
+Running GPUs: N/A 1, l40s 3, rtx_6000_pro 2
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -121,9 +121,9 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L30/m2m2p28_s2330 | complete | collect | 771000 | 4000 | 0.798 / 0.714 | 0.386 | 0 | 0.1043 | 18 |
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
-| Zm1p1716/L40/m2m2p285_s2360 | R l40s | therm | 850000 | 0 | 0.799 / 0.734 | 0.405 | 0 | 0.08372 | 58 |
-| Zm1p1716/L40/m2m2p3_s2370 | PD h200 | therm | 713366 | 0 | 0.802 / 0.768 | 0.405 | 0 | 0.08372 | 44 |
-| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 772000 | 0 | 0.800 / 0.779 | 0.404 | 0 | 0.08372 | 52 |
+| Zm1p1716/L40/m2m2p285_s2360 | R l40s | therm | 859000 | 0 | 0.800 / 0.786 | 0.405 | 0 | 0.08372 | 58 |
+| Zm1p1716/L40/m2m2p3_s2370 | R rtx_6000_pro | therm | 723000 | 0 | 0.800 / 0.784 | 0.405 | 0 | 0.08206 | 44 |
+| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 780000 | 0 | 0.800 / 0.785 | 0.404 | 1 | 0.08372 | 52 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -286,8 +286,8 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
-| Zm0p6/L64/m2m1p874_s6400_disordered | R rtx_6000_pro | therm | 2000 | 0 | 0.801 / 0.781 | 0.401 | 0 | 0.05725 | 0 |
-| Zm0p6/L64/m2m1p874_s7400_ordered | R l40s | therm | 1000 | 0 | 0.763 / 0.719 | 0.296 | 0 | 0.05725 | 0 |
+| Zm0p6/L64/m2m1p874_s6400_disordered | R rtx_6000_pro | therm | 5000 | 0 | 0.800 / 0.782 | 0.387 | 0 | 0.05725 | 1 |
+| Zm0p6/L64/m2m1p874_s7400_ordered | R l40s | therm | 3000 | 0 | 0.799 / 0.643 | 0.363 | 0 | 0.05725 | 1 |
 
 ### `ulineC` (24/32 complete)
 
@@ -603,7 +603,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-- 2026-12-10 11:43 UTC: sync 2560954 (ulineC Zm0p6/L40 set) COMPLETED 06:14 EST.
 ## 2026-12-10 12:10 UTC
 - dedupe cvu_ulineC_Zm0p8_L48_m2m2p196_s6620: stale requeued job 2555249 pending next to newer 2564045 (none running); cancelled 2555249
 
@@ -663,3 +662,4 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 - r27 applied: prepare --stage uline64 (once; 2 rows Z −0.6, L64, m² −1.874, disordered s6400 and ordered s7400; M2 CV, FA 1,-1,0.5, 976 windows, warm-up 350k, cap 600k, min_rt 0, 8000 samples). manifest.orig.csv copied. Submitted with hazel_scavenger.json (jobs 2745988, 2745989, gpu=h200). Added uline64 to auto_resubmit.sh, heartbeat.sh (status) and priority.sh (Nice 150, after bline3 at 100). qlro10/ulineR/bline11 (NCSHARE) and trip3 (LOCAL) are not prepared on Hazel.
 
 - 2026-12-12 18:57 UTC: bline3 L40 −2.285 continuation 2746286 rotated h200→h100 but waited (Resources, 0 H100 idle); moved to l40s (10 idle), started. gpu_fill.sh: the waiting-job rule now covers any type with no idle cards (rtx always counted as full), not only rtx (backup gpu_fill.sh.bak_anytype).
+- 2026-12-12 19:10 UTC: gpu_fill.sh: a scavenger job blocked by its type's group limit now goes straight to the first of l40s/rtx/h100/h200 with idle cards and no block marker in the last 60 min, instead of the fixed l40s→rtx→h200→h100 rotation (backup gpu_fill.sh.bak_smartrot). Moved bline3 −2.300 continuation 2746365 (h200 QOSGrpGRES) to l40s by hand.
