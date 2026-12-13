@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-13 05:10 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-13 06:11 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -48,7 +48,7 @@ Generated 2026-12-13 05:10 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, l40s 1, rtx_6000_pro 2
+Running GPUs: N/A 1, l40s 2, rtx_6000_pro 1
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -121,9 +121,9 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L30/m2m2p28_s2330 | complete | collect | 771000 | 4000 | 0.798 / 0.714 | 0.386 | 0 | 0.1043 | 18 |
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
-| Zm1p1716/L40/m2m2p285_s2360 | R rtx_6000_pro | therm | 957000 | 0 | 0.800 / 0.785 | 0.405 | 0 | 0.08372 | 64 |
-| Zm1p1716/L40/m2m2p3_s2370 | PD h200 | therm | 803790 | 0 | 0.800 / 0.784 | 0.405 | 0 | 0.08372 | 50 |
-| Zm1p1716/L40/m2m2p315_s2380 | PD rtx_6000_pro | therm | 869818 | 0 | 0.800 / 0.780 | 0.404 | 1 | 0.08372 | 58 |
+| Zm1p1716/L40/m2m2p285_s2360 | PD l40s | therm | 969898 | 0 | 0.800 / 0.785 | 0.405 | 0 | 0.08372 | 65 |
+| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 811000 | 0 | 0.800 / 0.784 | 0.405 | 0 | 0.08372 | 50 |
+| Zm1p1716/L40/m2m2p315_s2380 | R rtx_6000_pro | therm | 879000 | 0 | 0.800 / 0.783 | 0.404 | 1 | 0.08372 | 58 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -286,8 +286,8 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
-| Zm0p6/L64/m2m1p874_s6400_disordered | R l40s | therm | 22000 | 0 | 0.800 / 0.782 | 0.397 | 0 | 0.05725 | 6 |
-| Zm0p6/L64/m2m1p874_s7400_ordered | R rtx_6000_pro | therm | 23000 | 0 | 0.800 / 0.784 | 0.391 | 0 | 0.05725 | 6 |
+| Zm0p6/L64/m2m1p874_s6400_disordered | R l40s | therm | 24000 | 0 | 0.799 / 0.719 | 0.396 | 0 | 0.05725 | 7 |
+| Zm0p6/L64/m2m1p874_s7400_ordered | PD h200 | therm | 25934 | 0 | 0.800 / 0.782 | 0.393 | 0 | 0.05725 | 7 |
 
 ### `ulineC` (24/32 complete)
 
@@ -603,9 +603,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-- 2026-12-10 12:38 UTC: gpu_fill.sh: the rtx→l40s/h100 rule now skips a type whose scavenger group limit was hit (QOSGrpGRES) in the last 60 min (marker ops/scav_blocked_<type>), so it cannot bounce a job back into a blocked type. Backup gpu_fill.sh.bak_pingpong.
-## 2026-12-10 12:59 UTC
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/b15/Zm1p5/L32/m2m2p23_s1972
 
 - 2026-12-10 13:14 UTC: COMPLETE b15/Zm1p5/L32/m2m2p23_s1972 — 1,658,000 sweeps (gate passed under raise 1/2, cap 1.95M), HMC 0.801/0.718, min swap 0.392 (med 0.464), 51 continuations; sacct: 53 jobs, 2026-11-30 22:49 → 2026-12-10 07:52, 76.4 GPU-h. b15 L32 set complete (−2.19 done 12-08). b15 = 4/5, the 5th row (L28 −2.2) is cancelled (r-plan), so b15 has no runnable rows left. Analysis job 2568367 (ADIR=b15/Zm1p5/L32) and sync 2568368 submitted.
 - 2026-12-10 13:26 UTC: b15 Zm1p5/L32 analysis (job 2568367, 11 min; committed ca8d299): n_good 58, n_twopeak 18, chi_s_max 51.4+-0.9 at m2 -2.2100+-0.0008 (not at edge), coexistence fraction 1.0, m_eq -2.2102+-0.0006, barrier 2.744+-0.099, latent_q 0.0167+-0.0003. Copied to sync reports/. Compare L20: m_eq -2.3118, barrier 0.739.
@@ -663,3 +660,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 - 2026-12-12 23:49 UTC: scavenger capacity full for our types (L40S and H200 at QOSGrpGRES, H100 0 idle, RTX waiting on Resources). Moved bline3 −2.285 continuation 2753735 from scavenger/h200 to short_gpu/l40s (QOS change only; same account and partition). It now waits on Priority; if it pends >2 h, to_scavenger.sh returns it to scavenger. bline3 −2.315 (2753706) waits on rtx (Resources).
 - 2026-12-13 00:11 UTC: bline3 −2.300 continuation 2753867 blocked on scavenger l40s/h200 group limits; QOS → short_gpu (l40s).
 - 2026-12-13 00:31 UTC: uline64 s7400 continuation 2754254 blocked on scavenger h200; → short_gpu l40s.
+## 2026-12-13 05:49 UTC
+- uline64 s6400 (disordered): 2755875 was preempted at 00:41 and Slurm requeued it (running again on gpu37 since 00:43, resumes from checkpoint); job.sh had also queued continuation 2757452 (h200, QOSGrpGRES). Cancelled the pending duplicate 2757452 to avoid two jobs on one chain; the running job submits its own continuation.
+
