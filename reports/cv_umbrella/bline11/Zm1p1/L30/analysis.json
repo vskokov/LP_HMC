@@ -1,0 +1,30 @@
+{
+  "dir": "/home/vskokov/Binder/LP_HMC/runs/cv_umbrella/bline11/Zm1p1/L30",
+  "L": 30,
+  "Z": -1.100000023841858,
+  "masses": [
+    -2.43,
+    -2.4
+  ],
+  "cv": "band(0.36,0.62)",
+  "runs": [
+    "/home/vskokov/Binder/LP_HMC/runs/cv_umbrella/bline11/Zm1p1/L30/m2m2p43_s11060/statistics.csv",
+    "/home/vskokov/Binder/LP_HMC/runs/cv_umbrella/bline11/Zm1p1/L30/m2m2p4_s11050/statistics.csv"
+  ],
+  "summary": {
+    "n_good": 60,
+    "chi_s_max": 47.845470567993495,
+    "m_chi_s_max": -2.344125,
+    "chi_at_edge": true,
+    "n_twopeak": 20
+  },
+  "errors": {
+    "chi_s_max": 17.12722680038682,
+    "m_chi_s_max": 0.0035660533897919513,
+    "coexistence_fraction": 0.05,
+    "m_eq": 0.00457196865713954,
+    "barrier": 0.14414091629056242,
+    "latent_q": 0.00029792028195255307
+  },
+  "elapsed_s": 1424.2099974155426
+}

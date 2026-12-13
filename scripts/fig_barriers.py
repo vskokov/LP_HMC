@@ -79,18 +79,23 @@ def main() -> int:
             -0.95: OKABE_ITO[4], -1.0: OKABE_ITO[0], -1.05: "0.3", -1.075: "0.0"}
     marks = {-0.6: "o", -0.7: "<", -0.8: "s", -0.9: "^", -0.95: "v", -1.0: "D", -1.05: "P", -1.075: "X"}
     for Z, src in SOURCES.items():
-        Ls, bars = [], []
+        Ls, bars, errs = [], [], []
         for L, camp in sorted(src.items()):
             f = REP / camp / f"L{L}" / "hist_all.npz"
             if f.is_file():
                 Ls.append(L)
                 bars.append(equal_weight(f)[2])
-        print(Z, dict(zip(Ls, np.round(bars, 2))))
+                a = REP / camp / f"L{L}" / "analysis.json"   # bootstrap error of the Fig.-6 barrier
+                errs.append(json.loads(a.read_text()).get("errors", {}).get("ew_barrier", 0.0) if a.is_file() else 0.0)
+        print(Z, {L: f"{b:.2f}({e:.2f})" for L, b, e in zip(Ls, bars, errs)})
         if not Ls:
             continue
         pos = [(L, b) for L, b in zip(Ls, bars) if b > 0.01]
         ax.plot(*zip(*pos), marker=marks[Z], ms=3.5, lw=0.9, color=zcol[Z], mfc="white" if Z < -0.97 else zcol[Z],
                 label=fr"sym–uni, $Z={Z:g}$")
+        pe = [(L, b, e) for L, b, e in zip(Ls, bars, errs) if b > 0.01]
+        ax.errorbar([q[0] for q in pe], [q[1] for q in pe], yerr=[min(q[2], 0.95 * q[1]) for q in pe],
+                    fmt="none", ecolor=zcol[Z], elinewidth=0.7, capsize=1.5, capthick=0.6)
         for L, b in zip(Ls, bars):              # no barrier left (single peak): arrow at the axis floor
             if b <= 0.01:
                 ax.annotate("", xy=(L, 0.055), xytext=(L, 0.11),
@@ -110,7 +115,7 @@ def main() -> int:
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(10, 52)
-    ax.set_ylim(0.05, 600)
+    ax.set_ylim(0.02, 600)
     ax.set_xticks([12, 16, 20, 24, 32, 36, 40, 48])
     ax.set_xticklabels(["12", "16", "20", "24", "32", "36", "40", "48"])
     ax.minorticks_off()
