@@ -1097,6 +1097,22 @@ def stage_rows(stage: str) -> list[dict]:
             r.update({"CVU_BAND_LO": 0.36, "CVU_BAND_HI": 0.62})
             rows.append(r)
         return rows
+    if stage == "bline11b":
+        # NCSHARE (2026-12-13, follow-up of the user-approved bline11): the bline11 masses were below
+        # the transition -- chi_s peaks at m2 = -2.299 (L20) and -2.344 (L30), at the edge of the
+        # reweighting reach, with no equal-height point.  Rows at those masses, same protocol as
+        # bline11, transport gate 0.1 as approved for the bline11 L30 rows.  Combined with bline11
+        # per L in the analysis.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        pts = ((20, -2.30), (30, -2.33), (30, -2.35))
+        caps = {20: 600000, 30: 1100000}
+        rows = []
+        for i, (L, m2) in enumerate(pts):
+            r = umbrella_row(stage, -1.1, 0.382, L, m2, 11100 + 10 * i + L, smax=0.5, min_rt=0.1,
+                             max_therm=caps[L], kind="band", fa=FA)
+            r.update({"CVU_BAND_LO": 0.36, "CVU_BAND_HI": 0.62})
+            rows.append(r)
+        return rows
     if stage == "bline11":
         # 2026-12-13 (user): both L30 rows hit the 1.1M cap at 16% / 10% round-trip walkers; their gate
         # was lowered by hand in job.sh to CVU_MIN_RT=0.1 (m2=-2.40) and 0.09 (m2=-2.43) and they collected.
@@ -1174,7 +1190,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC", "ulineS", "uline36", "uline07", "uline07L", "qlro10", "ulineR", "trip3", "uline64", "bline11", "trip4", "trip5")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC", "ulineS", "uline36", "uline07", "uline07L", "qlro10", "ulineR", "trip3", "uline64", "bline11", "trip4", "trip5", "bline11b")
 
 
 def manifest(stage: str) -> Path:
