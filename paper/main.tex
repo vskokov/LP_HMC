@@ -1308,6 +1308,46 @@ the position of $\chi_{\max}$ to within $0.004$ in $m^2$ at every $Z$ and $L$
 The bootstrap errors of the barriers (Table~\ref{tab:barrier}) are $0.01$--$0.05\,T$ at $L\le20$ and
 $0.1$--$0.2\,T$ at $L=40$ and $48$, much smaller than any $L^2$ growth would require.
 
+The same reanalysis shows where Ising scaling sets in
+(Table~\ref{tab:crossover}).  At $Z=-0.6$ the three largest boxes already
+follow it: $\chi_{\max}\propto L^{2.08}$ (Ising $\gamma/\nu=1.96$), the jump
+of $\langle\phi^2\rangle$ between the two peaks at the equal-height mass
+shrinks as $L^{-1.51}$, close to the energy-like law
+$L^{-(d-1/\nu)}=L^{-1.41}$, the cumulant minimum turns positive
+($\Ufour^{\min}=0.02$, $0.09$, $0.20$ at $L=32$, $40$, $48$), and the
+ordered peak moves in, from $|M|=0.531$ at $L=24$ to $0.503$ at $L=48$.
+As $Z$ decreases the onset moves to larger boxes.  At $Z=-0.7$ and $-0.8$ the
+exponents are intermediate, and for $-1.0\le Z\le-0.9$ $\chi_{\max}$ grows
+as $L^{2.8}$--$L^{3.1}$ while $\Delta Q/V$ decreases only as
+$L^{-0.2}$--$L^{-0.4}$, so there the Ising regime lies beyond $L=48$.
+Closer to the junction ($Z=-1.05$, $-1.075$) the effective $\chi_{\max}$
+exponents from $L=36$--$48$ exceed the volume law ($3.4$ and $4.3$), a sign
+that these sizes are still far from any asymptotic regime.  This is the
+pattern of an Ising line whose crossover length grows as the junction is
+approached, and it agrees with the barriers, which fall fastest where the
+crossover length is shortest.
+
+\begin{table}[t]
+\caption{Approach to Ising scaling on the symmetric--uniform line:
+effective exponents from the three largest sizes ($L=32$, $40$, $48$) of
+$\chi_{\max}$ and of the $\langle\phi^2\rangle$ jump $\Delta Q/V$ at the
+equal-height mass, and $\Delta Q/V$ at $L=48$.  3D Ising: $\gamma/\nu=1.96$,
+$\Delta Q/V\propto L^{-(d-1/\nu)}=L^{-1.41}$; first order: $3$ and $0$.}
+\label{tab:crossover}
+\begin{ruledtabular}
+\begin{tabular}{rccc}
+$Z$ & $\chi_{\max}\propto L^{x}$ & $\Delta Q/V\propto L^{-y}$ & $\Delta Q/V\,(L=48)$\\
+\hline
+$-0.6$  & $2.08$ & $1.51$ & $0.0125(29)$\\
+$-0.7$  & $2.55$ & $1.01$ & $0.0184(10)$\\
+$-0.8$  & $2.59$ & $0.65$ & $0.0261(11)$\\
+$-0.9$  & $2.78$ & $0.37$ & $0.0332(7)$\\
+$-0.95$ & $3.07$ & $0.23$ & $0.0377(5)$\\
+$-1.0$  & $3.05$ & $0.42$ & $0.0361(5)$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
 \begin{figure*}[t]
  \includegraphics[width=\textwidth]{figures/barriers}
  \caption{(a) Equal-height barrier versus $L$.  Symmetric--uniform transition
