@@ -1098,6 +1098,8 @@ def stage_rows(stage: str) -> list[dict]:
             rows.append(r)
         return rows
     if stage == "bline11":
+        # 2026-12-13 (user): both L30 rows hit the 1.1M cap at 16% / 10% round-trip walkers; their gate
+        # was lowered by hand in job.sh to CVU_MIN_RT=0.1 (m2=-2.40) and 0.09 (m2=-2.43) and they collected.
         # NCSHARE (user, 2026-12-12): symmetric->lamellar barrier vs L at Z = -1.1, right at the
         # junction, to contrast with the flat symmetric->uniform barriers of Fig. 6.  Protocol and
         # band exactly as bline3 (Z8): band CV k2 in [0.36, 0.62], start shell 0.382, boxes that
