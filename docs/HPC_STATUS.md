@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-13 08:02 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-13 09:03 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -38,7 +38,7 @@ Generated 2026-12-13 08:02 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `ulamL` | 12/12 | 0 | 0 |
 | `uline` | 48/48 | 0 | 0 |
 | `uline48` | 0/16 | 0 | 16 |
-| `uline64` | 0/2 | 2 | 0 |
+| `uline64` | 0/2 | 0 | 2 |
 | `ulineC` | 24/32 | 0 | 8 |
 | `ulineJ` | 4/4 | 0 | 0 |
 | `ulineM` | 12/12 | 0 | 0 |
@@ -48,7 +48,7 @@ Generated 2026-12-13 08:02 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, l40s 5
+Running GPUs: N/A 1, l40s 3
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -121,9 +121,9 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L30/m2m2p28_s2330 | complete | collect | 771000 | 4000 | 0.798 / 0.714 | 0.386 | 0 | 0.1043 | 18 |
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
-| Zm1p1716/L40/m2m2p285_s2360 | R l40s | therm | 992000 | 0 | 0.800 / 0.785 | 0.405 | 0 | 0.08372 | 66 |
-| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 826000 | 0 | 0.800 / 0.785 | 0.405 | 0 | 0.08372 | 51 |
-| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 899000 | 0 | 0.799 / 0.784 | 0.404 | 1 | 0.08372 | 59 |
+| Zm1p1716/L40/m2m2p285_s2360 | R l40s | therm | 1000000 | 0 | 0.799 / 0.784 | 0.405 | 0 | 0.08372 | 66 |
+| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 834000 | 0 | 0.800 / 0.782 | 0.405 | 0 | 0.08372 | 52 |
+| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 907000 | 0 | 0.800 / 0.783 | 0.404 | 1 | 0.08372 | 60 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -286,8 +286,8 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
-| Zm0p6/L64/m2m1p874_s6400_disordered | R l40s | therm | 28000 | 0 | 0.800 / 0.784 | 0.397 | 0 | 0.05725 | 8 |
-| Zm0p6/L64/m2m1p874_s7400_ordered | R l40s | therm | 31000 | 0 | 0.800 / 0.723 | 0.391 | 0 | 0.05725 | 8 |
+| Zm0p6/L64/m2m1p874_s6400_disordered | IDLE | therm | 29454 | 0 | 0.800 / 0.758 | 0.396 | 0 | 0.05725 | 9 |
+| Zm0p6/L64/m2m1p874_s7400_ordered | IDLE | therm | 32000 | 0 | 0.800 / 0.784 | 0.391 | 0 | 0.05612 | 8 |
 
 ### `ulineC` (24/32 complete)
 
@@ -603,14 +603,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-
-- 2026-12-10 13:14 UTC: COMPLETE b15/Zm1p5/L32/m2m2p23_s1972 — 1,658,000 sweeps (gate passed under raise 1/2, cap 1.95M), HMC 0.801/0.718, min swap 0.392 (med 0.464), 51 continuations; sacct: 53 jobs, 2026-11-30 22:49 → 2026-12-10 07:52, 76.4 GPU-h. b15 L32 set complete (−2.19 done 12-08). b15 = 4/5, the 5th row (L28 −2.2) is cancelled (r-plan), so b15 has no runnable rows left. Analysis job 2568367 (ADIR=b15/Zm1p5/L32) and sync 2568368 submitted.
-- 2026-12-10 13:26 UTC: b15 Zm1p5/L32 analysis (job 2568367, 11 min; committed ca8d299): n_good 58, n_twopeak 18, chi_s_max 51.4+-0.9 at m2 -2.2100+-0.0008 (not at edge), coexistence fraction 1.0, m_eq -2.2102+-0.0006, barrier 2.744+-0.099, latent_q 0.0167+-0.0003. Copied to sync reports/. Compare L20: m_eq -2.3118, barrier 0.739.
-## 2026-12-10 14:39 UTC
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineC/Zm0p6/L48/m2m1p88_s6670_ordered
-
-- 2026-12-10 14:40 UTC: COMPLETE ulineC/Zm0p6/L48/m2m1p88_s6670_ordered — 266000 sweeps, HMC 0.799/0.716, min swap 0.387 (med 0.463), 26 continuations; sacct: 26 jobs, 2026-12-07 12:13 → 2026-12-10 09:30, 37.8 GPU-h. Zm0p6/L48 set 2/4. ulineC 18/32.
-## 2026-12-10 15:42 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineC/Zm0p6/L48/m2m1p88_s5670_disordered
 
 - 2026-12-10 15:44 UTC: COMPLETE ulineC/Zm0p6/L48/m2m1p88_s5670_disordered — 266000 sweeps, HMC 0.802/0.699, min swap 0.381 (med 0.463), 30 continuations; sacct: 30 jobs, 2026-12-07 12:59 → 2026-12-10 10:31, 44.9 GPU-h. Zm0p6/L48 set 3/4 (−1.872 ord running). ulineC 19/32.
@@ -662,4 +654,12 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 - 2026-12-13 00:31 UTC: uline64 s7400 continuation 2754254 blocked on scavenger h200; → short_gpu l40s.
 ## 2026-12-13 05:49 UTC
 - uline64 s6400 (disordered): 2755875 was preempted at 00:41 and Slurm requeued it (running again on gpu37 since 00:43, resumes from checkpoint); job.sh had also queued continuation 2757452 (h200, QOSGrpGRES). Cancelled the pending duplicate 2757452 to avoid two jobs on one chain; the running job submits its own continuation.
+
+## 2026-12-13 08:48 UTC — r28 applied
+- git: merged origin/phase-diagram-paper into hazel-ops (ef1d235, pushed). r28 = cancel stage uline64.
+- scancel 2760880 (s6400_disordered) and 2760036 (s7400_ordered) at 03:48 EST; job.sh saw SIGTERM with >6 min left -> no resubmit. No uline64 job queued afterwards.
+- Checkpoints kept: s6400 checkpoint.jld2 03:46 (29,454 sweeps), s7400 checkpoint.jld2 03:28 (32,000 sweeps). Nothing deleted.
+- GPU-h used (sacct -D -X): s6400 14.3, s7400 13.1.
+- ops: uline64 removed from auto_resubmit.sh, heartbeat.sh, priority.sh (backups *.bak_r28); added to cancelled_rows.txt.
+- Freed GPUs: bline3 L40 (3 rows, one chain each) keeps top priority; nothing else is ACTIVE to submit.
 
