@@ -331,7 +331,7 @@ def main() -> int:
     ax.text(0.98, 0.45, "PRELIMINARY", transform=ax.transAxes, ha="right", va="bottom", fontsize=6.5, color="0.5")
     ax.text(0.02, 0.98, "(a)", transform=ax.transAxes, va="top", fontsize=8)
 
-    zx, zy = (-1.15, -0.90), (-2.95, -2.30)
+    zx, zy = (-1.16, -0.90), (-3.03, -2.30)
     from matplotlib.patches import Rectangle
     ax.add_patch(Rectangle((zx[0], zy[0]), zx[1] - zx[0], zy[1] - zy[0], fill=False, ec="0.5", lw=0.5, ls="--"))
     draw(bx, U, lam, H, inset=True, UL=UL, MO=MO, SL=SL, JP=JP)
