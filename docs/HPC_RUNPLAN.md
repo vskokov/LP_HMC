@@ -45,6 +45,8 @@ Submit ACTIVE stages in the order listed. When the queue is congested, earlier r
 | — | `ulineR` | **NCSHARE (r27)** | 10 | — | independent barrier repeats. Never submit on Hazel. |
 | — | `bline11` | **NCSHARE (r27)** | 4 | — | Z = −1.1 symmetric→lamellar barrier, L20/L30. Never submit on Hazel (an L40 row may be added here later). |
 | — | `trip3` | **LOCAL (r27)** | 45 | — | junction grid. Never submit on Hazel. |
+| — | `trip4` | **LOCAL (r28)** | 21 | — | symmetric–lamellar line in the Fig. 11b inset. Never submit on Hazel. |
+| — | `trip5` | **NCSHARE (r28)** | 9 | — | uniform–lamellar line in the Fig. 11b inset. Never submit on Hazel. |
 | — | `uline40` | **DROPPED (r17)** | 4 | — | Never prepared; replaced by `ulineJ`. Do not prepare or submit. |
 | 5m | `b15` | **ACTIVE (new, r16)** | 5 | symmetric→lamellar barrier vs L at Z = −1.5 | Band CV k̂² ∈ [0.45, 0.85]; L20 (m² −2.17, −2.23), L28 (−2.20), L32 (−2.19, −2.23); caps as `bline`. Same submission rule as `uline40`. Priority after `bline2`. |
 | 5k | `p8_shift` | **ACTIVE again (r15)** | 5 | shell-coordinate (bare q, p = 8) coexistence at Z = −1.1716 below the band-CV line: L24 (m² −2.75, −2.85), L32 (−2.78, −2.86, −2.94) | Already prepared (r5); **do not prepare again**. Resume the existing checkpoints: remove its 5 rows from `ops/cancelled_rows.txt` if listed, add it to `submit`/`status`. Same profile, gate and caps as when held. Priority: just before `b8_mixed`. |
@@ -93,7 +95,7 @@ Report in `$LP_HMC_RUNS/OPS_JOURNAL.md`, and to the user when asked, in these ca
 
 ## Revision log
 
-- **r28 (2026-12-13):** requested by the user. **Cancel `uline64`** (row 5q): `scancel` both chains (Zm0p6/L64 s6400, s7400), remove it from auto_resubmit.sh, heartbeat.sh and priority.sh, do not resubmit. Keep all checkpoints and data; do not delete anything. Reason: about 3.5k sweeps per 2-h job, so the 350k warm-up would take weeks. Give the freed GPUs to `bline3` L40.
+- **r28 (2026-12-13):** requested by the user. **Cancel `uline64`** (row 5q): `scancel` both chains (Zm0p6/L64 s6400, s7400), remove it from auto_resubmit.sh, heartbeat.sh and priority.sh, do not resubmit. Keep all checkpoints and data; do not delete anything. Reason: about 3.5k sweeps per 2-h job, so the 350k warm-up would take weeks. Give the freed GPUs to `bline3` L40. New stages `trip4` (LOCAL) and `trip5` (NCSHARE) exist in `cv_campaign.py`: never prepare or submit them on Hazel.
 
 - **r27 (2026-12-12):** requested by the user. **New stage `uline64`** (2 rows, table row 5q): Z = −0.6, L = 64, m² = −1.874, ordered and disordered starts, profile as `ulineC` with a 350k warm-up (cap 600k). Prepare once and submit after `bline3`; `bline3` keeps its priority. Expect long chains (L64 umbrella, 976 windows). Report progress in HPC_STATUS.md as for `ulineC`. The NCShare stages `qlro10` and `ulineR` and the LOCAL stage `trip3` are new in `cv_campaign.py` too: never prepare or submit them on Hazel.
 - **r26 (2026-12-08):** answer to the 06:12 UTC duplicate report (bline3 L40). `slurm_backend.py` (aa8e83b): a job that finds a NEWER running job of its chain is a stale Slurm requeue and exits at once; `job.sh` is now written atomically (new inode), so `refresh` no longer shifts the script under a running job. After `git pull`, run `python3 scripts/cv_campaign.py refresh --stage <s>` (with the stage's usual `--config`) for every ACTIVE stage with incomplete rows; physics env lines are unchanged. Keep `ops/dedupe.sh` as a second line of defence.

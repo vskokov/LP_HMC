@@ -62,7 +62,7 @@ BASE = Path(os.environ.get("LP_HMC_RUNS", ROOT / "runs")) / "cv_umbrella"
 SCRIPT = ROOT / "scripts" / "cv_umbrella.jl"
 SK_SCRIPT = ROOT / "scripts" / "sk_symmetric.jl"
 SCRIPT_OF = {"zeff": SK_SCRIPT, "zeff2": SK_SCRIPT, "ulam": SK_SCRIPT, "ulam2": SK_SCRIPT, "zeff3": SK_SCRIPT, "zeff4": SK_SCRIPT,
-             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "junc3": SK_SCRIPT, "junc4": SK_SCRIPT, "junc5": SK_SCRIPT, "junc6": SK_SCRIPT, "trip": SK_SCRIPT, "snap": SK_SCRIPT, "trip2": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT, "qlro": SK_SCRIPT, "qlro0": SK_SCRIPT, "qlro10": SK_SCRIPT, "trip3": SK_SCRIPT,
+             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "junc3": SK_SCRIPT, "junc4": SK_SCRIPT, "junc5": SK_SCRIPT, "junc6": SK_SCRIPT, "trip": SK_SCRIPT, "snap": SK_SCRIPT, "trip2": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT, "qlro": SK_SCRIPT, "qlro0": SK_SCRIPT, "qlro10": SK_SCRIPT, "trip3": SK_SCRIPT, "trip4": SK_SCRIPT, "trip5": SK_SCRIPT,
              "zeffL": SK_SCRIPT, "ulamL": SK_SCRIPT}          # stages not driven by cv_umbrella.jl
 Z_P8 = -8 * math.sin(math.pi / 8) ** 2           # -1.171573
 Q_P8 = 4 * math.sin(math.pi / 8) ** 2            # 0.585786
@@ -758,6 +758,28 @@ def stage_rows(stage: str) -> list[dict]:
                 rows.append(sk_row(stage, Z, 48, m2, seed, samples=4000, skip=25, therm=2000,
                                    init=("slab", n), fa=FA))
         return rows
+    if stage in ("trip4", "trip5"):
+        # User, 2026-12-13: more boxes along the two first-order lines inside the Fig. 11b inset.
+        # trip4 (LOCAL): symmetric-lamellar line, symslab starts -- the upper boundary from Z=-1.0625
+        # to -1.15 near m2=-2.4, and the right (pocket) boundary at Z=-1.0375/-1.0625.
+        # trip5 (NCSHARE): uniform-lamellar line below the junction, slab (uniform/lamellar) starts,
+        # Z=-1.115..-1.15.  L=48, FA-HMC, protocol as trip3.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        if stage == "trip4":
+            grid, init, seed = {-1.0375: (-2.46, -2.52, -2.58, -2.64, -2.70), -1.0625: (-2.38, -2.42, -2.46, -2.50, -2.58),
+                                -1.0875: (-2.36, -2.40, -2.44), -1.1: (-2.38, -2.42), -1.125: (-2.36, -2.40, -2.44),
+                                -1.15: (-2.36, -2.40, -2.44)}, "symslab", 13000
+        else:
+            grid, init, seed = {-1.115: (-2.83, -2.87, -2.91), -1.13: (-2.86, -2.90, -2.94),
+                                -1.15: (-2.92, -2.96, -3.00)}, "slab", 13500
+        rows = []
+        for Z, ms in grid.items():
+            n = 6 if Z <= -1.07 else 5
+            for m2 in ms:
+                seed += 1
+                rows.append(sk_row(stage, Z, 48, m2, seed, samples=4000, skip=25, therm=2000,
+                                   init=(init, n), fa=FA))
+        return rows
     if stage == "trip3":
         # LOCAL (user, 2026-12-12): denser grid where the symmetric, lamellar and uniform phases
         # meet (Fig. 11b): between Z = -1.09 (lam -2.82 / uni -2.86) and -1.08 (sym -2.76 / uni
@@ -1150,7 +1172,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC", "ulineS", "uline36", "uline07", "uline07L", "qlro10", "ulineR", "trip3", "uline64", "bline11")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC", "ulineS", "uline36", "uline07", "uline07L", "qlro10", "ulineR", "trip3", "uline64", "bline11", "trip4", "trip5")
 
 
 def manifest(stage: str) -> Path:
