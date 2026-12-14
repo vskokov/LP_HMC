@@ -111,27 +111,51 @@ def ulam_brackets() -> list[tuple[float, float | None, float | None]]:
     return out
 
 
+def _slam_verdicts() -> pd.DataFrame:
+    """Winner of every symmetric|lamellar (Z, m2) from reports/slam/replicas.csv.
+
+    Within one box geometry (L, layer count n, i.e. one lamellar period) the vote is from the
+    layers-perpendicular replicas (parallel interfaces pin, see analyze_slam.py); the parallel
+    ones break a tie only if some perpendicular replica resolved.  Across periods the lamellar
+    phase wins if it wins at any period (its free energy is the minimum over the period; a box
+    with the wrong period squeezes the layers: n=6 boxes in L=48 near the junction, trip7/9/10),
+    and the symmetric phase wins only if it wins at every period tested."""
+    r = pd.read_csv(ROOT / "reports" / "slam" / "replicas.csv")
+    r = r[r.complete.astype(bool)]
+    r["Z"] = r.Z.round(4)
+    r["n"] = r.n.fillna(-1)
+    out = []
+    for (Z, m2), g in r.groupby(["Z", "m2"]):
+        res = []
+        for _, h in g.groupby(["L", "n"]):
+            pe, pa = h[h.layers == "perp"], h[h.layers == "parallel"]
+            lp, sp = (pe.state == "lamellar").sum(), (pe.state == "symmetric").sum()
+            la, sa = (pa.state == "lamellar").sum(), (pa.state == "symmetric").sum()
+            dec = lp + sp > 0
+            if lp > sp or (dec and lp == sp and la > sa):
+                res.append("lamellar")
+            elif sp > lp or (dec and lp == sp and sa > la):
+                res.append("symmetric")
+            else:
+                res.append(None)
+        win = "lamellar" if "lamellar" in res else ("symmetric" if res and all(x == "symmetric" for x in res) else None)
+        out.append({"Z": Z, "m2": m2, "win": win})
+    return pd.DataFrame(out)
+
+
 def slam_brackets() -> list[tuple[float, float | None, float | None]]:
-    """Symmetric <-> lamellar direct coexistence (stages slam*, reports/slam/summary.csv).
+    """Symmetric <-> lamellar direct coexistence (stages slam*, junc*, trip*; L = 48, 64).
 
     (Z, highest m2 where the lamellar phase wins, lowest m2 above it where the symmetric phase
-    wins).  Votes from the layers-perpendicular replicas (parallel interfaces pin, see
-    analyze_slam.py); a tie falls back to all replicas.  None marks an open end.
+    wins), with the votes of _slam_verdicts.  None marks an open end.
     """
-    f = ROOT / "reports" / "slam" / "summary.csv"
+    f = ROOT / "reports" / "slam" / "replicas.csv"
     if not f.is_file():
         return []
-    t = pd.read_csv(f)
-    t = t[t.complete.astype(bool)]
+    v = _slam_verdicts()
     out = []
-    for Z, g in t.groupby("Z"):
-        lp, sp = g.lamellar_perp, g.symmetric_perp
-        la, sa = lp + g.lamellar_parallel, sp + g.symmetric_parallel
-        # parallel boxes break a perpendicular tie only if some perpendicular box resolved
-        decided = (lp + sp) > 0
-        lamwin = (lp > sp) | (decided & (lp == sp) & (la > sa))
-        symwin = (sp > lp) | (decided & (lp == sp) & (sa > la))
-        lam, sym = g[lamwin].m2, g[symwin].m2
+    for Z, g in v.groupby("Z"):
+        lam, sym = g[g.win == "lamellar"].m2, g[g.win == "symmetric"].m2
         lo = lam.max() if not lam.empty else None
         cand = sym[sym > lo] if lo is not None else sym
         hi = cand.min() if not cand.empty else None
@@ -180,10 +204,14 @@ def junction_points(zmin: float = -1.105, zmax: float = -0.94) -> pd.DataFrame:
     votes uniform.  Unresolved (slab) boxes do not vote.  Winner: majority; else 'mixed'."""
     rows = []
     s = pd.read_csv(ROOT / "reports" / "slam" / "replicas.csv")
+    v = _slam_verdicts()
+    lamwin = {(Z, m2) for Z, m2 in v[v.win == "lamellar"][["Z", "m2"]].itertuples(index=False)}
     for r in s.itertuples():
         if r.layers != "perp":
             continue
         st = "uniform" if r.M2 > 0.2 else r.state
+        if st == "symmetric" and (round(r.Z, 4), r.m2) in lamwin:
+            continue            # lamellae with a better period win here (_slam_verdicts)
         rows.append((round(r.Z, 4), r.m2, st))
     u = pd.read_csv(ROOT / "reports" / "ulam" / "replicas.csv")
     for r in u.itertuples():
