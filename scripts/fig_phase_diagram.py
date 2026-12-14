@@ -251,7 +251,7 @@ def draw(ax, U, lam, H, inset=False, UL=(), MO=None, SL=(), JP=None):
         cr, sh = MO[MO.kind == "crossing"], MO[MO.kind == "shift"]
         ax.plot(MO.Z, MO.m2_moat, "-.", lw=0.9, color=C_MOAT, zorder=4)
         ax.errorbar(cr.Z, cr.m2_moat, yerr=cr["sys"].fillna(0), fmt="^", ms=ms, color=C_MOAT, zorder=4)
-        ax.errorbar(sh.Z, sh.m2_moat, xerr=sh["Z_err"], fmt="v", ms=ms - 0.4, color=C_MOAT, zorder=4)
+        ax.errorbar(sh.Z, sh.m2_moat, xerr=sh["Z_err"], fmt="^", ms=ms, color=C_MOAT, zorder=4)
     mid = []
     for Z, lo, hi in UL:
         if lo is None:
@@ -267,31 +267,16 @@ def draw(ax, U, lam, H, inset=False, UL=(), MO=None, SL=(), JP=None):
     if mid:
         z, m = zip(*sorted(mid))
         ax.plot(z, m, ":", lw=1.0, color=C_UM, zorder=2)
-    if not inset:
-        ax.fill_betweenx([-2.62, -2.30], -1.10, -1.05, color="0.88", lw=0, zorder=0)  # peak -> k=0 at the transition
     # symmetric -> uniform
-    cont = U.Z >= -0.75
     ax.plot(U.Z, U.m_chi_max, "-", lw=1.0, color=C_UNI, zorder=2)
-    ax.errorbar(U.Z[cont], U.m_chi_max[cont], yerr=U.m_chi_max_err[cont], fmt="o", ms=ms, color=C_UNI, zorder=3)
-    ax.errorbar(U.Z[~cont], U.m_chi_max[~cont], yerr=U.m_chi_max_err[~cont], fmt="o", ms=ms, mfc="white",
-                color=C_UNI, zorder=3)
-    ax.plot([-0.936], [-2.449], "s", ms=ms, mfc="white", mec=C_UNI, mew=0.9, zorder=4)
+    ax.errorbar(U.Z, U.m_chi_max, yerr=U.m_chi_max_err, fmt="o", ms=ms, color=C_UNI, zorder=3)
     # symmetric -> lamellar
-    for p in lam:
-        st = {"filled": dict(mfc=C_MOD), "open": dict(mfc="white"), "edge": dict(mfc="white", alpha=0.6)}[p["kind"]]
-        ax.errorbar([p["Z"]], [p["m2"]], yerr=[p["err"]], fmt="D", ms=ms, color=C_MOD, zorder=4, **st)
-        if p["kind"] == "edge":
-            ax.annotate("", (p["Z"], p["m2"] + (0.06 if inset else 0.12)), (p["Z"], p["m2"] + 0.01),
-                        arrowprops=dict(arrowstyle="->", lw=0.7, color=C_MOD))
-    for Z, hi, lo, state in NUCLEATION:
-        c = C_MOD if state == "lamellae" else C_UNI
-        ax.plot([Z, Z], [lo, hi], "-", lw=2.2, color=c, alpha=0.35, solid_capstyle="butt", zorder=1)
+    # symmetric -> lamellar: L=48 direct-coexistence brackets (above) and the smooth fit; the
+    # umbrella equal-height masses (L <= 30) enter the fit only and are discussed in the text.
     sp = symlam_fit(lam, SL)
     if sp is not None:
         zz = np.linspace(-3.0, -1.1, 200)
         ax.plot(zz, sp(zz), "--", lw=1.0, color=C_MOD, zorder=2)
-    if not inset:
-        ax.plot([0], [0], "o", ms=3.5, mfc="white", mec="k", mew=0.8)
 
 
 def main() -> int:
@@ -327,8 +312,6 @@ def main() -> int:
     ax.text(0.9, -1.6, "uniform", ha="center", fontsize=8)
     ax.text(-0.75, -3.4, "uniform", ha="center", fontsize=8)
     ax.text(-2.5, -3.7, "lamellar", ha="center", fontsize=8)
-    ax.annotate("MF LP", (0, 0), (0.2, -0.2), fontsize=6.5, arrowprops=dict(arrowstyle="-", lw=0.5))
-    ax.text(0.98, 0.45, "PRELIMINARY", transform=ax.transAxes, ha="right", va="bottom", fontsize=6.5, color="0.5")
     ax.text(0.02, 0.98, "(a)", transform=ax.transAxes, va="top", fontsize=8)
 
     zx, zy = (-1.16, -0.90), (-3.03, -2.30)
@@ -339,7 +322,6 @@ def main() -> int:
         if len(MB) and len(MO):
             x0 = MO[MO.kind == "crossing"].sort_values("Z").iloc[0]
             a.plot([x0.Z, *MB.Z[::-1]], [x0.m2_moat, *MB.m2_moat[::-1]], "-.", lw=0.9, color=C_MOAT, zorder=4)
-            a.plot(MB.Z, MB.m2_moat, "^", ms=ms, mfc="white", mec=C_MOAT, mew=0.8, zorder=5)
     bx.set_xlim(*zx)
     bx.set_ylim(*zy)
     bx.set_xlabel(r"$Z$")
@@ -357,15 +339,10 @@ def main() -> int:
     bx.text(-1.14, -2.62, "lamellar", fontsize=7, color=C_MOD)
 
     from matplotlib.lines import Line2D
-    h = [Line2D([], [], marker="o", ls="-", color=C_UNI, ms=3, label="sym–uni, continuous"),
-         Line2D([], [], marker="o", ls="-", color=C_UNI, mfc="white", ms=3, label="sym–uni, order open"),
-         Line2D([], [], marker="D", ls="--", color=C_MOD, ms=3, label="sym–lam, 1st order (fit)"),
-         Line2D([], [], marker="s", ls="", color=C_UNI, mfc="white", ms=3, label=r"sym–uni, mixed CV ($Z_9$)"),
-         Line2D([], [], lw=2.2, color=C_MOD, alpha=0.35, label="ordering onset ($L=48$)"),
-         Line2D([], [], marker="_", ls="-", lw=1.4, color=C_MOD, ms=5, label="sym–lam bracket ($L=48$)"),
-         Line2D([], [], marker="_", ls="-", lw=1.4, color=C_UM, ms=5, label="uni–lam bracket ($L=48$, 64)"),
-         Line2D([], [], marker="^", ls="-.", color=C_MOAT, ms=3, label=r"moat crossover ($Z_{\rm eff}=0$)"),
-         Line2D([], [], marker="^", ls="", color=C_MOAT, mfc="white", ms=3, label=r"moat to within $0.005$ of $m^2_c$")]
+    h = [Line2D([], [], marker="o", ls="-", color=C_UNI, ms=3, label="symmetric–uniform"),
+         Line2D([], [], marker="_", ls="--", lw=1.0, color=C_MOD, ms=5, label="symmetric–lamellar"),
+         Line2D([], [], marker="_", ls=":", lw=1.0, color=C_UM, ms=5, label="uniform–lamellar"),
+         Line2D([], [], marker="^", ls="-.", color=C_MOAT, ms=3, label=r"moat crossover ($Z_{\rm eff}=0$)")]
     ax.legend(handles=h, loc="lower right", fontsize=5.5, frameon=False, handlelength=1.6)
     fig.tight_layout(pad=0.3)
     save(fig, ROOT / "paper" / "figures" / "phase_diagram_prelim")
