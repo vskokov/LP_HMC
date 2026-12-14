@@ -1549,7 +1549,7 @@ locking alone is visible: the layers are pinned by the lattice
 model deep in the ordered region therefore has true long-range order.
 
 Near the junction the layers are softer and the period is longer, so we
-repeat the test with unbiased FA-HMC from lamellar starts close to the
+repeat the test (Fig.~\ref{fig:qlro} and Table~\ref{tab:qlro}) with unbiased FA-HMC from lamellar starts close to the
 symmetric--lamellar line, in boxes that hold an integer number of layers of
 period $10$ or $11$: $(Z,m^2)=(Z_8,-2.50)$ with $L=60$--$120$ and
 $(-1.1,-2.48)$ with $L=50$--$110$ (period $10$) and $L=44$--$88$ (period $11$).
@@ -1575,6 +1575,49 @@ exponent somewhat below the harmonic estimate and suppressed further by
 compression.  The residual strain decreases with $L$ in the same boxes,
 which may account for part of the decay, so at these sizes the data cannot
 separate the two effects.
+
+\begin{figure*}[t]
+ \includegraphics[width=\textwidth]{figures/qlro_junction}
+ \caption{Lamellar order near the junction: unbiased FA-HMC from lamellar starts
+ at $(Z_8,-2.50)$ and $(-1.1,-2.48)$ in boxes with an integer number of layers of
+ period $10$ or $11$.  (a) Bragg weight $A^2=4S(\vec k_0)/V$ normalized to the
+ smallest box of each series, with the harmonic-smectic decay $L^{-\eta}$ of each
+ series (dashed, $\eta$ from the phase-mode fit, Table~\ref{tab:qlro}) and the
+ flat deep-phase series at $(Z,m^2)=(-2,-3)$ (normalized to $L=24$).  (b) Layer
+ strain $c/B$ from the same fit; $c/B>0$ means the box compresses the layers.
+ The legend gives the fitted decay $\eta_\eff$ of $A^2$ and the mean smectic
+ $\eta$ of each series.}
+ \label{fig:qlro}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Phase-mode fits of the Bragg window near the junction
+(Fig.~\ref{fig:qlro}).  $A^2=4S(\vec k_0)/V$ (errors from the block scatter);
+compression and bending moduli of the fluctuating layers relative to mean field;
+layer strain $c/B$; preferred period $2\pi/q_{\rm pref}$, $q_{\rm pref}=k_0(1-c/B)$;
+harmonic-smectic exponent $\eta$.  The $Z=-1.1$, period-$11$ box at $L=110$
+changed to period $10$ during the run and is omitted.}
+\label{tab:qlro}
+\begin{ruledtabular}
+\begin{tabular}{rcccccccc}
+$Z$ & period & $L$ & $A^2$ & $B/B_{\rm MF}$ & $K/K_{\rm MF}$ & $c/B$ & $2\pi/q_{\rm pref}$ & $\eta$\\
+\hline
+$Z_8$ & $10$ & $60$ & $0.402(3)$ & $0.444$ & $0.67$ & $0.093(10)$ & $11.0$ & $0.29$\\
+$Z_8$ & $10$ & $80$ & $0.390(3)$ & $0.421$ & $0.80$ & $0.068(10)$ & $10.7$ & $0.28$\\
+$Z_8$ & $10$ & $100$ & $0.369(2)$ & $0.398$ & $0.88$ & $0.062(10)$ & $10.7$ & $0.29$\\
+$Z_8$ & $10$ & $120$ & $0.346(2)$ & $0.377$ & $0.99$ & $0.053(9)$ & $10.6$ & $0.30$\\
+\hline
+$-1.1$ & $10$ & $50$ & $0.507(1)$ & $0.464$ & $0.62$ & $0.184(5)$ & $12.3$ & $0.23$\\
+$-1.1$ & $10$ & $70$ & $0.496(2)$ & $0.470$ & $0.70$ & $0.157(6)$ & $11.9$ & $0.22$\\
+$-1.1$ & $10$ & $90$ & $0.496(1)$ & $0.458$ & $0.78$ & $0.145(6)$ & $11.7$ & $0.21$\\
+$-1.1$ & $10$ & $110$ & $0.488(1)$ & $0.449$ & $0.81$ & $0.143(6)$ & $11.7$ & $0.21$\\
+\hline
+$-1.1$ & $11$ & $44$ & $0.367(3)$ & $0.352$ & $0.55$ & $0.168(8)$ & $13.2$ & $0.43$\\
+$-1.1$ & $11$ & $66$ & $0.313(2)$ & $0.343$ & $0.60$ & $0.142(13)$ & $12.8$ & $0.49$\\
+$-1.1$ & $11$ & $88$ & $0.299(4)$ & $0.324$ & $0.69$ & $0.123(17)$ & $12.5$ & $0.49$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
 
 \begin{figure*}[t]
  \centering
