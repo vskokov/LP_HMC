@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.4.1)  14 DEC 2026 04:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.4.1)  14 DEC 2026 06:24
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -410,14 +410,7 @@ File: l3backend-pdftex.def 2022-01-12 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count293
 \l__pdf_internal_box=\box67
 )
-(./main.aux
-
-LaTeX Warning: Label `eq:caille' multiply defined.
-
-
-LaTeX Warning: Label `eq:caille@cref' multiply defined.
-
-)
+(./main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 26.
@@ -492,13 +485,13 @@ LaTeX Info: Redefining \nameref on input line 26.
 Class revtex4-2 Info: Taking \maketitle back from hyperref on input line 26.
 \openout3 = `mainNotes.bib'.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 43.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 42.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 43.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 42.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -506,154 +499,197 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\\' on input line 52.
+(hyperref)                removing `\\' on input line 67.
 
 <figures/overview.pdf, id=180, 447.67088pt x 236.76692pt>
 File: figures/overview.pdf Graphic file (type pdf)
 <use figures/overview.pdf>
-Package pdftex.def Info: figures/overview.pdf  used on input line 102.
+Package pdftex.def Info: figures/overview.pdf  used on input line 117.
 (pdftex.def)             Requested size: 510.0pt x 269.74007pt.
 [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2 <./figures/overview.p
 df>] [3] [4] [5]
-Underfull \hbox (badness 2680) in paragraph at lines 496--508
+Underfull \hbox (badness 2680) in paragraph at lines 527--539
 []\OT1/cmr/m/n/10 The con-se-quence be-comes clear when we in-sert
  []
 
 
-Underfull \hbox (badness 1231) in paragraph at lines 509--520
+Underfull \hbox (badness 1231) in paragraph at lines 540--551
 \OT1/cmr/m/n/10 state. Bra-zovskii com-pared one-, two- and three-
  []
 
-<figures/theory_phase_diagram.pdf, id=397, 244.68741pt x 197.47778pt>
+[6]
+<figures/theory_phase_diagram.pdf, id=403, 244.68741pt x 197.47778pt>
 File: figures/theory_phase_diagram.pdf Graphic file (type pdf)
 <use figures/theory_phase_diagram.pdf>
-Package pdftex.def Info: figures/theory_phase_diagram.pdf  used on input line 5
-81.
+Package pdftex.def Info: figures/theory_phase_diagram.pdf  used on input line 6
+12.
 (pdftex.def)             Requested size: 246.0pt x 198.54698pt.
-[6]
 
-LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
- on input line 624.
-
-
-Underfull \hbox (badness 1019) in paragraph at lines 625--630
+Underfull \hbox (badness 1019) in paragraph at lines 656--661
  []\OT1/cmr/m/it/10 Critical end-point. \OT1/cmr/m/n/10 The con-tin-u-ous (3D I
 sing)
  []
 
-<figures/scenarios.pdf, id=431, 503.36057pt x 179.03888pt>
+[7 <./figures/theory_phase_diagram.pdf>]
+<figures/scenarios.pdf, id=465, 503.36057pt x 179.03888pt>
 File: figures/scenarios.pdf Graphic file (type pdf)
 <use figures/scenarios.pdf>
-Package pdftex.def Info: figures/scenarios.pdf  used on input line 664.
+Package pdftex.def Info: figures/scenarios.pdf  used on input line 695.
 (pdftex.def)             Requested size: 510.0pt x 181.40427pt.
-[7 <./figures/theory_phase_diagram.pdf>] [8 <./figures/scenarios.pdf>] [9]
-[10] [11]
-<figures/sk_peak.pdf, id=577, 498.17912pt x 169.47314pt>
+ [8] [9 <./figures/scenarios.pdf>]
+[10] [11] [12]
+
+LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
+ on input line 1170.
+
+<figures/sk_peak.pdf, id=582, 498.17912pt x 169.47314pt>
 File: figures/sk_peak.pdf Graphic file (type pdf)
 <use figures/sk_peak.pdf>
-Package pdftex.def Info: figures/sk_peak.pdf  used on input line 1172.
+Package pdftex.def Info: figures/sk_peak.pdf  used on input line 1215.
 (pdftex.def)             Requested size: 510.0pt x 173.50163pt.
- [12]
 <figures/binder.pdf, id=587, 503.36057pt x 311.12234pt>
 File: figures/binder.pdf Graphic file (type pdf)
 <use figures/binder.pdf>
-Package pdftex.def Info: figures/binder.pdf  used on input line 1218.
+Package pdftex.def Info: figures/binder.pdf  used on input line 1261.
 (pdftex.def)             Requested size: 510.0pt x 315.23277pt.
- [13 <./figures/sk_peak.pdf>] [14 <./figures/binder.pdf>]
-<figures/barriers.pdf, id=702, 503.36057pt x 179.59094pt>
+[13] [14 <./figures/sk_peak.pdf>]
+<figures/barriers.pdf, id=665, 503.36057pt x 179.59094pt>
 File: figures/barriers.pdf Graphic file (type pdf)
 <use figures/barriers.pdf>
-Package pdftex.def Info: figures/barriers.pdf  used on input line 1358.
+Package pdftex.def Info: figures/barriers.pdf  used on input line 1404.
 (pdftex.def)             Requested size: 510.0pt x 181.96362pt.
 
-Overfull \hbox (44.48442pt too wide) in alignment at lines 1376--1388
+Overfull \hbox (44.48442pt too wide) in alignment at lines 1422--1434
  [] [] [] [] [] [] [] [] 
  []
 
-<figures/symlam_profiles.pdf, id=705, 237.49074pt x 302.35962pt>
+[15 <./figures/binder.pdf>]
+<figures/symlam_profiles.pdf, id=713, 237.49074pt x 302.35962pt>
 File: figures/symlam_profiles.pdf Graphic file (type pdf)
 <use figures/symlam_profiles.pdf>
-Package pdftex.def Info: figures/symlam_profiles.pdf  used on input line 1408.
+Package pdftex.def Info: figures/symlam_profiles.pdf  used on input line 1455.
 (pdftex.def)             Requested size: 246.0pt x 313.19627pt.
 
-Underfull \hbox (badness 1515) in paragraph at lines 1417--1450
-\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 :\OT1/cm
-r/m/n/10 40\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 2\OML/cmm/m/i
-t/10 :\OT1/cmr/m/n/10 33)$ at $\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 1\OML/cmm/m/
-it/10 :\OT1/cmr/m/n/10 25$, $(\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 2\OML/cmm/m/i
-t/10 :\OT1/cmr/m/n/10 38\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 
-2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 30)$ at $\OML/cmm/m/it/10 Z[]$ \OT1/cmr/m/n/
-10 and
+Underfull \hbox (badness 4752) in paragraph at lines 1464--1500
+\OT1/cmr/m/n/10 at $\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 :\OT1
+/cmr/m/n/10 5$, $(\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 :\OT1/c
+mr/m/n/10 75\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 1\OML/cmm/m/
+it/10 :\OT1/cmr/m/n/10 68)$ at $\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 2\OML/cmm/m
+/it/10 :\OT1/cmr/m/n/10 25$, $(\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 1\OML/cmm/m/
+it/10 :\OT1/cmr/m/n/10 91\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10
+ 1\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 86)$
  []
 
-[15] [16 <./figures/barriers.pdf>]
+
+Underfull \hbox (badness 1867) in paragraph at lines 1464--1500
+\OT1/cmr/m/n/10 at $\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 2$, $(\OMS/cmsy/m/n/10 
+^^@\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 05\OML/cmm/m/it/10 ; \OMS
+/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 00)$ at $\OM
+S/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 75$, $(\OMS
+/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 25\OML/cmm/m
+/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10
+ 20)$ at
+ []
+
+[16 <./figures/barriers.pdf>]
 
 LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
- on input line 1504.
+ on input line 1500.
 
-<figures/lamellar_order.pdf, id=793, 503.36057pt x 169.47314pt>
+[17 <./figures/symlam_profiles.pdf>]
+<figures/lamellar_order.pdf, id=835, 503.36057pt x 169.47314pt>
 File: figures/lamellar_order.pdf Graphic file (type pdf)
 <use figures/lamellar_order.pdf>
-Package pdftex.def Info: figures/lamellar_order.pdf  used on input line 1523.
+Package pdftex.def Info: figures/lamellar_order.pdf  used on input line 1573.
 (pdftex.def)             Requested size: 510.0pt x 171.71216pt.
-<figures/lamellar_profiles.pdf, id=797, 503.36057pt x 179.24179pt>
+<figures/qlro_junction.pdf, id=842, 489.2679pt x 155.38051pt>
+File: figures/qlro_junction.pdf Graphic file (type pdf)
+<use figures/qlro_junction.pdf>
+Package pdftex.def Info: figures/qlro_junction.pdf  used on input line 1630.
+(pdftex.def)             Requested size: 510.0pt x 161.96887pt.
+
+Overfull \hbox (30.97925pt too wide) in alignment at lines 1652--1668
+ [] [] [] [] [] [] [] [] [] 
+ []
+
+<figures/lamellar_profiles.pdf, id=847, 503.36057pt x 179.24179pt>
 File: figures/lamellar_profiles.pdf Graphic file (type pdf)
 <use figures/lamellar_profiles.pdf>
-Package pdftex.def Info: figures/lamellar_profiles.pdf  used on input line 1553
+Package pdftex.def Info: figures/lamellar_profiles.pdf  used on input line 1674
 .
 (pdftex.def)             Requested size: 510.0pt x 181.60983pt.
-[17 <./figures/symlam_profiles.pdf>] [18 <./figures/lamellar_order.pdf> <./figu
-res/lamellar_profiles.pdf>]
-<figures/coexistence.pdf, id=936, 450.37427pt x 282.30846pt>
+[18] [19 <./figures/lamellar_order.pdf> <./figures/qlro_junction.pdf>]
+<figures/coexistence.pdf, id=939, 450.37427pt x 282.30846pt>
 File: figures/coexistence.pdf Graphic file (type pdf)
 <use figures/coexistence.pdf>
-Package pdftex.def Info: figures/coexistence.pdf  used on input line 1622.
+Package pdftex.def Info: figures/coexistence.pdf  used on input line 1743.
 (pdftex.def)             Requested size: 510.0pt x 319.70267pt.
-<figures/phase_diagram_prelim.pdf, id=943, 241.38179pt x 424.31525pt>
+ [20 <./figures/lamellar_profiles.pdf>]
+<figures/phase_diagram_prelim.pdf, id=998, 241.38179pt x 424.31525pt>
 File: figures/phase_diagram_prelim.pdf Graphic file (type pdf)
 <use figures/phase_diagram_prelim.pdf>
 Package pdftex.def Info: figures/phase_diagram_prelim.pdf  used on input line 1
-704.
+831.
 (pdftex.def)             Requested size: 246.0pt x 432.43971pt.
 
+Underfull \hbox (badness 1308) in paragraph at lines 1844--1844
+\OT1/cmr/m/n/9 an in-te-rior max-i-mum), con-tin-u-ous (Sec. [][]VIB[][]). Or-a
+nge:
+ []
 
-LaTeX Warning: Float too large for page by 26.18971pt on input line 1727.
-
-[19] [20 <./figures/coexistence.pdf>]
-
-LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
- on input line 1796.
-
-[21]
+[21 <./figures/coexistence.pdf>]
 
 LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
- on input line 1909.
-
-
-LaTeX Warning: Reference `sec:phononsExplicit' on page 1 undefined on input lin
-e 2062.
+ on input line 1869.
 
 [22]
 
 LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
- on input line 2063.
+ on input line 1943.
 
 [23]
 
 LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
- on input line 2129.
-
-
-Underfull \hbox (badness 1331) in paragraph at lines 2142--2144
-[]\OT1/cmr/m/n/10 We now de-rive the phonon dis-per-sion. A one-
- []
+ on input line 2055.
 
 [24]
 
 LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
- on input line 2226.
+ on input line 2179.
 
-(./main.bbl
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 2213.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 2213.
+
+
+LaTeX Warning: Reference `sec:phononsExplicit' on page 1 undefined on input lin
+e 2215.
+
+[25]
+
+LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
+ on input line 2265.
+
+
+Underfull \hbox (badness 1331) in paragraph at lines 2295--2297
+[]\OT1/cmr/m/n/10 We now de-rive the phonon dis-per-sion. A one-
+ []
+
+[26]
+
+LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
+ on input line 2362.
+
+(./main.bbl [27]
+
+LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
+ on input line 199.
+
+
 Underfull \hbox (badness 2237) in paragraph at lines 257--263
  \OT1/cmr/m/n/9 in QCD, [][]Phys-i-cal Re-view D \OT1/cmr/bx/n/9 110\OT1/cmr/m/
 n/9 , 036018 (2024)[][],
@@ -676,11 +712,6 @@ Underfull \hbox (badness 1264) in paragraph at lines 277--284
 9 (2002)[][], [][]arXiv:cond-
  []
 
-[25]
-
-LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
- on input line 284.
-
 
 Underfull \hbox (badness 3849) in paragraph at lines 336--343
  \OT1/cmr/m/n/9 gu-shev, The Lif-shitz Regime and its Ex-per-i-men-
@@ -701,34 +732,31 @@ Underfull \hbox (badness 1325) in paragraph at lines 468--475
  \OT1/cmr/m/n/9 Lif-shitz Be-hav-ior in Block Copolymer-Homopolymer
  []
 
-[26]
+[28]
 
 LaTeX Warning: A float is stuck (cannot be placed); try class option [floatfix]
- on input line 700.
+ on input line 637.
 
 
-Underfull \hbox (badness 1194) in paragraph at lines 721--729
+Underfull \hbox (badness 1194) in paragraph at lines 736--744
  []\OT1/cmr/m/n/9 T.-G. Lee, E. Nakano, Y. Tsue, T. Tat-sumi, and
  []
 
-) [27] [28 <./figures/phase_diagram_prelim.pdf>] (./main.aux)
+) [29] [30 <./figures/phase_diagram_prelim.pdf>] (./main.aux)
 
 LaTeX Warning: There were undefined references.
 
-
-LaTeX Warning: There were multiply-defined labels.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: BC731C5F5E6405EFF99747F63C38C7D2;8231.
+(rerunfilecheck)             Checksum: 0064980F9D4834BBE52EBD4387A782CF;8547.
  ) 
 Here is how much of TeX's memory you used:
- 14328 strings out of 478287
- 229073 string characters out of 5849290
- 582369 words of memory out of 5000000
- 32127 multiletter control sequences out of 15000+600000
+ 14355 strings out of 478287
+ 229628 string characters out of 5849290
+ 581771 words of memory out of 5000000
+ 32148 multiletter control sequences out of 15000+600000
  482761 words of font info for 77 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 60i,14n,63p,1657b,631s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 60i,14n,63p,1610b,618s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}</usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/tex
 mf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dis
@@ -759,10 +787,10 @@ ts/type1/public/amsfonts/cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/type
 1/public/amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /public/amsfonts/symbols/msbm10.pfb></usr/share/texmf/fonts/type1/public/cm-sup
 er/sfrm1000.pfb>
-Output written on main.pdf (28 pages, 1173400 bytes).
+Output written on main.pdf (30 pages, 1195931 bytes).
 PDF statistics:
- 1504 PDF objects out of 1728 (max. 8388607)
- 1266 compressed objects within 13 object streams
- 212 named destinations out of 1000 (max. 500000)
- 384 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1560 PDF objects out of 1728 (max. 8388607)
+ 1315 compressed objects within 14 object streams
+ 217 named destinations out of 1000 (max. 500000)
+ 389 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{65}%
+\begin{thebibliography}{66}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -585,6 +585,21 @@
   {\bibinfo  {journal} {Physics Letters B}\ }\textbf {\bibinfo {volume}
   {195}},\ \bibinfo {pages} {216} (\bibinfo {year} {1987})}\BibitemShut
   {NoStop}%
+\bibitem [{\citenamefont {Batrouni}\ \emph {et~al.}(1985)\citenamefont
+  {Batrouni}, \citenamefont {Katz}, \citenamefont {Kronfeld}, \citenamefont
+  {Lepage}, \citenamefont {Svetitsky},\ and\ \citenamefont
+  {Wilson}}]{Batrouni:1985jn}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.~G.}\ \bibnamefont
+  {Batrouni}}, \bibinfo {author} {\bibfnamefont {G.~R.}\ \bibnamefont {Katz}},
+  \bibinfo {author} {\bibfnamefont {A.~S.}\ \bibnamefont {Kronfeld}}, \bibinfo
+  {author} {\bibfnamefont {G.~P.}\ \bibnamefont {Lepage}}, \bibinfo {author}
+  {\bibfnamefont {B.}~\bibnamefont {Svetitsky}},\ and\ \bibinfo {author}
+  {\bibfnamefont {K.~G.}\ \bibnamefont {Wilson}},\ }\bibfield  {title}
+  {\bibinfo {title} {{Langevin Simulations of Lattice Field Theories}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.32.2736} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {32}},\ \bibinfo
+  {pages} {2736} (\bibinfo {year} {1985})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Torrie}\ and\ \citenamefont
   {Valleau}(1977)}]{Torrie1977}%
   \BibitemOpen
