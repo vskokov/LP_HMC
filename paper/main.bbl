@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{54}%
+\begin{thebibliography}{65}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -352,7 +352,7 @@
   Institute---Selected Papers} (World Scientific, 1996), p.~109}\BibitemShut
   {NoStop}%
 \bibitem [{\citenamefont {Chaikin}\ and\ \citenamefont
-  {Lubensky}(1995)}]{Chaikin1995}%
+  {Lubensky}(1995{\natexlab{a}})}]{Chaikin1995}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.~M.}\ \bibnamefont
   {Chaikin}}\ and\ \bibinfo {author} {\bibfnamefont {T.~C.}\ \bibnamefont
@@ -380,9 +380,9 @@
   {https://doi.org/10.1103/physreva.26.915} {\bibfield  {journal} {\bibinfo
   {journal} {Physical Review A}\ }\textbf {\bibinfo {volume} {26}},\ \bibinfo
   {pages} {915} (\bibinfo {year} {1982})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Hidaka}\ \emph {et~al.}(2015)\citenamefont {Hidaka},
-  \citenamefont {Kamikado}, \citenamefont {Kanazawa},\ and\ \citenamefont
-  {Noumi}}]{Hidaka2015}%
+\bibitem [{\citenamefont {Hidaka}\ \emph
+  {et~al.}(2015{\natexlab{a}})\citenamefont {Hidaka}, \citenamefont {Kamikado},
+  \citenamefont {Kanazawa},\ and\ \citenamefont {Noumi}}]{Hidaka2015}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
   {Hidaka}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Kamikado}},
@@ -392,11 +392,11 @@
   spatially modulated chiral condensates}},\ }\href
   {https://doi.org/10.1103/physrevd.92.034003} {\bibfield  {journal} {\bibinfo
   {journal} {Physical Review D}\ }\textbf {\bibinfo {volume} {92}},\ \bibinfo
-  {pages} {034003} (\bibinfo {year} {2015})},\ \Eprint
+  {pages} {034003} (\bibinfo {year} {2015}{\natexlab{a}})},\ \Eprint
   {https://arxiv.org/abs/1505.00848} {arXiv:1505.00848} \BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Lee}\ \emph {et~al.}(2015)\citenamefont {Lee},
-  \citenamefont {Nakano}, \citenamefont {Tsue}, \citenamefont {Tatsumi},\ and\
-  \citenamefont {Friman}}]{Lee2015}%
+\bibitem [{\citenamefont {Lee}\ \emph {et~al.}(2015{\natexlab{a}})\citenamefont
+  {Lee}, \citenamefont {Nakano}, \citenamefont {Tsue}, \citenamefont
+  {Tatsumi},\ and\ \citenamefont {Friman}}]{Lee2015}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.-G.}\ \bibnamefont
   {Lee}}, \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Nakano}},
@@ -407,7 +407,7 @@
   chiral condensed phase}},\ }\href
   {https://doi.org/10.1103/physrevd.92.034024} {\bibfield  {journal} {\bibinfo
   {journal} {Physical Review D}\ }\textbf {\bibinfo {volume} {92}},\ \bibinfo
-  {pages} {034024} (\bibinfo {year} {2015})},\ \Eprint
+  {pages} {034024} (\bibinfo {year} {2015}{\natexlab{a}})},\ \Eprint
   {https://arxiv.org/abs/1504.03185} {arXiv:1504.03185} \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Pisarski}\ \emph {et~al.}(2020)\citenamefont
   {Pisarski}, \citenamefont {Tsvelik},\ and\ \citenamefont
@@ -666,4 +666,114 @@
   {\bibfield  {journal} {\bibinfo  {journal} {Physical Review Letters}\
   }\textbf {\bibinfo {volume} {63}},\ \bibinfo {pages} {1195} (\bibinfo {year}
   {1989})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {de~Gennes}\ and\ \citenamefont
+  {Prost}(1993)}]{deGennesProst:1993}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.~G.}\ \bibnamefont
+  {de~Gennes}}\ and\ \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Prost}},\ }\href {https://doi.org/10.1093/oso/9780198520245.001.0001} {\emph
+  {\bibinfo {title} {{The Physics of Liquid Crystals}}}},\ \bibinfo {edition}
+  {2nd}\ ed.\ (\bibinfo  {publisher} {Oxford University Press},\ \bibinfo
+  {year} {1993})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Chaikin}\ and\ \citenamefont
+  {Lubensky}(1995{\natexlab{b}})}]{ChaikinLubensky:1995}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.~M.}\ \bibnamefont
+  {Chaikin}}\ and\ \bibinfo {author} {\bibfnamefont {T.~C.}\ \bibnamefont
+  {Lubensky}},\ }\href {https://doi.org/10.1017/cbo9780511813467} {\emph
+  {\bibinfo {title} {{Principles of Condensed Matter Physics}}}}\ (\bibinfo
+  {publisher} {Cambridge University Press},\ \bibinfo {year}
+  {1995})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Baym}\ \emph {et~al.}(1982)\citenamefont {Baym},
+  \citenamefont {Friman},\ and\ \citenamefont {Grinstein}}]{Baym:1982ca}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Baym}}, \bibinfo {author} {\bibfnamefont {B.~L.}\ \bibnamefont {Friman}},\
+  and\ \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Grinstein}},\
+  }\bibfield  {title} {\bibinfo {title} {{FLUCTUATIONS AND LONG RANGE ORDER IN
+  FINITE TEMPERATURE PION CONDENSATES}},\ }\href
+  {https://doi.org/10.1016/0550-3213(82)90239-5} {\bibfield  {journal}
+  {\bibinfo  {journal} {Nucl. Phys. B}\ }\textbf {\bibinfo {volume} {210}},\
+  \bibinfo {pages} {193} (\bibinfo {year} {1982})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Hidaka}\ \emph
+  {et~al.}(2015{\natexlab{b}})\citenamefont {Hidaka}, \citenamefont {Kamikado},
+  \citenamefont {Kanazawa},\ and\ \citenamefont {Noumi}}]{Hidaka:2015xza}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Hidaka}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Kamikado}},
+  \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Kanazawa}},\ and\
+  \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Noumi}},\ }\bibfield
+  {title} {\bibinfo {title} {{Phonons, pions and quasi-long-range order in
+  spatially modulated chiral condensates}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.92.034003} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {92}},\ \bibinfo
+  {pages} {034003} (\bibinfo {year} {2015}{\natexlab{b}})},\ \Eprint
+  {https://arxiv.org/abs/1505.00848} {arXiv:1505.00848 [hep-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Lee}\ \emph {et~al.}(2015{\natexlab{b}})\citenamefont
+  {Lee}, \citenamefont {Nakano}, \citenamefont {Tsue}, \citenamefont
+  {Tatsumi},\ and\ \citenamefont {Friman}}]{Lee:2015bva}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.-G.}\ \bibnamefont
+  {Lee}}, \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Nakano}},
+  \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Tsue}}, \bibinfo {author}
+  {\bibfnamefont {T.}~\bibnamefont {Tatsumi}},\ and\ \bibinfo {author}
+  {\bibfnamefont {B.}~\bibnamefont {Friman}},\ }\bibfield  {title} {\bibinfo
+  {title} {{Landau-Peierls instability in a Fulde-Ferrell type inhomogeneous
+  chiral condensed phase}},\ }\href
+  {https://doi.org/10.1103/PhysRevD.92.034024} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {92}},\ \bibinfo
+  {pages} {034024} (\bibinfo {year} {2015}{\natexlab{b}})},\ \Eprint
+  {https://arxiv.org/abs/1504.03185} {arXiv:1504.03185 [hep-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Goldstone}(1961)}]{Goldstone:1961eq}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Goldstone}},\ }\bibfield  {title} {\bibinfo {title} {{Field Theories with
+  Superconductor Solutions}},\ }\href {https://doi.org/10.1007/BF02812722}
+  {\bibfield  {journal} {\bibinfo  {journal} {Nuovo Cim.}\ }\textbf {\bibinfo
+  {volume} {19}},\ \bibinfo {pages} {154} (\bibinfo {year} {1961})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Goldstone}\ \emph {et~al.}(1962)\citenamefont
+  {Goldstone}, \citenamefont {Salam},\ and\ \citenamefont
+  {Weinberg}}]{Goldstone:1962es}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Goldstone}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Salam}},\
+  and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Weinberg}},\
+  }\bibfield  {title} {\bibinfo {title} {{Broken Symmetries}},\ }\href
+  {https://doi.org/10.1103/PhysRev.127.965} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev.}\ }\textbf {\bibinfo {volume} {127}},\ \bibinfo {pages}
+  {965} (\bibinfo {year} {1962})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Peierls}(1935)}]{Peierls:1935}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.~E.}\ \bibnamefont
+  {Peierls}},\ }\bibfield  {title} {\bibinfo {title} {{Quelques propri\'et\'es
+  typiques des corps solides}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+   {journal} {Ann. Inst. Henri Poincar\'e}\ }\textbf {\bibinfo {volume} {5}},\
+  \bibinfo {pages} {177} (\bibinfo {year} {1935})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Landau}(1937)}]{Landau:1937}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~D.}\ \bibnamefont
+  {Landau}},\ }\bibfield  {title} {\bibinfo {title} {{Zur Theorie der
+  Phasenumwandlungen II}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Z. Sowjetunion}\ }\textbf {\bibinfo {volume} {11}},\
+  \bibinfo {pages} {26} (\bibinfo {year} {1937})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Caill\'e}(1972)}]{Caille:1972}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Caill\'e}},\ }\bibfield  {title} {\bibinfo {title} {{Remarques sur la
+  diffusion des rayons X dans les smectiques A}},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {C. R. Acad. Sci. Paris S\'er. B}\ }\textbf
+  {\bibinfo {volume} {274}},\ \bibinfo {pages} {891} (\bibinfo {year}
+  {1972})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Landau}\ and\ \citenamefont
+  {Lifshitz}(1980)}]{LandauLifshitz:SP1}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~D.}\ \bibnamefont
+  {Landau}}\ and\ \bibinfo {author} {\bibfnamefont {E.~M.}\ \bibnamefont
+  {Lifshitz}},\ }\href {https://doi.org/10.1016/C2009-0-24487-4} {\emph
+  {\bibinfo {title} {{Statistical Physics, Part 1}}}},\ \bibinfo {edition}
+  {3rd}\ ed.\ (\bibinfo  {publisher} {Pergamon},\ \bibinfo {year}
+  {1980})\BibitemShut {NoStop}%
 \end{thebibliography}%

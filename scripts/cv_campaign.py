@@ -1138,7 +1138,7 @@ def stage_rows(stage: str) -> list[dict]:
         # hold period-10 lamellae (L20 n=2, L30 n=3), FA-HMC, transport gate min_rt 0.3.  Masses:
         # the L=48 coexistence bracket moves from (-2.38, -2.30) at Z8 to (-2.45, -2.40) at -1.1,
         # and m_eq(Z8) = -2.301 (L20), -2.291 (L28), so m_eq(-1.1) ~ -2.42 +- 0.03.  L40 follows
-        # (Hazel) once L20/L30 fix m_eq.
+        # (Hazel) once L20/L30 fix m_eq.  Decided 2026-12-14 (user): no L40 row.
         FA = (1.0, -1.0, 0.5, 0.12, 13)
         pts = ((20, -2.39), (20, -2.44), (30, -2.40), (30, -2.43))
         caps = {20: 600000, 30: 1100000}
