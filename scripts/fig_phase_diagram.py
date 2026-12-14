@@ -172,7 +172,7 @@ def slam_brackets() -> list[tuple[float, float | None, float | None]]:
 
 def symlam_fit(lam, SL):
     """Smooth curve through the large-box symmetric <-> lamellar data: a weighted cubic
-    smoothing spline (scipy UnivariateSpline, smoothing s = 2N) through the L = 48 bracket
+    smoothing spline (scipy UnivariateSpline, smoothing s = N) through the L = 48 bracket
     midpoints (sigma = width/sqrt(12); open brackets closed by the unbiased L = 48 chains)
     and the L = 30 umbrella m_eq at Z = -2.  The L = 20 umbrella points are shown but not
     fitted (single small size).  A global polynomial cannot follow the upturn of the line
@@ -186,7 +186,7 @@ def symlam_fit(lam, SL):
         return None
     pts.sort()
     Z, m, s = map(np.array, zip(*pts))
-    sp = UnivariateSpline(Z, m, w=1 / s, k=3, s=2 * len(Z))
+    sp = UnivariateSpline(Z, m, w=1 / s, k=3, s=len(Z))
     for Zb, lo, hi in SL:
         if Zb > -1.1 + 1e-6:
             continue
@@ -342,7 +342,7 @@ def main() -> int:
     ax.text(-2.5, -3.7, "lamellar", ha="center", fontsize=8)
     ax.text(0.02, 0.98, "(a)", transform=ax.transAxes, va="top", fontsize=8)
 
-    zx, zy = (-1.16, -0.90), (-3.03, -2.30)
+    zx, zy = (-1.16, -0.90), (-3.03, -2.26)
     from matplotlib.patches import Rectangle
     ax.add_patch(Rectangle((zx[0], zy[0]), zx[1] - zx[0], zy[1] - zy[0], fill=False, ec="0.5", lw=0.5, ls="--"))
     draw(bx, U, lam, H, inset=True, UL=UL, MO=MO, SL=SL, JP=JP)
@@ -354,7 +354,7 @@ def main() -> int:
     bx.set_ylim(*zy)
     bx.set_xlabel(r"$Z$")
     bx.set_ylabel(r"$m^2$")
-    bx.text(0.02, 0.98, "(b)", transform=bx.transAxes, va="top", fontsize=8)
+    bx.text(0.98, 0.98, "(b)", transform=bx.transAxes, va="top", ha="right", fontsize=8)
     from matplotlib.lines import Line2D as _L
     bx.legend(handles=[_L([], [], marker="o", ls="", mfc="white", mec="0.35", ms=3.2, label="symmetric"),
                        _L([], [], marker="s", ls="", mfc=C_MOD, mec=C_MOD, ms=3.2, label="lamellar"),

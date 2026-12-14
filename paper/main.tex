@@ -1489,11 +1489,23 @@ starts half disordered and half lamellar, with the wave number closest to
 the moat, and plain HMC decides which phase grows.  The brackets are
 $-0.80<m^2<-0.70$ at $Z=-3$, $(-1.45,-1.40)$ at $-2.5$, $(-1.75,-1.68)$ at
 $-2.25$, $(-1.91,-1.86)$ at $-2$, $(-2.05,-2.00)$ at $-1.75$, $(-2.25,-2.20)$ at
-$-1.5$, $(-2.40,-2.33)$ at $-1.25$, $(-2.38,-2.30)$ at $Z_8$, $(-2.36,-2.32)$ at
-$-1.15$, $(-2.40,-2.38)$ at $-1.125$ and $(-2.45,-2.42)$ at $-1.1$.  At $Z=-2$
+$-1.5$, $(-2.40,-2.33)$ at $-1.25$, $(-2.38,-2.30)$ at $Z_8$, $(-2.34,-2.32)$ at
+$-1.15$, $(-2.36,-2.32)$ at $-1.1375$, $(-2.34,-2.30)$ at $-1.125$ and
+$(-2.38,-2.34)$ at $-1.1$.  Near the junction the number of layers in the box
+matters, because the preferred period grows there (Sec.~\ref{sec:sk}).  At
+$-1.125\le Z\le-1.0875$ boxes with six layers (period $8$) end symmetric at
+masses where boxes with five layers (period $9.6$) end lamellar, by up to
+$0.08$ in $m^2$; boxes with four layers (period $12$) end symmetric there as
+well.  Since the free energy of the lamellar phase is its minimum over the
+period, a point counts as lamellar if the lamellae win at any period we
+tested, and as symmetric only if the symmetric phase wins at all of them.
+With this rule the line is smooth and almost flat, $m^2\approx-2.33$ to
+$-2.37$, between $Z=-1.25$ and $-1.1$.  For the uniform--lamellar boxes the
+layer count makes no difference: five- and six-layer boxes give the same
+brackets.  At $Z=-2$
 the bracket contains the umbrella value $-1.863$, which validates the
 method.  Near the junction the band-umbrella masses of the small boxes lie
-above the $L=48$ brackets and move down with $L$ ($-2.271$ and $-2.333$ at
+above the $L=48$ brackets and move down toward them with $L$ ($-2.271$ and $-2.333$ at
 $Z=-1.1$ for $L=20$ and $30$), the finite-size shift expected for a
 first-order line.  The line is shown in Fig.~\ref{fig:pd-prelim}, with a smooth fit
 through the large-box data.
@@ -1769,7 +1781,7 @@ for lamellar order.  Figure~\ref{fig:pd-prelim}(b) shows the winning phase at
 every simulated point.
 
 The lamellar region ends in a pocket.  At $Z=-1.1$ lamellae occupy
-$-2.80\lesssim m^2\lesssim-2.45$ and border both other phases: the symmetric
+$-2.80\lesssim m^2\lesssim-2.38$ and border both other phases: the symmetric
 phase above, the uniform phase below (it wins at $-2.85$).  At $Z=-1.075$ and
 $-1.05$ lamellae still win between $-2.40$ and $-2.70$ and between $-2.50$
 and $-2.62$, respectively, but below them the symmetric phase returns: it
@@ -1841,7 +1853,8 @@ Figure~\ref{fig:pd-prelim} collects the lattice results.
  $Z=-Z_\eff(0,m^2)$.  The mean-field Lifshitz point is at the origin.  (b)
  Enlargement of the dashed box in (a), the junction region: each symbol is
  the phase that wins the $L=48$ and $64$ direct-coexistence boxes at that point (open
- circles symmetric, squares lamellar, diamonds uniform, grey split).}
+ circles symmetric, squares lamellar, diamonds uniform, grey split); a point is
+ lamellar if the lamellae win at any of the box periods tested (Sec.~\ref{sec:symlam}).}
  \label{fig:pd-prelim}
 \end{figure}
 The comparison with the analytic treatments of Sec.~\ref{sec:fluct} can be
@@ -2212,7 +2225,7 @@ $^a$\,At $r=1$.\quad $^b$\,At $r=2$.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{To be deleted (verbatim copy paste from $N=2$ frg draft): Phonons and phonon dispersion}
 \label{sec:phonons}
-In this section we discuss the spontaneous breaking of translation and rotation invariance by a modulated ground state. As for any continuous symmetry, the breaking leads to a gapless Goldstone mode, the phonon. Its dispersion, however, is unusual: it is quadratic in the momentum along the modulation and quartic in the momenta perpendicular to it. These properties are standard in the theory of smectic liquid crystals and other modulated phases~\cite{deGennesProst:1993,ChaikinLubensky:1995}, and they were worked out for pion condensates~\cite{Baym:1982ca} and for spatially modulated chiral condensates~\cite{Hidaka:2015xza,Lee:2015bva}. We review them here for a general scalar theory, in terms of the effective action, which is the form in which they enter our fRG analysis. In \cref{sec:phononsExplicit} we construct the phonon explicitly for the helix of the $O(2)$ model. \reply{sec:phononsExplicit (the $O(2)$ helix) is not in this file, so this reference is undefined.  I added the missing citation keys of this section to refs.bib and the cleveref package and the vb, vu and imag macros to the preamble so it compiles.  The duplicate label eq:caille below is now eq:caille-phonon.  This section refers to ``our fRG analysis'', which is not part of this paper, and its conclusion that one-dimensional modulated long-range order is impossible in three dimensions holds in the continuum; on the lattice it is modified by orientational locking and pinning (Secs.~\ref{sec:smectic} and \ref{sec:lro}).  Its $B_\perp$ corresponds to $D$ of Sec.~\ref{sec:smectic}.}
+In this section we discuss the spontaneous breaking of translation and rotation invariance by a modulated ground state. As for any continuous symmetry, the breaking leads to a gapless Goldstone mode, the phonon. Its dispersion, however, is unusual: it is quadratic in the momentum along the modulation and quartic in the momenta perpendicular to it. These properties are standard in the theory of smectic liquid crystals and other modulated phases~\cite{deGennesProst:1993,ChaikinLubensky:1995}, and they were worked out for pion condensates~\cite{Baym:1982ca} and for spatially modulated chiral condensates~\cite{Hidaka:2015xza,Lee:2015bva}. We review them here for a general scalar theory, in terms of the effective action, which is the form in which they enter our fRG analysis. In \cref{sec:phononsExplicit} we construct the phonon explicitly for the helix of the $O(2)$ model. 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Broken translation invariance and the emergence of phonons}
