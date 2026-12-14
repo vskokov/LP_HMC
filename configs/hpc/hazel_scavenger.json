@@ -2,7 +2,7 @@
   "_comment": "Hazel scavenger_gpu (pilot, granted on request; check `sqos`). Same partition and 2 h self-continuing jobs as hazel.json; only the QOS differs. Preemption (hpc.ncsu.edu/RunningJobs/Preemptable.php): not before 30 min, then a signal, 5 min grace, requeue with the same job ID and the batch script re-run from line 1 -> the run resumes from its last checkpoint. Never add --no-requeue. Long jobs are not scheduled: keep time <= 2 h.",
   "partition": "gpu_partners",
   "qos": "scavenger_gpu",
-  "gpu_type": "l40s,h100,h200,rtx_6000_pro",
+  "gpu_type": "l40s,h100,rtx_6000_pro",
   "time": "02:00:00",
   "runtime_minutes": 90,
   "mem": "16G",
