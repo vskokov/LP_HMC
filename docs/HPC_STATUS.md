@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-14 22:06 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-14 23:10 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -48,7 +48,7 @@ Generated 2026-12-14 22:06 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, h100 2, l40s 1
+Running GPUs: N/A 1
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -121,9 +121,9 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L30/m2m2p28_s2330 | complete | collect | 771000 | 4000 | 0.798 / 0.714 | 0.386 | 0 | 0.1043 | 18 |
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
-| Zm1p1716/L40/m2m2p285_s2360 | R h100 | therm | 1297000 | 0 | 0.798 / 0.700 | 0.405 | 0 | 0.08372 | 91 |
-| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 1145000 | 0 | 0.800 / 0.784 | 0.405 | 0 | 0.08372 | 76 |
-| Zm1p1716/L40/m2m2p315_s2380 | R h100 | therm | 1203000 | 0 | 0.800 / 0.781 | 0.404 | 3 | 0.08372 | 84 |
+| Zm1p1716/L40/m2m2p285_s2360 | PD l40s | therm | 1309000 | 0 | 0.800 / 0.786 | 0.405 | 0 | 0.08372 | 91 |
+| Zm1p1716/L40/m2m2p3_s2370 | PD rtx_6000_pro | therm | 1149297 | 0 | 0.799 / 0.741 | 0.405 | 0 | 0.08206 | 77 |
+| Zm1p1716/L40/m2m2p315_s2380 | PD l40s | therm | 1215484 | 0 | 0.801 / 0.775 | 0.404 | 3 | 0.08372 | 85 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -603,9 +603,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-## 2026-12-10 16:07 UTC
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineC/Zm0p6/L48/m2m1p872_s6660_ordered
-
 - 2026-12-10 16:15 UTC: COMPLETE ulineC/Zm0p6/L48/m2m1p872_s6660_ordered — 266000 sweeps, HMC 0.801/0.705, min swap 0.387 (med 0.464), 28 continuations; sacct: 28 jobs, 2026-12-07 11:07 → 2026-12-10 10:59, 42.2 GPU-h. ulineC Zm0p6/L48 set 4/4 — sync 2580673 submitted. ulineC 20/32 (24 on Hazel; remaining 4 = Zm0p8/L48).
 ## 2026-12-10 17:10 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineC/Zm0p8/L48/m2m2p196_s6620_ordered
@@ -662,4 +659,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## 2026-12-14 08:08 UTC
 - User approved dropping h200 from the scavenger GPU list. configs/hpc/hazel_scavenger.json gpu_type now l40s,h100,rtx_6000_pro (commit above, pushed). bline3 L40 job.sh refreshed (only the pick-gpu list changed; backups job.sh.bak_noh200). ops/gpu_fill.sh: h200 no longer a target of the QOSGrpGRES rotation (backup gpu_fill.sh.bak_noh200). Reason: continuations picked H200 (most idle cards) but the shared scavenger H200 limit (4) was nearly always full; ~12 blocked continuations on 12-12/13.
+
+## 2026-12-14 23:08 UTC
+- dedupe cvu_bline3_Zm1p1716_L40_m2m2p315_s2380: stale requeued job 2795335 pending next to newer 2797418 (none running); cancelled 2795335
 
