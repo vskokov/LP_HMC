@@ -54,7 +54,7 @@ Submit ACTIVE stages in the order listed. When the queue is congested, earlier r
 | — | `trip10` | **LOCAL (r29)** | 11 | — | n=5/n=4 period checks of the sym–lam line near the junction. Never submit on Hazel. |
 | — | `trip11` | **NCSHARE (r29)** | 8 | — | n=5 repeats of the uni–lam boxes. Never submit on Hazel. |
 | — | `trip12` | **LOCAL (r30)** | 4 | — | L=64 sym–lam boxes near the junction. Never submit on Hazel. |
-| — | `trip13` | **NCSHARE (r30)** | 4 | — | L=64 sym–lam boxes near the junction. Never submit on Hazel. |
+| — | `trip13` | **LOCAL (r30; NCShare group QOS cap hit)** | 4 | — | L=64 sym–lam boxes near the junction. Never submit on Hazel. |
 | — | `bline11b` | **NCSHARE (r28)** | 3 | — | Z = −1.1 symmetric→lamellar barrier, rows at the L20/L30 transition masses. Never submit on Hazel. |
 | — | `uline40` | **DROPPED (r17)** | 4 | — | Never prepared; replaced by `ulineJ`. Do not prepare or submit. |
 | 5m | `b15` | **ACTIVE (new, r16)** | 5 | symmetric→lamellar barrier vs L at Z = −1.5 | Band CV k̂² ∈ [0.45, 0.85]; L20 (m² −2.17, −2.23), L28 (−2.20), L32 (−2.19, −2.23); caps as `bline`. Same submission rule as `uline40`. Priority after `bline2`. |

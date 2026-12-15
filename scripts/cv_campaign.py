@@ -761,7 +761,7 @@ def stage_rows(stage: str) -> list[dict]:
     if stage in ("trip12", "trip13"):
         # User, 2026-12-14: second box size for the period-checked sym-lam line near the junction.
         # L=64, n=7 (period 9.14, closest to the n=5 L=48 period 9.6), symslab, FA-HMC, 8000 samples
-        # as junc5.  trip12 LOCAL (Z=-1.1, -1.0875), trip13 NCSHARE (Z=-1.125, -1.15); masses = the
+        # as junc5.  trip12 LOCAL (Z=-1.1, -1.0875), trip13 (Z=-1.125, -1.15) LOCAL after the NCShare group QOS cap (216000 billing-min) was hit 2026-12-14; masses = the
         # L=48 brackets.
         FA = (1.0, -1.0, 0.5, 0.12, 13)
         if stage == "trip12":
