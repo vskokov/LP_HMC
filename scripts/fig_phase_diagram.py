@@ -182,8 +182,8 @@ def symlam_fit(lam, SL):
     smoothing spline (scipy UnivariateSpline, smoothing s = 2N) through the L = 48 bracket
     midpoints (sigma = width/sqrt(12); open brackets closed by the unbiased L = 48 chains)
     and the L = 30 umbrella m_eq at Z = -2.  The L = 20 umbrella points are shown but not
-    fitted (single small size).  Passes within 0.03 of every bracket (Z = -1.25: 0.028,
-    Z = -1.1125: 0.019 (open bracket), all others < 0.01), about one 0.02-0.04 mass step of the boxes.  Smaller
+    fitted (single small size).  Passes within 0.01 of every bracket (largest: Z = -1.125, 0.008),
+    below the 0.02-0.04 mass step of the boxes.  Smaller
     smoothing (s <= N) follows the 0.02-0.03 scatter of neighbouring brackets near Z = -1.1 and
     puts a visible kink into the line (user, 2026-12-15: keep it smooth)."""
     from scipy.interpolate import UnivariateSpline
