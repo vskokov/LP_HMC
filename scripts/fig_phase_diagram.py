@@ -403,8 +403,9 @@ def main() -> int:
     from matplotlib.lines import Line2D as _L
     bx.legend(handles=[_L([], [], marker="o", ls="", mfc="white", mec="0.35", ms=3.2, label="symmetric"),
                        _L([], [], marker="s", ls="", mfc=C_MOD, mec=C_MOD, ms=3.2, label="lamellar"),
-                       _L([], [], marker="D", ls="", mfc=C_UNI, mec=C_UNI, ms=3.2, label="uniform"),
-                       _L([], [], marker="o", ls="", mfc="0.75", mec="0.5", ms=3.2, label="split")],
+                       _L([], [], marker="D", ls="", mfc=C_UNI, mec=C_UNI, ms=3.2, label="uniform")]
+              + ([_L([], [], marker="o", ls="", mfc="0.75", mec="0.5", ms=3.2, label="split")]
+                 if (JP.phase == "mixed").any() else []),
               fontsize=5.6, frameon=False, loc="lower right", bbox_to_anchor=(1.0, 0.0),
               handletextpad=0.2, labelspacing=0.25)
     bx.text(-1.02, -2.33, "symmetric", fontsize=7, color="0.3", va="top")
