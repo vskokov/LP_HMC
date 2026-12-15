@@ -244,6 +244,39 @@ def junction_points(zmin: float = -1.105, zmax: float = -0.94) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+def phase_borders(zx, zy, n=300):
+    """Smooth borders between the phases in the inset (Fig. 11b, light grey; guide to the eye).
+
+    Gaussian-kernel ridge regression of the winning phase (one-hot, +-1) of every simulated
+    (Z, m2) in the inset (junction_points over the whole window; split points left out), in
+    units of the box grid (dZ = 0.0125, dm2 = 0.04), kernel width 2 grid steps, ridge 0.3.
+    A border is where the two largest phase scores are equal; regions farther than 2 grid
+    steps from any box are left blank.  Returns (Z, m2, scores[..., 3]) for symmetric,
+    lamellar, uniform.  ~10 of ~170 points, all next to a border, fall on the other side."""
+    J = junction_points(zx[0] - 0.01, zx[1] + 0.01)
+    J = J[J.phase != "mixed"]
+    P = ["symmetric", "lamellar", "uniform"]
+    sx, sy, w, lam, dmax = 0.0125, 0.04, 2.0, 0.3, 2.0
+    X = np.c_[J.Z / sx, J.m2 / sy]
+    Y = np.stack([(J.phase == p).astype(float) * 2 - 1 for p in P], 1)
+    K = lambda A, B: np.exp(-((A[:, None, :] - B[None, :, :]) ** 2).sum(-1) / (2 * w * w))
+    a = np.linalg.solve(K(X, X) + lam * np.eye(len(X)), Y)
+    zz, mm = np.meshgrid(np.linspace(*zx, n), np.linspace(*zy, n))
+    G = np.c_[zz.ravel() / sx, mm.ravel() / sy]
+    S = (K(G, X) @ a).reshape(*zz.shape, 3)
+    d = np.sqrt(((G[:, None, :] - X[None, :, :]) ** 2).sum(-1)).min(1).reshape(zz.shape)
+    S[d > dmax] = np.nan
+    return zz, mm, S
+
+
+def draw_borders(ax, zz, mm, S):
+    for i in range(3):
+        for j in range(i + 1, 3):
+            k = 3 - i - j
+            D = np.where((S[..., i] > S[..., k]) & (S[..., j] > S[..., k]), S[..., i] - S[..., j], np.nan)
+            ax.contour(zz, mm, D, [0], colors="0.72", linewidths=1.6, zorder=1)
+
+
 # unbiased L=48 chains: (Z, last fully symmetric m2, first m2 with nucleated order, state)
 NUCLEATION = [(-1.3, -2.30, -2.40, "lamellae"), (Z8, -2.25, -2.35, "lamellae"),
               (-1.1, -2.40, -2.50, "lamellae"), (-1.0, -2.50, -2.60, "slabs")]
@@ -357,6 +390,7 @@ def main() -> int:
     from matplotlib.patches import Rectangle
     ax.add_patch(Rectangle((zx[0], zy[0]), zx[1] - zx[0], zy[1] - zy[0], fill=False, ec="0.5", lw=0.5, ls="--"))
     draw(bx, U, lam, H, inset=True, UL=UL, MO=MO, SL=SL, JP=JP)
+    draw_borders(bx, *phase_borders(zx, zy))
     for a, ms in ((ax, 3.2), (bx, 3.6)):
         if len(MB) and len(MO):
             x0 = MO[MO.kind == "crossing"].sort_values("Z").iloc[0]
