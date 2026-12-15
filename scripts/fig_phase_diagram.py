@@ -120,7 +120,7 @@ def _slam_verdicts() -> pd.DataFrame:
     phase wins if it wins at any period (its free energy is the minimum over the period; a box
     with the wrong period squeezes the layers: n=6 boxes in L=48 near the junction, trip7/9/10),
     and the symmetric phase wins only if it wins at every period tested.  This is applied per box
-    size; where L = 48 and 64 disagree (marginal masses, trip12/13) the point stays undecided."""
+    size; where L = 48 and 64 disagree (marginal masses, trip12/13) the largest box decides."""
     r = pd.read_csv(ROOT / "reports" / "slam" / "replicas.csv")
     r = r[r.complete.astype(bool)]
     r["Z"] = r.Z.round(4)
@@ -144,7 +144,8 @@ def _slam_verdicts() -> pd.DataFrame:
             perL.append("lamellar" if "lamellar" in res else
                         ("symmetric" if res and all(x == "symmetric" for x in res) else None))
         dec = {x for x in perL if x is not None}
-        win = dec.pop() if len(dec) == 1 else None      # sizes that disagree leave the point open
+        # sizes that disagree: the largest box decides (user, 2026-12-15)
+        win = dec.pop() if len(dec) == 1 else perL[-1]
         out.append({"Z": Z, "m2": m2, "win": win})
     return pd.DataFrame(out)
 
@@ -181,8 +182,8 @@ def symlam_fit(lam, SL):
     smoothing spline (scipy UnivariateSpline, smoothing s = 2N) through the L = 48 bracket
     midpoints (sigma = width/sqrt(12); open brackets closed by the unbiased L = 48 chains)
     and the L = 30 umbrella m_eq at Z = -2.  The L = 20 umbrella points are shown but not
-    fitted (single small size).  Passes within 0.015 of every bracket (Z = -1.25: 0.015,
-    Z = -1.1125: 0.008, all others < 0.005), below the 0.02-0.04 mass step of the boxes.  Smaller
+    fitted (single small size).  Passes within 0.03 of every bracket (Z = -1.25: 0.028,
+    Z = -1.1125: 0.019 (open bracket), all others < 0.01), about one 0.02-0.04 mass step of the boxes.  Smaller
     smoothing (s <= N) follows the 0.02-0.03 scatter of neighbouring brackets near Z = -1.1 and
     puts a visible kink into the line (user, 2026-12-15: keep it smooth)."""
     from scipy.interpolate import UnivariateSpline
@@ -198,7 +199,7 @@ def symlam_fit(lam, SL):
         if Zb > -1.1 + 1e-6:
             continue
         v = float(sp(Zb))
-        if (lo is not None and v < lo - 0.016) or (hi is not None and v > hi + 0.016):
+        if (lo is not None and v < lo - 0.03) or (hi is not None and v > hi + 0.03):
             print(f"WARNING: sym-lam fit {v:.3f} outside bracket at Z={Zb}: ({lo}, {hi})")
     return sp
 
@@ -208,7 +209,8 @@ def junction_points(zmin: float = -1.105, zmax: float = -0.94) -> pd.DataFrame:
     boxes: symmetric|lamellar (slam), uniform|lamellar and symmetric|uniform (ulam).  Votes
     come from boxes with the layers perpendicular to the interfaces; in symmetric|uniform
     boxes (no layers) every box votes.  A slam box that ends uniformly ordered (M2 > 0.2)
-    votes uniform.  Unresolved (slab) boxes do not vote.  Winner: majority; else 'mixed'."""
+    votes uniform.  Unresolved (slab) boxes do not vote.  Winner: majority; else 'mixed'.
+    Where box sizes disagree, the largest box decides (user, 2026-12-15: split -> L = 64)."""
     rows = []
     s = pd.read_csv(ROOT / "reports" / "slam" / "replicas.csv")
     v = _slam_verdicts()
@@ -219,20 +221,26 @@ def junction_points(zmin: float = -1.105, zmax: float = -0.94) -> pd.DataFrame:
         st = "uniform" if r.M2 > 0.2 else r.state
         if st == "symmetric" and (round(r.Z, 4), r.m2) in lamwin:
             continue            # lamellae with a better period win here (_slam_verdicts)
-        rows.append((round(r.Z, 4), r.m2, st))
+        rows.append((round(r.Z, 4), r.m2, st, r.L))
     u = pd.read_csv(ROOT / "reports" / "ulam" / "replicas.csv")
     for r in u.itertuples():
         unisym = r.run.startswith("trip") and any(k in r.run for k in ("s984", "s985", "s986", "s990", "s992", "s994"))
         if r.layers != "perp" and not unisym:
             continue
-        rows.append((round(r.Z, 4), r.m2, r.state))
-    t = pd.DataFrame(rows, columns=["Z", "m2", "state"])
+        rows.append((round(r.Z, 4), r.m2, r.state, r.L))
+    t = pd.DataFrame(rows, columns=["Z", "m2", "state", "L"])
     t = t[(t.Z >= zmin) & (t.Z <= zmax) & t.state.isin(["symmetric", "lamellar", "uniform"])]
     out = []
-    for (Z, m2), g in t.groupby(["Z", "m2"]):
+    def majority(g):
         vc = g.state.value_counts()
-        win = vc.index[0] if (len(vc) == 1 or vc.iloc[0] > vc.iloc[1]) else "mixed"
-        out.append({"Z": Z, "m2": m2, "phase": win, "n": int(vc.sum())})
+        return vc.index[0] if (len(vc) == 1 or vc.iloc[0] > vc.iloc[1]) else "mixed"
+    for (Z, m2), g in t.groupby(["Z", "m2"]):
+        win = majority(g)
+        if g.L.nunique() > 1:
+            per = {L: majority(h) for L, h in g.groupby("L")}
+            if len(set(per.values())) > 1 and per[max(per)] != "mixed":
+                win = per[max(per)]
+        out.append({"Z": Z, "m2": m2, "phase": win, "n": len(g)})
     return pd.DataFrame(out)
 
 

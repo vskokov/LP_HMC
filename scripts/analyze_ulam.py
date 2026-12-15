@@ -55,7 +55,7 @@ def main() -> int:
         early = d[d["sample"] <= max(1, 0.05 * n)].groupby("replica").x_u.mean()
         for r, row in late.iterrows():
             reps.append({"run": run.relative_to(RUNS).as_posix(), "Z": meta["Z"], "m2": meta["m2"],
-                         "replica": r, "layers": "parallel" if r % 2 else "perp", "n": meta.get("init_n"),
+                         "replica": r, "layers": "parallel" if r % 2 else "perp", "n": meta.get("init_n"), "init": meta.get("init"), "L": meta.get("L"),
                          "x_u_start": early.get(r), "x_u_end": row.x_u, "M2": row.M2,
                          "P_max": row.P_max, "q_max": row.q_max,
                          "state": classify(row.x_u, row.M2, row.P_max)})
