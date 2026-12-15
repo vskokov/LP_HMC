@@ -272,12 +272,8 @@ def draw(ax, U, lam, H, inset=False, UL=(), MO=None, SL=(), JP=None):
             ax.plot(g.Z, g.m2, ls="", ms=ms - 0.6, mew=0.6, zorder=5, **sty[ph])
     slmid = []
     for Z, lo, hi in SL:
-        if hi is None:
-            ax.annotate("", (Z, lo + 0.25), (Z, lo), arrowprops=dict(arrowstyle="->", lw=0.8, color=C_MOD))
-            ax.plot([Z], [lo], "_", ms=5, mew=1.0, color=C_MOD)
-        elif lo is None:
-            ax.annotate("", (Z, hi - 0.25), (Z, hi), arrowprops=dict(arrowstyle="->", lw=0.8, color=C_MOD))
-            ax.plot([Z], [hi], "_", ms=5, mew=1.0, color=C_MOD)
+        if hi is None or lo is None:
+            continue    # open bracket (e.g. Z=-1.1125, no symmetric box above): not drawn (user, 2026-12-15)
         else:
             ax.plot([Z, Z], [lo, hi], "-", lw=1.4, color=C_MOD, solid_capstyle="butt", zorder=3)
             ax.plot([Z, Z], [lo, hi], "_", ms=5, mew=1.0, color=C_MOD, zorder=3)
