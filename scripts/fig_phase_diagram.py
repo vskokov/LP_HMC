@@ -178,12 +178,13 @@ def slam_brackets() -> list[tuple[float, float | None, float | None]]:
 
 def symlam_fit(lam, SL):
     """Smooth curve through the large-box symmetric <-> lamellar data: a weighted cubic
-    smoothing spline (scipy UnivariateSpline, smoothing s = N/2) through the L = 48 bracket
+    smoothing spline (scipy UnivariateSpline, smoothing s = 2N) through the L = 48 bracket
     midpoints (sigma = width/sqrt(12); open brackets closed by the unbiased L = 48 chains)
     and the L = 30 umbrella m_eq at Z = -2.  The L = 20 umbrella points are shown but not
-    fitted (single small size).  Checked to pass through every bracket to within 0.005
-    (the sharpness of a bracket edge: e.g. Z = -1.75, -2.05 splits 7:1), except Z = -1.1125, where
-    the lamellar win at -2.36 is a 2:2 perpendicular tie broken by the parallel boxes (0.025 off)."""
+    fitted (single small size).  Passes within 0.015 of every bracket (Z = -1.25: 0.015,
+    Z = -1.1125: 0.008, all others < 0.005), below the 0.02-0.04 mass step of the boxes.  Smaller
+    smoothing (s <= N) follows the 0.02-0.03 scatter of neighbouring brackets near Z = -1.1 and
+    puts a visible kink into the line (user, 2026-12-15: keep it smooth)."""
     from scipy.interpolate import UnivariateSpline
     pts = [(p["Z"], p["m2"], max(p["err"], 0.02)) for p in lam if p["kind"] == "filled"]
     pts += [(Z, 0.5 * (lo + hi), (hi - lo) / np.sqrt(12)) for Z, lo, hi in SL
@@ -192,12 +193,12 @@ def symlam_fit(lam, SL):
         return None
     pts.sort()
     Z, m, s = map(np.array, zip(*pts))
-    sp = UnivariateSpline(Z, m, w=1 / s, k=3, s=0.5 * len(Z))
+    sp = UnivariateSpline(Z, m, w=1 / s, k=3, s=2 * len(Z))
     for Zb, lo, hi in SL:
         if Zb > -1.1 + 1e-6:
             continue
         v = float(sp(Zb))
-        if (lo is not None and v < lo - 0.005) or (hi is not None and v > hi + 0.005):
+        if (lo is not None and v < lo - 0.016) or (hi is not None and v > hi + 0.016):
             print(f"WARNING: sym-lam fit {v:.3f} outside bracket at Z={Zb}: ({lo}, {hi})")
     return sp
 
