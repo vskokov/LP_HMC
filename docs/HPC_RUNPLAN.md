@@ -1,6 +1,6 @@
 # Hazel run plan — which stages to run
 
-**Revision:** 31 (2026-12-15). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
+**Revision:** 32 (2026-12-15). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
 
 **GPU budget:** unlimited. Throughput is limited only by the queue, so keep every ACTIVE stage fully submitted. Escalation for failures, wrong-looking data, or a run hitting its caps still applies.
 
@@ -56,6 +56,7 @@ Submit ACTIVE stages in the order listed. When the queue is congested, earlier r
 | — | `trip12` | **LOCAL (r30)** | 4 | — | L=64 sym–lam boxes near the junction. Never submit on Hazel. |
 | — | `trip13` | **LOCAL (r30; NCShare group QOS cap hit)** | 4 | — | L=64 sym–lam boxes near the junction. Never submit on Hazel. |
 | — | `trip14` | **NCSHARE (r31)** | 2 | — | close the sym–lam bracket at Z=−1.1125. Never submit on Hazel. |
+| — | `trip15` | **NCSHARE (r32)** | 3 | — | L=64 boxes at the Fig. 11b split point (−1.0625, −2.74). Never submit on Hazel. |
 | — | `bline11b` | **NCSHARE (r28)** | 3 | — | Z = −1.1 symmetric→lamellar barrier, rows at the L20/L30 transition masses. Never submit on Hazel. |
 | — | `uline40` | **DROPPED (r17)** | 4 | — | Never prepared; replaced by `ulineJ`. Do not prepare or submit. |
 | 5m | `b15` | **ACTIVE (new, r16)** | 5 | symmetric→lamellar barrier vs L at Z = −1.5 | Band CV k̂² ∈ [0.45, 0.85]; L20 (m² −2.17, −2.23), L28 (−2.20), L32 (−2.19, −2.23); caps as `bline`. Same submission rule as `uline40`. Priority after `bline2`. |
