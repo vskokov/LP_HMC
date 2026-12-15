@@ -119,26 +119,32 @@ def _slam_verdicts() -> pd.DataFrame:
     ones break a tie only if some perpendicular replica resolved.  Across periods the lamellar
     phase wins if it wins at any period (its free energy is the minimum over the period; a box
     with the wrong period squeezes the layers: n=6 boxes in L=48 near the junction, trip7/9/10),
-    and the symmetric phase wins only if it wins at every period tested."""
+    and the symmetric phase wins only if it wins at every period tested.  This is applied per box
+    size; where L = 48 and 64 disagree (marginal masses, trip12/13) the point stays undecided."""
     r = pd.read_csv(ROOT / "reports" / "slam" / "replicas.csv")
     r = r[r.complete.astype(bool)]
     r["Z"] = r.Z.round(4)
     r["n"] = r.n.fillna(-1)
     out = []
     for (Z, m2), g in r.groupby(["Z", "m2"]):
-        res = []
-        for _, h in g.groupby(["L", "n"]):
-            pe, pa = h[h.layers == "perp"], h[h.layers == "parallel"]
-            lp, sp = (pe.state == "lamellar").sum(), (pe.state == "symmetric").sum()
-            la, sa = (pa.state == "lamellar").sum(), (pa.state == "symmetric").sum()
-            dec = lp + sp > 0
-            if lp > sp or (dec and lp == sp and la > sa):
-                res.append("lamellar")
-            elif sp > lp or (dec and lp == sp and sa > la):
-                res.append("symmetric")
-            else:
-                res.append(None)
-        win = "lamellar" if "lamellar" in res else ("symmetric" if res and all(x == "symmetric" for x in res) else None)
+        perL = []
+        for _, gl in g.groupby("L"):
+            res = []
+            for _, h in gl.groupby("n"):
+                pe, pa = h[h.layers == "perp"], h[h.layers == "parallel"]
+                lp, sp = (pe.state == "lamellar").sum(), (pe.state == "symmetric").sum()
+                la, sa = (pa.state == "lamellar").sum(), (pa.state == "symmetric").sum()
+                dec = lp + sp > 0
+                if lp > sp or (dec and lp == sp and la > sa):
+                    res.append("lamellar")
+                elif sp > lp or (dec and lp == sp and sa > la):
+                    res.append("symmetric")
+                else:
+                    res.append(None)
+            perL.append("lamellar" if "lamellar" in res else
+                        ("symmetric" if res and all(x == "symmetric" for x in res) else None))
+        dec = {x for x in perL if x is not None}
+        win = dec.pop() if len(dec) == 1 else None      # sizes that disagree leave the point open
         out.append({"Z": Z, "m2": m2, "win": win})
     return pd.DataFrame(out)
 
@@ -172,12 +178,12 @@ def slam_brackets() -> list[tuple[float, float | None, float | None]]:
 
 def symlam_fit(lam, SL):
     """Smooth curve through the large-box symmetric <-> lamellar data: a weighted cubic
-    smoothing spline (scipy UnivariateSpline, smoothing s = N) through the L = 48 bracket
+    smoothing spline (scipy UnivariateSpline, smoothing s = N/2) through the L = 48 bracket
     midpoints (sigma = width/sqrt(12); open brackets closed by the unbiased L = 48 chains)
     and the L = 30 umbrella m_eq at Z = -2.  The L = 20 umbrella points are shown but not
-    fitted (single small size).  A global polynomial cannot follow the upturn of the line
-    next to the junction (Z = -1.1 -> -1.075).  Checked to pass through every L = 48 bracket
-    to within 0.005 (the sharpness of a bracket edge: e.g. Z = -1.75, -2.05 splits 7:1)."""
+    fitted (single small size).  Checked to pass through every bracket to within 0.005
+    (the sharpness of a bracket edge: e.g. Z = -1.75, -2.05 splits 7:1), except Z = -1.1125, where
+    the lamellar win at -2.36 is a 2:2 perpendicular tie broken by the parallel boxes (0.025 off)."""
     from scipy.interpolate import UnivariateSpline
     pts = [(p["Z"], p["m2"], max(p["err"], 0.02)) for p in lam if p["kind"] == "filled"]
     pts += [(Z, 0.5 * (lo + hi), (hi - lo) / np.sqrt(12)) for Z, lo, hi in SL
@@ -186,7 +192,7 @@ def symlam_fit(lam, SL):
         return None
     pts.sort()
     Z, m, s = map(np.array, zip(*pts))
-    sp = UnivariateSpline(Z, m, w=1 / s, k=3, s=len(Z))
+    sp = UnivariateSpline(Z, m, w=1 / s, k=3, s=0.5 * len(Z))
     for Zb, lo, hi in SL:
         if Zb > -1.1 + 1e-6:
             continue
