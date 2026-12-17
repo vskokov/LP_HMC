@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-17 13:10 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-17 14:10 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -121,9 +121,9 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L30/m2m2p28_s2330 | complete | collect | 771000 | 4000 | 0.798 / 0.714 | 0.386 | 0 | 0.1043 | 18 |
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
-| Zm1p1716/L40/m2m2p285_s2360 | R l40s | therm | 1795000 | 0 | 0.800 / 0.786 | 0.405 | 2 | 0.08372 | 129 |
-| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 1644000 | 0 | 0.800 / 0.788 | 0.405 | 4 | 0.08372 | 114 |
-| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 1720000 | 0 | 0.800 / 0.784 | 0.405 | 6 | 0.08372 | 123 |
+| Zm1p1716/L40/m2m2p285_s2360 | R l40s | collect | 1802900 | 950 | 0.802 / 0.684 | 0.382 | 0 | 0.08372 | 129 |
+| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 1652262 | 0 | 0.800 / 0.748 | 0.405 | 4 | 0.08372 | 115 |
+| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 1727000 | 0 | 0.800 / 0.783 | 0.405 | 6 | 0.08372 | 124 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -603,9 +603,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-## 2026-12-10 20:24 UTC
-- dedupe cvu_ulineC_Zm0p8_L48_m2m2p196_s5620: stale requeued job 2584021 pending while 2596338 runs; cancelled 2584021
-
 ## 2026-12-10 23:19 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineC/Zm0p8/L48/m2m2p196_s5620_disordered
 
@@ -662,4 +659,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## 2026-12-15 01:32 UTC
 - bline3 L40 -2.285: 2795903 (short_gpu) preempted again at 20:31 after 1h30; job.sh queued continuation 2800138 (scavenger l40s). Cancelled stale requeue 2795903 by hand (dedupe rule: none running, keep newest).
+
+## 2026-12-17 13:45 UTC
+- exit3 rule bline3/Zm1p1716/L40/m2m2p285_s2360: rt 2->2 flat at cap 1800000; r21/r23 fixed warm-up: CVU_MIN_RT -> 0, resubmitted (bline3: submit   cvu_bline3_Zm1p1716_L40_m2m2p285_s2360  gpu=l40s)
 
