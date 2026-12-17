@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-17 14:10 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-17 15:10 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -27,7 +27,7 @@ Generated 2026-12-17 14:10 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `b8_mixed` | 1/4 | 0 | 3 |
 | `bline` | 3/8 | 0 | 5 |
 | `bline2` | 2/2 | 0 | 0 |
-| `bline3` | 2/5 | 3 | 0 |
+| `bline3` | 3/5 | 2 | 0 |
 | `p8_mixed` | 0/6 | 0 | 6 |
 | `p8_shift` | 2/5 | 0 | 3 |
 | `p9_L27` | 0/2 | 0 | 2 |
@@ -48,7 +48,7 @@ Generated 2026-12-17 14:10 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, l40s 3
+Running GPUs: N/A 1, l40s 2
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -115,15 +115,15 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p1716/L28/m2m2p3_s1828 | complete | collect | 840000 | 4000 | 0.799 / 0.692 | 0.376 | 0 | 0.01989 | 19 |
 | Zm1p1716/L32/m2m2p3_s1832 | complete | collect | 1309000 | 4000 | 0.800 / 0.711 | 0.387 | 0 | 0.01797 | 42 |
 
-### `bline3` (2/5 complete)
+### `bline3` (3/5 complete)
 
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L30/m2m2p28_s2330 | complete | collect | 771000 | 4000 | 0.798 / 0.714 | 0.386 | 0 | 0.1043 | 18 |
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
-| Zm1p1716/L40/m2m2p285_s2360 | R l40s | collect | 1802900 | 950 | 0.802 / 0.684 | 0.382 | 0 | 0.08372 | 129 |
-| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 1652262 | 0 | 0.800 / 0.748 | 0.405 | 4 | 0.08372 | 115 |
-| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 1727000 | 0 | 0.800 / 0.783 | 0.405 | 6 | 0.08372 | 124 |
+| Zm1p1716/L40/m2m2p285_s2360 | complete | collect | 1809000 | 4000 | 0.801 / 0.689 | 0.396 | 0 | 0.08372 | 129 |
+| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 1660000 | 0 | 0.800 / 0.785 | 0.405 | 4 | 0.08372 | 115 |
+| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 1736000 | 0 | 0.800 / 0.787 | 0.404 | 6 | 0.08372 | 124 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -603,9 +603,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-## 2026-12-10 23:19 UTC
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineC/Zm0p8/L48/m2m2p196_s5620_disordered
-
 ## 2026-12-12 14:01 UTC
 - OUTAGE: the keeper stopped 2026-12-10 19:39 EST. Its self-resubmit failed during a Slurm controller timeout ('Socket timed out', 'backup controller in standby' in keeper.log 19:34), and the operator session was paused until 2026-12-12 09:00. No keeper actions, pushes or syncs ran for ~37 h. GPU chains kept continuing via job.sh. Restarted the keeper (job 2735373). keeper.sh now retries the resubmit (8 × 60 s, ALERT logged on each failure), and the loop ends at 95 min so the retries fit in the 2 h limit (backup keeper.sh.bak_retry).
 - COMPLETE ulineC/Zm0p8/L48/m2m2p196_s5620_disordered (12-10 18:21): 266000 sweeps, HMC 0.798/0.710, min swap 0.393 (med 0.460), 27 continuations; sacct -D: 33 runs, 12-07 11:12 → 12-10 18:18, 44.8 GPU-h.
@@ -662,4 +659,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## 2026-12-17 13:45 UTC
 - exit3 rule bline3/Zm1p1716/L40/m2m2p285_s2360: rt 2->2 flat at cap 1800000; r21/r23 fixed warm-up: CVU_MIN_RT -> 0, resubmitted (bline3: submit   cvu_bline3_Zm1p1716_L40_m2m2p285_s2360  gpu=l40s)
+
+## 2026-12-17 15:09 UTC
+- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/bline3/Zm1p1716/L40/m2m2p285_s2360
 
