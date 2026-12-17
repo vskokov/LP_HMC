@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-17 02:06 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-17 03:07 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -121,9 +121,9 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L30/m2m2p28_s2330 | complete | collect | 771000 | 4000 | 0.798 / 0.714 | 0.386 | 0 | 0.1043 | 18 |
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
-| Zm1p1716/L40/m2m2p285_s2360 | R l40s | therm | 1708000 | 0 | 0.800 / 0.783 | 0.405 | 2 | 0.08372 | 122 |
-| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 1548000 | 0 | 0.800 / 0.786 | 0.405 | 3 | 0.08372 | 107 |
-| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 1623000 | 0 | 0.800 / 0.785 | 0.405 | 4 | 0.08372 | 116 |
+| Zm1p1716/L40/m2m2p285_s2360 | R l40s | therm | 1716000 | 0 | 0.800 / 0.788 | 0.405 | 2 | 0.08372 | 122 |
+| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 1557000 | 0 | 0.800 / 0.783 | 0.405 | 3 | 0.08372 | 107 |
+| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 1630663 | 0 | 0.801 / 0.781 | 0.405 | 4 | 0.08372 | 117 |
 
 ### `p8_mixed` (0/6 complete)
 
