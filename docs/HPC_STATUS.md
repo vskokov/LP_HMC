@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-18 10:02 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-18 11:06 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -27,7 +27,7 @@ Generated 2026-12-18 10:02 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `b8_mixed` | 1/4 | 0 | 3 |
 | `bline` | 3/8 | 0 | 5 |
 | `bline2` | 2/2 | 0 | 0 |
-| `bline3` | 3/5 | 2 | 0 |
+| `bline3` | 4/5 | 1 | 0 |
 | `p8_mixed` | 0/6 | 0 | 6 |
 | `p8_shift` | 2/5 | 0 | 3 |
 | `p9_L27` | 0/2 | 0 | 2 |
@@ -48,7 +48,7 @@ Generated 2026-12-18 10:02 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, h100 1, l40s 1
+Running GPUs: N/A 1, h100 1
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -115,15 +115,15 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p1716/L28/m2m2p3_s1828 | complete | collect | 840000 | 4000 | 0.799 / 0.692 | 0.376 | 0 | 0.01989 | 19 |
 | Zm1p1716/L32/m2m2p3_s1832 | complete | collect | 1309000 | 4000 | 0.800 / 0.711 | 0.387 | 0 | 0.01797 | 42 |
 
-### `bline3` (3/5 complete)
+### `bline3` (4/5 complete)
 
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
 | Zm1p1716/L30/m2m2p28_s2330 | complete | collect | 771000 | 4000 | 0.798 / 0.714 | 0.386 | 0 | 0.1043 | 18 |
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
 | Zm1p1716/L40/m2m2p285_s2360 | complete | collect | 1809000 | 4000 | 0.801 / 0.689 | 0.396 | 0 | 0.08372 | 129 |
-| Zm1p1716/L40/m2m2p3_s2370 | R l40s | collect | 1808400 | 3700 | 0.802 / 0.708 | 0.391 | 0 | 0.08372 | 126 |
-| Zm1p1716/L40/m2m2p315_s2380 | R h100 | therm | 1886000 | 0 | 0.800 / 0.776 | 0.404 | 8 | 0.08372 | 137 |
+| Zm1p1716/L40/m2m2p3_s2370 | complete | collect | 1809000 | 4000 | 0.802 / 0.707 | 0.390 | 0 | 0.08372 | 126 |
+| Zm1p1716/L40/m2m2p315_s2380 | R h100 | therm | 1898000 | 0 | 0.800 / 0.785 | 0.404 | 8 | 0.08372 | 137 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -603,9 +603,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-
-- 2026-12-12 14:01 UTC: the bline3 L40 continuations were blocked on h200 (QOSGrpGRES) with no keeper to rotate them: −2.300 (2652724) and −2.315 (2653273) since 12-11 04:5x (~28 h idle), −2.285 (2710430) since 12-12 00:58. Moved all three to l40s (13 idle).
-## 2026-12-12 14:04 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineC/Zm0p8/L48/m2m2p204_s6630_ordered
 
 - 2026-12-12 16:00 UTC: Slurm controller timeouts 10:53–10:59 EST. The keeper's resubmit reported failure on tries 1–4 and succeeded on try 5, but some of the 'failed' sbatch calls had in fact gone through: 3 keeper jobs existed (2742266 running on c050n03; 2742300 and 2742303 pending). Cancelled the two pending duplicates. The bline3 chains have one job each.
@@ -662,4 +659,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## 2026-12-18 08:52 UTC
 - exit3 rule bline3/Zm1p1716/L40/m2m2p3_s2370: rt 4->4 flat at cap 1800000; r21/r23 fixed warm-up: CVU_MIN_RT -> 0, resubmitted (bline3: submit   cvu_bline3_Zm1p1716_L40_m2m2p3_s2370  gpu=l40s)
+
+## 2026-12-18 10:20 UTC
+- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/bline3/Zm1p1716/L40/m2m2p3_s2370
 
