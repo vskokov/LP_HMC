@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-18 08:02 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-18 09:04 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -122,8 +122,8 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p1716/L30/m2m2p28_s2330 | complete | collect | 771000 | 4000 | 0.798 / 0.714 | 0.386 | 0 | 0.1043 | 18 |
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
 | Zm1p1716/L40/m2m2p285_s2360 | complete | collect | 1809000 | 4000 | 0.801 / 0.689 | 0.396 | 0 | 0.08372 | 129 |
-| Zm1p1716/L40/m2m2p3_s2370 | R l40s | therm | 1794000 | 0 | 0.800 / 0.785 | 0.405 | 4 | 0.08372 | 126 |
-| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 1869000 | 0 | 0.800 / 0.780 | 0.404 | 8 | 0.08372 | 135 |
+| Zm1p1716/L40/m2m2p3_s2370 | R l40s | collect | 1801400 | 200 | 0.804 / 0.698 | 0.305 | 0 | 0.08372 | 126 |
+| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 1878000 | 0 | 0.800 / 0.781 | 0.404 | 8 | 0.08372 | 136 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -603,9 +603,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-- COMPLETE ulineC/Zm0p8/L48/m2m2p204_s6630_ordered (found on restart; complete.json 12-11 ~05:47): 266000 sweeps, HMC 0.799/0.694, min swap 0.382 (med 0.463); sacct -D: 30 runs, 12-07 13:37 → 12-11 05:46, 44.8 GPU-h.
-- STAGE ulineC COMPLETE on Hazel: 24/24 Hazel rows (the 8 Z = −1.075/−1.05 L48 rows are NCSHARE, r25). Sync submitted.
-- bline3 L40 (all three rows in therm, rt 0 so far): −2.285 at 813k, −2.315 at 734k, −2.300 at 668k sweeps (cap 1.8M); HMC 0.80, min swap 0.40. All three are pending on h200 (QOSGrpGRES); the keeper will rotate them.
 
 - 2026-12-12 14:01 UTC: the bline3 L40 continuations were blocked on h200 (QOSGrpGRES) with no keeper to rotate them: −2.300 (2652724) and −2.315 (2653273) since 12-11 04:5x (~28 h idle), −2.285 (2710430) since 12-12 00:58. Moved all three to l40s (13 idle).
 ## 2026-12-12 14:04 UTC
@@ -662,4 +659,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## 2026-12-17 23:15 UTC
 - exit3 rule bline3/Zm1p1716/L40/m2m2p315_s2380: rt 6->7 rising at 1800000; CVU_MAX_THERM 1800000 -> 2700000 (raise 1/2); resubmitted (bline3: submit   cvu_bline3_Zm1p1716_L40_m2m2p315_s2380  gpu=l40s)
+
+## 2026-12-18 08:52 UTC
+- exit3 rule bline3/Zm1p1716/L40/m2m2p3_s2370: rt 4->4 flat at cap 1800000; r21/r23 fixed warm-up: CVU_MIN_RT -> 0, resubmitted (bline3: submit   cvu_bline3_Zm1p1716_L40_m2m2p3_s2370  gpu=l40s)
 
