@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-20 07:12 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-20 08:01 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -123,7 +123,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
 | Zm1p1716/L40/m2m2p285_s2360 | complete | collect | 1809000 | 4000 | 0.801 / 0.689 | 0.396 | 0 | 0.08372 | 129 |
 | Zm1p1716/L40/m2m2p3_s2370 | complete | collect | 1809000 | 4000 | 0.802 / 0.707 | 0.390 | 0 | 0.08372 | 126 |
-| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 2254000 | 0 | 0.800 / 0.784 | 0.404 | 12 | 0.08372 | 166 |
+| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 2260000 | 0 | 0.799 / 0.780 | 0.404 | 12 | 0.08372 | 167 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -603,45 +603,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineC/Zm0p8/L48/m2m2p204_s6630_ordered
-
-- 2026-12-12 16:00 UTC: Slurm controller timeouts 10:53–10:59 EST. The keeper's resubmit reported failure on tries 1–4 and succeeded on try 5, but some of the 'failed' sbatch calls had in fact gone through: 3 keeper jobs existed (2742266 running on c050n03; 2742300 and 2742303 pending). Cancelled the two pending duplicates. The bline3 chains have one job each.
-## 2026-12-12 17:58 UTC
-- pull: merged origin/phase-diagram-paper (24 commits; r26, r27) into hazel-ops as 65881f6, pushed.
-- r26 applied: refresh --stage bline3 with hazel_scavenger.json; the 3 job.sh files now exit if a NEWER job of the chain is running (stale-requeue guard) and are written atomically. Physics env lines unchanged. dedupe.sh stays as a second line of defence. (ulineC/b15 have no incomplete Hazel rows, so they were not refreshed.)
-- r27 applied: prepare --stage uline64 (once; 2 rows Z −0.6, L64, m² −1.874, disordered s6400 and ordered s7400; M2 CV, FA 1,-1,0.5, 976 windows, warm-up 350k, cap 600k, min_rt 0, 8000 samples). manifest.orig.csv copied. Submitted with hazel_scavenger.json (jobs 2745988, 2745989, gpu=h200). Added uline64 to auto_resubmit.sh, heartbeat.sh (status) and priority.sh (Nice 150, after bline3 at 100). qlro10/ulineR/bline11 (NCSHARE) and trip3 (LOCAL) are not prepared on Hazel.
-
-- 2026-12-12 18:57 UTC: bline3 L40 −2.285 continuation 2746286 rotated h200→h100 but waited (Resources, 0 H100 idle); moved to l40s (10 idle), started. gpu_fill.sh: the waiting-job rule now covers any type with no idle cards (rtx always counted as full), not only rtx (backup gpu_fill.sh.bak_anytype).
-- 2026-12-12 19:10 UTC: gpu_fill.sh: a scavenger job blocked by its type's group limit now goes straight to the first of l40s/rtx/h100/h200 with idle cards and no block marker in the last 60 min, instead of the fixed l40s→rtx→h200→h100 rotation (backup gpu_fill.sh.bak_smartrot). Moved bline3 −2.300 continuation 2746365 (h200 QOSGrpGRES) to l40s by hand.
-- 2026-12-12 23:49 UTC: scavenger capacity full for our types (L40S and H200 at QOSGrpGRES, H100 0 idle, RTX waiting on Resources). Moved bline3 −2.285 continuation 2753735 from scavenger/h200 to short_gpu/l40s (QOS change only; same account and partition). It now waits on Priority; if it pends >2 h, to_scavenger.sh returns it to scavenger. bline3 −2.315 (2753706) waits on rtx (Resources).
-- 2026-12-13 00:11 UTC: bline3 −2.300 continuation 2753867 blocked on scavenger l40s/h200 group limits; QOS → short_gpu (l40s).
-- 2026-12-13 00:31 UTC: uline64 s7400 continuation 2754254 blocked on scavenger h200; → short_gpu l40s.
-## 2026-12-13 05:49 UTC
-- uline64 s6400 (disordered): 2755875 was preempted at 00:41 and Slurm requeued it (running again on gpu37 since 00:43, resumes from checkpoint); job.sh had also queued continuation 2757452 (h200, QOSGrpGRES). Cancelled the pending duplicate 2757452 to avoid two jobs on one chain; the running job submits its own continuation.
-
-## 2026-12-13 08:48 UTC — r28 applied
-- git: merged origin/phase-diagram-paper into hazel-ops (ef1d235, pushed). r28 = cancel stage uline64.
-- scancel 2760880 (s6400_disordered) and 2760036 (s7400_ordered) at 03:48 EST; job.sh saw SIGTERM with >6 min left -> no resubmit. No uline64 job queued afterwards.
-- Checkpoints kept: s6400 checkpoint.jld2 03:46 (29,454 sweeps), s7400 checkpoint.jld2 03:28 (32,000 sweeps). Nothing deleted.
-- GPU-h used (sacct -D -X): s6400 14.3, s7400 13.1.
-- ops: uline64 removed from auto_resubmit.sh, heartbeat.sh, priority.sh (backups *.bak_r28); added to cancelled_rows.txt.
-- Freed GPUs: bline3 L40 (3 rows, one chain each) keeps top priority; nothing else is ACTIVE to submit.
-
-## 2026-12-14 08:08 UTC
-- User approved dropping h200 from the scavenger GPU list. configs/hpc/hazel_scavenger.json gpu_type now l40s,h100,rtx_6000_pro (commit above, pushed). bline3 L40 job.sh refreshed (only the pick-gpu list changed; backups job.sh.bak_noh200). ops/gpu_fill.sh: h200 no longer a target of the QOSGrpGRES rotation (backup gpu_fill.sh.bak_noh200). Reason: continuations picked H200 (most idle cards) but the shared scavenger H200 limit (4) was nearly always full; ~12 blocked continuations on 12-12/13.
-
-## 2026-12-14 23:08 UTC
-- dedupe cvu_bline3_Zm1p1716_L40_m2m2p315_s2380: stale requeued job 2795335 pending next to newer 2797418 (none running); cancelled 2795335
-
-## 2026-12-14 23:13 UTC
-- bline3 L40: -2.285 (2795903) and -2.315 (2795335) preempted on H100 17:58/18:01; dedupe kept -2.315 continuation 2797418. All 3 rows pending on group limits (scavenger L40S, short_gpu L40S/H200 QOSGrpGRES; H100 full). Moved 2796821 and 2795903 to short_gpu h200 by hand; left queued.
-
-## 2026-12-14 23:26 UTC
-- gpu_fill.sh: scavenger QOSGrpGRES rotation now subtracts idle RTX cards on excluded gpu42 (was sending blocked jobs to RTX where they sat on Resources/Priority). Backup gpu_fill.sh.bak_rtx42.
-
-## 2026-12-14 23:31 UTC
-- gpu_fill.sh: short_gpu fill also uses x42 (the rma card on gpu42 made 1 phantom idle RTX). Retyped 2796821/2797418 off RTX to l40s.
-
 ## 2026-12-14 23:37 UTC
 - gpu_fill.sh: scavenger QOSGrpGRES rotation no longer falls back to a fixed NEXT type when no other type has usable idle cards; the job stays queued. 2797418 back to l40s.
 
@@ -662,4 +623,43 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## 2026-12-18 10:20 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/bline3/Zm1p1716/L40/m2m2p3_s2370
+
+## 2026-12-20 07:12 UTC
+- Repo damage found 2026-12-20: 2034 tracked files (reports/ 2004, tests/, paper/generated/, top-level md, src/initialize.jl, src/modelA.jl) gone from disk and git objects missing, consistent with the 30-day /share purge. Run data/checkpoints intact. Repaired in place (user approved): added GitHub pack from a fresh bare clone to .git/objects/pack, fsck clean, restored deleted files from HEAD, pushed 109 pending status commits (login-node pusher had stopped 2026-12-15 ~13:00 when the operator session ended). Restored files have fresh mtimes; a purge will hit them again after 30 days without access.
+- bline3 L40 -2.315 job 2952823 spent its first hour recompiling the Julia package cache (depot .ji files rewritten 01:00+); checkpoint intact.
+
+## 2026-12-20 07:14 UTC
+- r33 applied: merged origin/phase-diagram-paper (4ba3ae4d) into hazel-ops, pushed. Dynamics_eaa1ff5 unpacked to bench_gpu/Dynamics; Pkg.instantiate on login (no precompile, all packages present); precompile as CPU job 2953840. bench_gpu jobs (short_gpu, afterany:2953840): l40s 2953841, h100 2953842, h200 2953843, rtx_6000_pro 2953844 (gpu42 excluded, ECC), a30 2953845, a10 2953846. GPU types listed by sinfo: a10 a30 h100 h200 l40s rtx_6000_pro (no a100); one H100 model (gpu32/33).
+
+## 2026-12-20 07:15 UTC
+- gpu_fill.sh now only retypes cvu_ jobs (bench_gpu jobs keep their GPU type; backup gpu_fill.sh.bak_bench). User 2026-12-20: benchmark runs are the priority; production Dynamics jobs will not run on Hazel (not yet).
+
+## 2026-12-20 08:00 UTC
+- r33 bench_gpu complete; results copied to lp_hmc_sync/bench_gpu/ (CSV + slurm logs). Jobs (all COMPLETED, short_gpu): l40s 2953841 gpu21 NVIDIA L40S 15:20; h100 2953842 gpu32 NVIDIA H100 PCIe 15:25 (only H100 variant on gpu_partners); h200 2953843 gpu36 NVIDIA H200 NVL 14:00; rtx_6000_pro 2953844 gpu40 NVIDIA RTX PRO 6000 Blackwell Server Edition 13:55; a30 2953845 gpu06 NVIDIA A30 15:07; a10 2953846 gpu10 NVIDIA A10 15:29. No a100 on gpu_partners (A100 nodes gpu13/gpu26 are in partition gpu only).
+- Dynamics bench_engines ran out of GPU memory at the largest L/B on L40S (126 rows), A30 and A10 (125 rows); H100/H200/RTX complete (129 rows).
+- LP_HMC Gsite-lf/s lines:
+  - NVIDIA H200 NVL L=32 NW=344 nlf=57 fa=none 71.81 ms/sweep 13.926 sweeps/s 8.95 Gsite-lf/s
+  - NVIDIA H200 NVL L=40 NW=484 nlf=20 fa=1,-1,0.5 140.53 ms/sweep 7.116 sweeps/s 4.41 Gsite-lf/s
+  - NVIDIA H200 NVL L=48 NW=632 nlf=78 fa=none 632.94 ms/sweep 1.580 sweeps/s 8.61 Gsite-lf/s
+  - NVIDIA H200 NVL L=48 NW=632 nlf=22 fa=1,-1,0.5 343.51 ms/sweep 2.911 sweeps/s 4.48 Gsite-lf/s
+  - NVIDIA RTX PRO 6000 Blackwell Server Edition L=32 NW=344 nlf=57 fa=none 43.02 ms/sweep 23.247 sweeps/s 14.94 Gsite-lf/s
+  - NVIDIA RTX PRO 6000 Blackwell Server Edition L=40 NW=484 nlf=20 fa=1,-1,0.5 127.76 ms/sweep 7.827 sweeps/s 4.85 Gsite-lf/s
+  - NVIDIA RTX PRO 6000 Blackwell Server Edition L=48 NW=632 nlf=78 fa=none 324.25 ms/sweep 3.084 sweeps/s 16.81 Gsite-lf/s
+  - NVIDIA RTX PRO 6000 Blackwell Server Edition L=48 NW=632 nlf=22 fa=1,-1,0.5 287.78 ms/sweep 3.475 sweeps/s 5.34 Gsite-lf/s
+  - NVIDIA A30 L=32 NW=344 nlf=57 fa=none 197.67 ms/sweep 5.059 sweeps/s 3.25 Gsite-lf/s
+  - NVIDIA A30 L=40 NW=484 nlf=20 fa=1,-1,0.5 429.86 ms/sweep 2.326 sweeps/s 1.44 Gsite-lf/s
+  - NVIDIA A30 L=48 NW=632 nlf=78 fa=none 1773.14 ms/sweep 0.564 sweeps/s 3.07 Gsite-lf/s
+  - NVIDIA A30 L=48 NW=632 nlf=22 fa=1,-1,0.5 1068.62 ms/sweep 0.936 sweeps/s 1.44 Gsite-lf/s
+  - NVIDIA L40S L=32 NW=344 nlf=57 fa=none 66.86 ms/sweep 14.957 sweeps/s 9.61 Gsite-lf/s
+  - NVIDIA L40S L=40 NW=484 nlf=20 fa=1,-1,0.5 247.71 ms/sweep 4.037 sweeps/s 2.50 Gsite-lf/s
+  - NVIDIA L40S L=48 NW=632 nlf=78 fa=none 549.07 ms/sweep 1.821 sweeps/s 9.93 Gsite-lf/s
+  - NVIDIA L40S L=48 NW=632 nlf=22 fa=1,-1,0.5 600.84 ms/sweep 1.664 sweeps/s 2.56 Gsite-lf/s
+  - NVIDIA H100 PCIe L=32 NW=344 nlf=57 fa=none 93.87 ms/sweep 10.653 sweeps/s 6.84 Gsite-lf/s
+  - NVIDIA H100 PCIe L=40 NW=484 nlf=20 fa=1,-1,0.5 194.17 ms/sweep 5.150 sweeps/s 3.19 Gsite-lf/s
+  - NVIDIA H100 PCIe L=48 NW=632 nlf=78 fa=none 760.78 ms/sweep 1.314 sweeps/s 7.17 Gsite-lf/s
+  - NVIDIA H100 PCIe L=48 NW=632 nlf=22 fa=1,-1,0.5 466.94 ms/sweep 2.142 sweeps/s 3.29 Gsite-lf/s
+  - NVIDIA A10 L=32 NW=344 nlf=57 fa=none 193.39 ms/sweep 5.171 sweeps/s 3.32 Gsite-lf/s
+  - NVIDIA A10 L=40 NW=484 nlf=20 fa=1,-1,0.5 490.84 ms/sweep 2.037 sweeps/s 1.26 Gsite-lf/s
+  - NVIDIA A10 L=48 NW=632 nlf=78 fa=none 1550.09 ms/sweep 0.645 sweeps/s 3.52 Gsite-lf/s
+  - NVIDIA A10 L=48 NW=632 nlf=22 fa=1,-1,0.5 1102.34 ms/sweep 0.907 sweeps/s 1.39 Gsite-lf/s
 
