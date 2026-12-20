@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-20 18:11 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-20 19:06 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -123,7 +123,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
 | Zm1p1716/L40/m2m2p285_s2360 | complete | collect | 1809000 | 4000 | 0.801 / 0.689 | 0.396 | 0 | 0.08372 | 129 |
 | Zm1p1716/L40/m2m2p3_s2370 | complete | collect | 1809000 | 4000 | 0.802 / 0.707 | 0.390 | 0 | 0.08372 | 126 |
-| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 2342739 | 0 | 0.800 / 0.782 | 0.404 | 12 | 0.08289 | 174 |
+| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 2349000 | 0 | 0.800 / 0.785 | 0.404 | 12 | 0.08206 | 174 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -603,9 +603,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-## 2026-12-14 23:37 UTC
-- gpu_fill.sh: scavenger QOSGrpGRES rotation no longer falls back to a fixed NEXT type when no other type has usable idle cards; the job stays queued. 2797418 back to l40s.
-
 ## 2026-12-15 01:32 UTC
 - bline3 L40 -2.285: 2795903 (short_gpu) preempted again at 20:31 after 1h30; job.sh queued continuation 2800138 (scavenger l40s). Cancelled stale requeue 2795903 by hand (dedupe rule: none running, keep newest).
 
@@ -662,4 +659,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
   - NVIDIA A10 L=40 NW=484 nlf=20 fa=1,-1,0.5 490.84 ms/sweep 2.037 sweeps/s 1.26 Gsite-lf/s
   - NVIDIA A10 L=48 NW=632 nlf=78 fa=none 1550.09 ms/sweep 0.645 sweeps/s 3.52 Gsite-lf/s
   - NVIDIA A10 L=48 NW=632 nlf=22 fa=1,-1,0.5 1102.34 ms/sweep 0.907 sweeps/s 1.39 Gsite-lf/s
+
+## 2026-12-20 18:16 UTC
+- bline3 L40 -2.315: continuation sbatch from job 2967635 failed at 13:11 (Slurm 'Resource temporarily unavailable'); chain had no queued job. Resubmitted by hand: 2972411 (l40s, scavenger).
 
