@@ -1,6 +1,6 @@
 # Hazel run plan — which stages to run
 
-**Revision:** 28 (2026-12-13). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
+**Revision:** 33 (2026-12-20). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
 
 **GPU budget:** unlimited. Throughput is limited only by the queue, so keep every ACTIVE stage fully submitted. Escalation for failures, wrong-looking data, or a run hitting its caps still applies.
 
@@ -43,8 +43,21 @@ Submit ACTIVE stages in the order listed. When the queue is congested, earlier r
 | 5n | `ulineM` | **ACTIVE (new, r18), first priority** | 12 | order of the symmetric→uniform line at the meeting point of the three phases (critical endpoint vs triple point) | M² CV, **Fourier-accelerated HMC** (`CVU_FA=1,-1,0.5`, ε 0.12, n_lf 13; adapts as usual). Z = −1.075: L32 (m² −2.77, −2.79), L40 (−2.775, −2.795); Z = −1.05: L40 (−2.700, −2.710); disordered/ordered starts. Fixed warm-up 300k (L32) / 200k (L40) sweeps, `min_rt` 0, cap +200k; 8000 samples. Submit on `short_gpu` until the r19 scavenger re-test passes, then the scavenger config. |
 | — | `qlro10` | **NCSHARE (r27)** | 4 | — | Z = −1.1 lamellar QLRO series at period 10. Never submit on Hazel. |
 | — | `ulineR` | **NCSHARE (r27)** | 10 | — | independent barrier repeats. Never submit on Hazel. |
-| — | `bline11` | **NCSHARE (r27)** | 4 | — | Z = −1.1 symmetric→lamellar barrier, L20/L30. Never submit on Hazel (an L40 row may be added here later). |
+| — | `bline11` | **NCSHARE (r27)** | 4 | — | Z = −1.1 symmetric→lamellar barrier, L20/L30. Never submit on Hazel. No L40 row (user, 2026-12-14: L20→L30 growth suffices). |
 | — | `trip3` | **LOCAL (r27)** | 45 | — | junction grid. Never submit on Hazel. |
+| — | `trip4` | **LOCAL (r28)** | 21 | — | symmetric–lamellar line in the Fig. 11b inset. Never submit on Hazel. |
+| — | `trip5` | **NCSHARE (r28)** | 9 | — | uniform–lamellar line in the Fig. 11b inset. Never submit on Hazel. |
+| — | `trip6` | **LOCAL (r28)** | 6 | — | symmetric–lamellar line gaps in the Fig. 11b inset. Never submit on Hazel. |
+| — | `trip7` | **LOCAL (r28)** | 9 | — | n=5 commensurability check of the upper sym–lam line. Never submit on Hazel. |
+| — | `trip8` | **NCSHARE (r28)** | 32 | — | Fig. 11b boxes on the sym–uni (Z>−0.95) and uni–lam (Z<−1.1) lines. Never submit on Hazel. |
+| — | `trip9` | **LOCAL (r28)** | 8 | — | Fig. 11b boxes on the sym–lam line (Z<−1.1). Never submit on Hazel. |
+| — | `trip10` | **LOCAL (r29)** | 11 | — | n=5/n=4 period checks of the sym–lam line near the junction. Never submit on Hazel. |
+| — | `trip11` | **NCSHARE (r29)** | 8 | — | n=5 repeats of the uni–lam boxes. Never submit on Hazel. |
+| — | `trip12` | **LOCAL (r30)** | 4 | — | L=64 sym–lam boxes near the junction. Never submit on Hazel. |
+| — | `trip13` | **LOCAL (r30; NCShare group QOS cap hit)** | 4 | — | L=64 sym–lam boxes near the junction. Never submit on Hazel. |
+| — | `trip14` | **NCSHARE (r31)** | 2 | — | close the sym–lam bracket at Z=−1.1125. Never submit on Hazel. |
+| — | `trip15` | **NCSHARE (r32)** | 3 | — | L=64 boxes at the Fig. 11b split point (−1.0625, −2.74). Never submit on Hazel. |
+| — | `bline11b` | **NCSHARE (r28)** | 3 | — | Z = −1.1 symmetric→lamellar barrier, rows at the L20/L30 transition masses. Never submit on Hazel. |
 | — | `uline40` | **DROPPED (r17)** | 4 | — | Never prepared; replaced by `ulineJ`. Do not prepare or submit. |
 | 5m | `b15` | **ACTIVE (new, r16)** | 5 | symmetric→lamellar barrier vs L at Z = −1.5 | Band CV k̂² ∈ [0.45, 0.85]; L20 (m² −2.17, −2.23), L28 (−2.20), L32 (−2.19, −2.23); caps as `bline`. Same submission rule as `uline40`. Priority after `bline2`. |
 | 5k | `p8_shift` | **ACTIVE again (r15)** | 5 | shell-coordinate (bare q, p = 8) coexistence at Z = −1.1716 below the band-CV line: L24 (m² −2.75, −2.85), L32 (−2.78, −2.86, −2.94) | Already prepared (r5); **do not prepare again**. Resume the existing checkpoints: remove its 5 rows from `ops/cancelled_rows.txt` if listed, add it to `submit`/`status`. Same profile, gate and caps as when held. Priority: just before `b8_mixed`. |
@@ -93,7 +106,21 @@ Report in `$LP_HMC_RUNS/OPS_JOURNAL.md`, and to the user when asked, in these ca
 
 ## Revision log
 
-- **r28 (2026-12-13):** requested by the user. **Cancel `uline64`** (row 5q): `scancel` both chains (Zm0p6/L64 s6400, s7400), remove it from auto_resubmit.sh, heartbeat.sh and priority.sh, do not resubmit. Keep all checkpoints and data; do not delete anything. Reason: about 3.5k sweeps per 2-h job, so the 350k warm-up would take weeks. Give the freed GPUs to `bline3` L40.
+- **r33 (2026-12-20):** requested by the user. **One-off cross-GPU benchmark (`bench_gpu`)**, one short job per GPU type, to compare H200 with the other cards on our code. It is not a campaign stage: no `prepare`, no chains, no resubmission, and it does not change any running stage. `bline3` keeps its priority; the benchmark jobs are 1 h `short_gpu` jobs, about 20 min of GPU time each.
+  1. `git pull`. New files: `scripts/bench_gpu_types.jl`, `scripts/bench_gpu_types.sh`, `scripts/bench_gpu_types_hazel.sh`.
+  2. Unpack the Dynamics code snapshot from research storage and instantiate it once on the login node (package versions are the same as LP_HMC's, so this is mostly precompilation):
+     ```
+     mkdir -p $LP_HMC_RUNS/bench_gpu/Dynamics && cd $LP_HMC_RUNS/bench_gpu/Dynamics
+     tar xzf /rsstu/users/v/vskokov/gluon/2026/lp_hmc_sync/dynamics_bench/Dynamics_eaa1ff5.tgz
+     module load julia/1.12.6; JULIA_DEPOT_PATH=/usr/local/usrapps/$(id -gn)/$USER/julia_depot julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
+     ```
+     If instantiate fails, skip the Dynamics part (submit anyway; `bench_gpu_types.sh` skips it when `$LP_HMC_RUNS/bench_gpu/Dynamics` has no usable project) and journal the error.
+  3. Check the GPU types: `sinfo -p gpu_partners -o "%G" | tr ',' '\n' | sort -u`. Submit one job per type, including `a100` if it is listed:
+     `bash scripts/bench_gpu_types_hazel.sh l40s h100 h200 rtx_6000_pro [a100]`
+     If more than one H100 variant exists (PCIe and NVL), submit a second `h100` job and note in the journal which card each job got (the log's first line). Jobs waiting on group limits may simply wait; do not move them to scavenger.
+  4. When all have finished: copy `$LP_HMC_RUNS/bench_gpu/` (CSV files and `slurm/` logs, no checkpoints exist) to `/rsstu/users/v/vskokov/gluon/2026/lp_hmc_sync/bench_gpu/`, and journal the job ids, GPU per job, and the per-workload `Gsite-lf/s` lines from each log.
+
+- **r28 (2026-12-13):** requested by the user. **Cancel `uline64`** (row 5q): `scancel` both chains (Zm0p6/L64 s6400, s7400), remove it from auto_resubmit.sh, heartbeat.sh and priority.sh, do not resubmit. Keep all checkpoints and data; do not delete anything. Reason: about 3.5k sweeps per 2-h job, so the 350k warm-up would take weeks. Give the freed GPUs to `bline3` L40. New stages `trip4` (LOCAL) and `trip5` (NCSHARE) exist in `cv_campaign.py`: never prepare or submit them on Hazel.
 
 - **r27 (2026-12-12):** requested by the user. **New stage `uline64`** (2 rows, table row 5q): Z = −0.6, L = 64, m² = −1.874, ordered and disordered starts, profile as `ulineC` with a 350k warm-up (cap 600k). Prepare once and submit after `bline3`; `bline3` keeps its priority. Expect long chains (L64 umbrella, 976 windows). Report progress in HPC_STATUS.md as for `ulineC`. The NCShare stages `qlro10` and `ulineR` and the LOCAL stage `trip3` are new in `cv_campaign.py` too: never prepare or submit them on Hazel.
 - **r26 (2026-12-08):** answer to the 06:12 UTC duplicate report (bline3 L40). `slurm_backend.py` (aa8e83b): a job that finds a NEWER running job of its chain is a stale Slurm requeue and exits at once; `job.sh` is now written atomically (new inode), so `refresh` no longer shifts the script under a running job. After `git pull`, run `python3 scripts/cv_campaign.py refresh --stage <s>` (with the stage's usual `--config`) for every ACTIVE stage with incomplete rows; physics env lines are unchanged. Keep `ops/dedupe.sh` as a second line of defence.

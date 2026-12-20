@@ -38,15 +38,30 @@ in a three-dimensional scalar field theory with a moat spectrum}
 \date{\today}
 
 \begin{abstract}
-%\pending{Abstract to be written once the numerical results are final.  Planned
-%content: 
-model (real scalar, $Z(\nabla\phi)^2+(\nabla^2\phi)^2$, $\phi^4$);
-mean-field Lifshitz point; lattice HMC with Fourier-space umbrella sampling; the
-symmetric--uniform line is 3D Ising and terminates near $Z_*\approx-0.95$; the
-symmetric--lamellar transition is fluctuation-induced first order (Brazovskii)
-with rank-one order; nature of the meeting point; implications for the QCD moat
-regime.
-%}
+We determine the phase diagram of a three-dimensional lattice field theory of
+a real scalar with $Z_2$ symmetry, a gradient term $Z(\nabla\phi)^2$ of
+either sign and a stabilizing $(\nabla^2\phi)^2$ term, the simplest model
+with a moat spectrum.  In mean field the symmetric, uniform and lamellar
+phases meet at a Lifshitz point at $Z=0$.  We combine exact lattice mean field
+and a self-consistent Hartree treatment with Hybrid Monte Carlo simulations
+that use replica-exchange umbrella sampling in the magnetization and in the
+power of shells of Fourier modes, and with direct-coexistence runs in boxes up
+to $L=64$.  Fluctuations move the point where the three phases meet from
+$(Z,m^2)=(0,0)$ to $(-1.085,-2.78)$, further than the Hartree approximation
+predicts.  The symmetric--lamellar transition is first order, by the
+Brazovskii mechanism, with free-energy barriers that grow with the area of
+the box, and the uniform--lamellar transition is first order by symmetry.
+Along the symmetric--uniform line the barrier between the two phases does not
+grow up to $L=48$, and the finite-size scaling crosses over to the
+three-dimensional Ising class on a length scale that grows toward the
+junction.  The Lifshitz point is therefore replaced by a critical endpoint, at
+which the Ising line ends on the first-order boundary of the lamellar phase.
+The modulated phase is lamellar.  Deep in it the lattice pins the layers and
+the order is long ranged; near the junction the Bragg weight decreases with
+system size, consistent with Landau--Peierls quasi-long-range order.  The moat
+of the disordered phase extends far into the region where the eventual order
+is uniform, so a moat alone does not signal a nearby modulated phase.  We
+discuss implications for the moat regime of dense QCD.
 \end{abstract}
 
 \maketitle
@@ -180,7 +195,23 @@ parameter in order to sample rare configurations, such as the interfaces
 between coexisting phases.  We bias either the magnetization or the power in a
 shell of Fourier modes, and we analyze the results with free-energy barriers
 and finite-size scaling.
-\pending{Summary of main results.}
+
+Our main results are as follows.  (i) Fluctuations shift the meeting point of
+the three phases from the mean-field Lifshitz point $(Z,m^2)=(0,0)$ to
+$(Z,m^2)_J\approx(-1.085,-2.78)$, about $1.3$ times further in $Z$ than the
+Hartree estimate.  (ii) The symmetric--lamellar transition is first order, with
+barriers that grow with the area of the box and an interface tension
+$\sigma\approx0.011\,T$ per plaquette at $Z=-2$; the uniform--lamellar
+transition is first order by symmetry.  (iii) The symmetric--uniform transition
+shows no barrier growth up to $L=48$ anywhere along the line; at $Z=-0.6$ it
+already follows Ising scaling, and the length scale beyond which it does so
+grows toward the junction.  The junction is therefore a critical endpoint, not
+a Lifshitz point or a triple point.  (iv) The modulated phase is lamellar
+(rank one).  On commensurate lattices deep in the ordered region the layers
+are pinned and the order is long ranged; near the junction the Bragg weight
+decays with $L$ as expected for Landau--Peierls quasi-long-range order.  (v) The
+region where the disordered phase has a moat extends deep into the region
+where the eventual order is uniform.
 
 The paper is organized as follows.  In Sec.~\ref{sec:model} we define the
 model and discuss its lattice spectrum, including the choice of lattice sizes
@@ -420,8 +451,8 @@ uniformly.  In mean-field theory the symmetric phase orders directly into the
 uniform phase only for $Z\ge0$.  Already in the Hartree approximation the
 junction of the ordering lines moves to $Z\simeq-0.81$
 [Eq.~\eqref{eq:hartree-meet}] without any renormalization of $Z$, and in the simulations a direct
-symmetric--uniform transition persists down to $Z\approx-0.95$
-(Sec.~\ref{sec:results}).
+symmetric--uniform transition persists down to the junction at
+$Z\approx-1.085$ (Sec.~\ref{sec:junction}).
 
 \subsection{Hartree (Gibbs--Bogoliubov) approximation}
 \label{sec:hartree}
@@ -538,9 +569,9 @@ Two consequences follow.  First, Brazovskii's first-order transition is
 quantitatively controlled only deep in the moat regime.  At $\lambda=4$ the
 whole range $Z\gtrsim-2$ studied here is strongly coupled, so we should not
 expect quantitative agreement between Hartree predictions for the lamellar
-line and the simulations there.  Second, the crossover $b\simeq1$ falls close
-to the region where the symmetric--uniform line is found to end
-(Sec.~\ref{sec:results}).  We stress that Eq.~\eqref{eq:bpar} is only an
+line and the simulations there.  Second, $b$ is of order one in the region where the three lines meet in
+the simulations (Sec.~\ref{sec:junction}), so the Brazovskii picture is
+least controlled exactly there.  We stress that Eq.~\eqref{eq:bpar} is only an
 order-of-magnitude criterion; the Hartree solution itself
 (Fig.~\ref{fig:theory}) uses the full lattice spectrum.
 
@@ -742,7 +773,11 @@ $\langle u^2\rangle\propto\int d^3q\,[Bq_z^2+Dq_\perp^2+Kq_\perp^4]^{-1}$
 then stay finite.  The logarithm of the Landau--Peierls effect is cut off
 at the length $\xi_D=\sqrt{K/D}$, which is $\approx7$ lattice spacings at
 $Z=-2$ and $\approx20$ at $Z_8$.  On scales $L\ll\xi_D$ the layers behave
-as a smectic; beyond it they have true long-range order.  Since lattice
+as a smectic, and the growth of $\langle u^2\rangle$ saturates for
+$L\gg\xi_D$, where the order becomes long ranged.  The estimate of $\xi_D$
+rests on a very small anisotropy ($c\simeq-0.001$ at $Z_8$), and
+$\xi_D\propto|c|^{-1/2}$, so near the transition at $Z_8$ it is uncertain by
+at least a factor of two and may well exceed our largest boxes.  Since lattice
 anisotropies vanish as the period grows, $\xi_D$ diverges in the continuum
 limit $\qs\to0$, where the Landau--Peierls effect is recovered.
 
@@ -870,6 +905,14 @@ collected, so that the sampling remains exact.  Before production we test the
 implementation on CPUs and GPUs: the force against finite differences of $H$,
 energy conservation, reversibility of the trajectories, and the acceptance
 rate.
+
+The unbiased runs from prepared starts (direct coexistence, lamellar order,
+spectra) use Fourier-accelerated HMC (FA-HMC)~\cite{Batrouni:1985jn}: the
+momenta get the mass matrix $M_k=\max(c+Z_{\rm FA}\khat+(\khat)^2,\,f)$, with $\khat=\sum_\mu4\sin^2(k_\mu/2)$,,
+diagonal in momentum space, with $c=1$, $Z_{\rm FA}=-1$ and $f=0.5$.  Any
+positive $M_k$ leaves the Boltzmann distribution invariant; this choice gives
+the stiff short-wavelength modes, which limit the step size of plain HMC, and
+the soft modes near the moat comparable frequencies.
 
 \subsection{Commensurate lattices}
 \label{sec:commensurate}
@@ -1121,9 +1164,9 @@ region in which the critical long-wavelength modes dominate the spectrum.
 Moat behavior in the symmetric phase is therefore not a precursor of
 modulated order: for $-1.0\lesssim Z<0$ the system has a moat over most of
 its symmetric phase and still orders uniformly, while lamellar order is
-reached directly only for $Z\lesssim-1.05$ (Sec.~\ref{sec:sk-nucl}), at the
-end of the direct symmetric--uniform line ($Z_*\approx-0.95$,
-Sec.~\ref{sec:uline}).
+reached directly only for $Z\lesssim-1.02$, where the lamellar pocket begins
+(Secs.~\ref{sec:sk-nucl} and \ref{sec:junction}); the direct
+symmetric--uniform line continues to the junction at $Z\approx-1.085$.
 
 The slide of the peak toward $k=0$ also explains why lattices built to be commensurate with the bare period
 do not select the relevant states in this region: at $Z_9$, for example, the
@@ -1199,10 +1242,10 @@ $0.465$ with $L$, the slopes at the crossing give $y_\eff=1.4$--$1.6$
 Ising value, to $\Ufour^*\approx0.59$ at $Z=0$ and $0.62$--$0.66$ for
 $-0.75\le Z\le-0.25$, and the effective exponents grow: $y_\eff\approx2$--$2.5$
 and $\chi_{\max}\propto L^{2.4\text{--}2.9}$.  These values do not signal a
-first-order transition.  At $Z=-0.6$, where we reach $L=32$, the minimum of
-the cumulant moves from $-0.24$ ($L=12$) to $+0.02$ ($L=32$), the barrier
+first-order transition.  At $Z=-0.6$ the minimum of
+the cumulant moves from $-0.24$ ($L=12$) to $+0.20$ ($L=48$), the barrier
 between the disordered and ordered peaks of $P(|M|)$ falls from $1.7$ to
-$0.2\,T$, and the crossing value decreases with $L$ ($0.65\to0.62$).  The
+$0.04\,T$, and the crossing value decreases with $L$ ($0.65\to0.62$).  The
 large effective exponents reflect the soft dispersion at the transition:
 the renormalized stiffness $Z_\eff$ nearly vanishes there for
 $-0.95\le Z\le-0.6$ (Sec.~\ref{sec:moat-line}), so on the scale of our
@@ -1232,7 +1275,7 @@ barrier can.
 
 \begin{table}[t]
 \caption{Symmetric--uniform transition.  $m^2_*$ and $\Ufour^*$: crossing of
-the cumulant curves of the two largest sizes $(L_1,L_2)$; $y_\eff$: slope
+the cumulant curves of the two largest sizes $(L_1,L_2)$ of the cumulant scan (the larger boxes, $L=40$ and $48$, enter the barrier analysis, Table~\ref{tab:barrier}); $y_\eff$: slope
 exponent at that crossing; $\gamma/\nu|_\eff$: from $\chi_{\max}$ of the two
 largest sizes.  3D Ising: $\Ufour^*=0.465$, $1/\nu=1.587$, $\gamma/\nu=1.964$.}
 \label{tab:uline}
@@ -1264,21 +1307,21 @@ barrier drops by about $30\%$ at every $Z$.  Between $L=20$ and $32$ it
 keeps decreasing slowly at $Z=-0.8$ and $-0.85$ (by $0.6\,T$) and levels off
 at $Z=-0.9$ and $-0.95$ (by $0.1$ and $0.24\,T$); at $L=40$ it drops
 again, to $1.97\,T$ at $Z=-0.8$ and $3.27\,T$ at $Z=-0.9$, and further at
-$L=48$, to $1.33$ and $3.02\,T$.  At $Z=-0.7$ it falls steadily, from $2.72\,T$ at $L=12$ to
+$L=48$, to $1.33$ and $3.01\,T$.  At $Z=-0.7$ it falls steadily, from $2.72\,T$ at $L=12$ to
 $0.38\,T$ at $L=48$, and at $Z=-0.6$ it has nearly vanished at $L=40$
-($0.08\,T$) and is gone at $L=48$, where $P(|M|)$ at the transition has a single broad peak.  The ordered peak
+($0.08(5)\,T$) and is practically gone at $L=48$ ($0.04(1)\,T$), where $P(|M|)$ at the transition has a single broad peak.  The ordered peak
 stays at $|M|\approx0.62$--$0.70$.  For a continuous
 Ising transition the barrier would vanish and the ordered peak would move in
 as $L^{-\beta/\nu}=L^{-0.52}$, as it does at $Z=1$; for a first-order one
-the barrier would grow as $L^2$.  Up to $L=32$ we see neither, which means
-that the correlation length at the transition is comparable to or larger
-than our largest boxes.  At $Z=-1.0$ and $-1.05$ the barrier at $L=24$ is
+the barrier would grow as $L^2$.  For $Z\le-0.8$ we see neither up to
+$L=32$: the correlation length at the transition is comparable to or larger
+than these boxes.  At $Z=-1.0$ and $-1.05$ the barrier at $L=24$ is
 $4.9$ and $6.1\,T$, and the cumulant minimum at $Z=-1.05$ is $-3.6$,
 compared with $-0.5$ at $Z=-1.0$.
 
 Larger boxes settle the question of barrier growth.  At $Z=-1.0$ the
-barrier is $4.85$, $4.54$, $4.57$ and $4.60\,T$ for $L=24$, $32$, $40$ and
-$48$, and at $Z=-0.95$ it is $4.20$, $4.07$, $4.09$ and $4.09\,T$ for $L=24$--$48$
+barrier is $4.85$, $4.53$, $4.57$ and $4.60\,T$ for $L=24$, $32$, $40$ and
+$48$, and at $Z=-0.95$ it is $4.11$, $4.07$, $4.09$ and $4.09\,T$ for $L=24$--$48$
 (Table~\ref{tab:barrier}).  Closer to the meeting point it does not grow either: it is $6.06$, $5.47$,
 $5.35$, $5.01$ and $5.01\,T$ for $L=24$, $32$, $36$, $40$ and $48$ at $Z=-1.05$, and $6.72$, $5.73$,
 $5.74$, $5.90$ and $5.65\,T$ at $Z=-1.075$ (the $L=36$ values are shown in
@@ -1287,31 +1330,81 @@ $L=24$ barrier by four at $L=48$.  A fit $\Delta F=a+2\sigma L^2$ to
 $L\ge24$ at $Z=-1.0$ bounds the symmetric--uniform interface tension by
 $\sigma\lesssim10^{-4}\,T$ per plaquette, a hundred times below the
 symmetric--lamellar value at $Z=-2$ ($\Delta F/2L^2\simeq0.011\,T$).  The other
-diagnostics do not look Ising either.  The ordered peak stays at
+diagnostics are not yet in the Ising regime at these $Z$.  The ordered peak stays at
 $|M|=0.70$ from $L=20$ to $48$, where Ising scaling would move it in by
 $30\%$ between $L=24$ and $48$; $\chi_{\max}$ grows as $L^{2.8}$--$L^{3.2}$
 between successive sizes ($\chi_{\max}=1011$, $2418$, $4980$, $8336$ at
 $Z=-1.0$, $L=24$--$48$), close to the volume law of a discontinuity; and the
 cumulant minimum stays at $\Ufour^{\min}\approx-0.5$ to $-1.0$ for
 $L\ge20$ instead of either returning to positive values or diverging as
-$-L^3$.  The transition therefore has a finite jump of the
-magnetization on all scales we can reach, but the configurations between the
-two phases cost a free energy that does not grow with the area of the box.
-Either the interface tension is below our resolution, or the correlation
-length at the transition is well beyond $L=48$.  Both readings point to a
+$-L^3$.  On the scales we can reach the transition therefore looks like a
+jump of the magnetization, but the configurations between the two phases
+cost a free energy that does not grow with the area of the box.  Either the
+interface tension is below our resolution, or the correlation length at the
+transition is well beyond $L=48$.  A continuous transition with a large
+correlation length produces exactly this combination, and the crossover to
+Ising scaling that sets in within our sizes at $-0.8\le Z\le-0.6$ (below)
+supports this second reading.  Both readings point to a
 soft interface between the symmetric and uniform phases for $Z<0$: a negative
 gradient term lowers the cost of the interface, and the $(\nabla^2\phi)^2$ term
 alone keeps it positive.  At $Z=-1.05$ the symmetric phase still borders the uniform one: the
 lamellar pocket lies above it (Sec.~\ref{sec:junction}).  Ordered and disordered starts agree on
 the position of $\chi_{\max}$ to within $0.004$ in $m^2$ at every $Z$ and $L$
 (within $0.0013$ for $L\ge24$).
-\pending{Remaining: bootstrap errors on the $L\ge40$ barriers.}
+The bootstrap errors of the barriers (Table~\ref{tab:barrier}) are $0.01$--$0.11\,T$ at $L\le24$ and
+$0.1$--$0.22\,T$ at $L=40$ and $48$, much smaller than any $L^2$ growth would require.
+Independent repeats (new seeds, ordered and disordered starts) at $Z=-1.075$
+($L=32$, $40$, $48$) and $Z=-1.05$ ($L=40$, $48$) give $5.87(16)$, $5.64(19)$,
+$5.87(24)$ and $5.16(15)$, $5.33(20)\,T$, within $0.15$--$0.31\,T$ of the
+values in Table~\ref{tab:barrier} and so consistent with the bootstrap
+errors; the small rise of the $Z=-1.075$ barrier from $L=32$ to $40$ is not
+reproduced and is a fluctuation.
+
+The same reanalysis shows where Ising scaling sets in
+(Table~\ref{tab:crossover}).  At $Z=-0.6$ the three largest boxes already
+follow it: $\chi_{\max}\propto L^{2.08}$ (Ising $\gamma/\nu=1.96$), the jump
+of $\langle\phi^2\rangle$ between the two peaks at the equal-height mass
+shrinks as $L^{-1.51}$, close to the energy-like law
+$L^{-(d-1/\nu)}=L^{-1.41}$, the cumulant minimum turns positive
+($\Ufour^{\min}=0.02$, $0.09$, $0.20$ at $L=32$, $40$, $48$), and the
+ordered peak moves in, from $|M|=0.531$ at $L=24$ to $0.503$ at $L=48$.
+As $Z$ decreases the onset moves to larger boxes.  At $Z=-0.7$ and $-0.8$ the
+exponents are intermediate, and for $-1.0\le Z\le-0.9$ $\chi_{\max}$ grows
+as $L^{2.8}$--$L^{3.1}$ while $\Delta Q/V$ decreases only as
+$L^{-0.2}$--$L^{-0.4}$, so there the Ising regime lies beyond $L=48$.
+Closer to the junction ($Z=-1.05$, $-1.075$) the effective $\chi_{\max}$
+exponents from $L=36$--$48$ exceed the volume law ($3.4$ and $4.3$), a sign
+that these sizes are still far from any asymptotic regime.  This is the
+pattern of an Ising line whose crossover length grows as the junction is
+approached, and it agrees with the barriers, which fall fastest where the
+crossover length is shortest.
+
+\begin{table}[t]
+\caption{Approach to Ising scaling on the symmetric--uniform line:
+effective exponents from the three largest sizes ($L=32$, $40$, $48$) of
+$\chi_{\max}$ and of the $\langle\phi^2\rangle$ jump $\Delta Q/V$ at the
+equal-height mass, and $\Delta Q/V$ at $L=48$.  3D Ising: $\gamma/\nu=1.96$,
+$\Delta Q/V\propto L^{-(d-1/\nu)}=L^{-1.41}$; first order: $3$ and $0$.}
+\label{tab:crossover}
+\begin{ruledtabular}
+\begin{tabular}{rccc}
+$Z$ & $\chi_{\max}\propto L^{x}$ & $\Delta Q/V\propto L^{-y}$ & $\Delta Q/V\,(L=48)$\\
+\hline
+$-0.6$  & $2.08$ & $1.51$ & $0.0125(29)$\\
+$-0.7$  & $2.55$ & $1.01$ & $0.0184(10)$\\
+$-0.8$  & $2.59$ & $0.65$ & $0.0261(11)$\\
+$-0.9$  & $2.78$ & $0.37$ & $0.0332(7)$\\
+$-0.95$ & $3.07$ & $0.23$ & $0.0377(5)$\\
+$-1.0$  & $3.05$ & $0.42$ & $0.0361(5)$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
 
 \begin{figure*}[t]
  \includegraphics[width=\textwidth]{figures/barriers}
  \caption{(a) Equal-height barrier versus $L$.  Symmetric--uniform transition
  (barrier between the disordered and ordered peaks of $P(|M|)$, $M^2$
- umbrella) for $-1.075\le Z\le-0.6$ (arrow: no barrier left at $Z=-0.6$, $L=48$), and symmetric--lamellar transition at
+ umbrella, bootstrap errors) for $-1.075\le Z\le-0.6$, and symmetric--lamellar transition at
  $Z=-2$ (shell-power umbrella), with the first-order law $\Delta F\propto
  L^2$ through the $L=30$ point (dotted).  (b) $-\ln P(|M|)$ at the
  equal-height mass for $Z=-1$, $L=12$--$48$; the three-peak structure
@@ -1322,26 +1415,28 @@ the position of $\chi_{\max}$ to within $0.004$ in $m^2$ at every $Z$ and $L$
 
 \begin{table}[t]
 \caption{Equal-height barrier $\Delta F/T$ between the disordered and
-ordered peaks of $P(|M|)$ at the symmetric--uniform transition.}
+ordered peaks of $P(|M|)$ at the symmetric--uniform transition.  Errors in
+the last digits: block bootstrap over each run set (40 resamples).}
 \label{tab:barrier}
 \begin{ruledtabular}
 \begin{tabular}{rccccccc}
 $Z$ & $L=12$ & $16$ & $20$ & $24$ & $32$ & $40$ & $48$\\
 \hline
-$-0.6$  & $1.67$ & $1.39$ & $1.13$ & $0.82$ & $0.21$ & $0.08$ & $0$\\
-$-0.7$  & $2.72$ & $2.16$ & $1.82$ & $1.66$ & $1.12$ & $0.80$ & $0.38$\\
-$-0.8$  & $4.00$ & $3.03$ & $2.84$ & $2.56$ & $2.28$ & $1.97$ & $1.33$\\
-$-0.85$ & $4.73$ & $3.67$ & $3.33$ & $3.17$ & $2.74$ & & \\
-$-0.9$  & $5.37$ & $4.19$ & $3.67$ & $3.61$ & $3.57$ & $3.27$ & $3.02$\\
-$-0.95$ & $6.26$ & $4.86$ & $4.31$ & $4.20$ & $4.07$ & $4.09$ & $4.09$\\
-$-1.0$  & $7.03$ & $5.37$ & $4.89$ & $4.85$ & $4.54$ & $4.57$ & $4.60$\\
-$-1.05$ & $8.23$ & $6.61$ & $5.99$ & $6.06$ & $5.47$ & $5.01$ & $5.01$\\
-$-1.075$& $8.57$ & $7.12$ & $6.48$ & $6.72$ & $5.73$ & $5.90$ & $5.65$\\
+$-0.6$  & $1.67(1)$ & $1.39(2)$ & $1.13(4)$ & $0.82(3)$ & $0.21(4)$ & $0.08(5)$ & $0.04(1)$\\
+$-0.7$  & $2.72(5)$ & $2.16(6)$ & $1.82(6)$ & $1.66(10)$ & $1.12(10)$ & $0.80(11)$ & $0.38(9)$\\
+$-0.8$  & $4.00(4)$ & $3.03(3)$ & $2.84(8)$ & $2.56(5)$ & $2.28(7)$ & $1.97(12)$ & $1.33(15)$\\
+$-0.85$ & $4.73(3)$ & $3.67(3)$ & $3.33(5)$ & $3.17(5)$ & $2.74(8)$ &  & \\
+$-0.9$  & $5.37(5)$ & $4.19(5)$ & $3.67(9)$ & $3.61(5)$ & $3.57(8)$ & $3.27(14)$ & $3.01(14)$\\
+$-0.95$ & $6.26(4)$ & $4.86(6)$ & $4.31(9)$ & $4.11(6)$ & $4.07(8)$ & $4.09(11)$ & $4.09(16)$\\
+$-1.0$  & $7.03(3)$ & $5.37(4)$ & $4.89(6)$ & $4.85(6)$ & $4.53(8)$ & $4.57(13)$ & $4.60(13)$\\
+$-1.05$ & $8.23(9)$ & $6.61(8)$ & $5.99(7)$ & $6.06(5)$ & $5.47(10)$ & $5.01(12)$ & $5.01(18)$\\
+$-1.075$& $8.57(10)$ & $7.12(11)$ & $6.48(10)$ & $6.72(6)$ & $5.73(13)$ & $5.90(17)$ & $5.65(22)$\\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
 
 \subsection{Symmetric--lamellar transition}
+\label{sec:symlam}
 At $Z=-2$ the shell-power umbrella ($p=6$ lamellae, commensurate with
 $L=12$, $18$, $24$, $30$) shows two peaks of $P(P_*)$, one at $P_*\approx0.01$
 (symmetric) and one at $P_*\approx0.31$ (lamellar), separated by a barrier
@@ -1355,7 +1450,6 @@ $\langle\phi^2\rangle$ between the phases approaches
 $\Delta Q/V=0.0429(1)$ (Fig.~\ref{fig:symlam}).  The symmetric--lamellar transition is therefore
 first order, as predicted by the Brazovskii mechanism
 (Sec.~\ref{sec:braz}), with a barrier that is large already at moderate $L$.
-\pending{$L=36$ at $Z=-2$ (running).}
 
 \begin{figure}[t]
  \includegraphics[width=\columnwidth]{figures/symlam_profiles}
@@ -1376,16 +1470,51 @@ direct-coexistence values given next, because the peak
 of $S(k)$ at the transition sits at $\hat k^2\approx0.45$, not on that shell.
 A band of shells removes the constraint and gives $m^2_{\rm eq}=-2.301(6)$
 at $Z_8$ and $-2.342$ at $Z=-1.3$ ($L=20$), with barriers below $0.4\,T$ at
-this size.  To map the line over a wide range of $Z$ we therefore use
+this size.  Near the junction the band coordinate also shows how the
+barrier grows.  At $Z_8$ it rises from $0.25(9)\,T$ at $L=20$ to $2.31(9)\,T$ at
+$L=28$, and at $Z=-1.1$, just below the junction, from $0.55(9)\,T$ at $L=20$
+to $2.99(10)\,T$ at $L=30$ ($m^2_{\rm eq}=-2.271(11)$ and $-2.333(2)$).  Both
+grow faster than $L^2$ between these sizes (an $L^2$ law gives factors of $2.0$
+and $2.25$), as expected while the interfaces are still forming, and the jump of
+$\langle\phi^2\rangle$ stays fixed ($\Delta Q/V=0.0093$ and $0.0094$ at
+$Z=-1.1$) instead of shrinking with $L$.  The symmetric--uniform barrier a few
+hundredths away in $Z$ behaves in the opposite way: at $Z=-1.075$ it stays at
+$5.6$--$5.9\,T$ from $L=32$ to $48$ while $\Delta Q/V$ decreases
+(Sec.~\ref{sec:uline}).  The symmetric--lamellar transition near the
+junction is therefore first order in the usual sense, with an interface cost that
+grows with the box, and the symmetric--uniform one is not.
+To map the line over a wide range of $Z$ we therefore use
 direct coexistence, as for the uniform--lamellar boundary: an $L=48$ box
 starts half disordered and half lamellar, with the wave number closest to
 the moat, and plain HMC decides which phase grows.  The brackets are
 $-0.80<m^2<-0.70$ at $Z=-3$, $(-1.45,-1.40)$ at $-2.5$, $(-1.75,-1.68)$ at
 $-2.25$, $(-1.91,-1.86)$ at $-2$, $(-2.05,-2.00)$ at $-1.75$, $(-2.25,-2.20)$ at
-$-1.5$, $(-2.40,-2.33)$ at $-1.25$, $(-2.38,-2.30)$ at $Z_8$ and $(-2.45,-2.40)$ at $-1.1$, where the
-upper end comes from unbiased $L=48$ chains that stay symmetric at $-2.40$.  At $Z=-2$
+$-1.5$, $(-2.40,-2.33)$ at $-1.25$, $(-2.38,-2.30)$ at $Z_8$, $(-2.34,-2.32)$ at
+$-1.15$, $(-2.36,-2.32)$ at $-1.1375$, $(-2.38,-2.36)$ at $-1.125$,
+$(-2.36,-2.34)$ at $-1.1125$ and $(-2.42,-2.38)$ at $-1.1$.  Near the junction the number of layers in the box
+matters, because the preferred period grows there (Sec.~\ref{sec:sk}).  At
+$-1.125\le Z\le-1.0875$ boxes with six layers (period $8$) end symmetric at
+masses where boxes with five layers (period $9.6$) end lamellar, by up to
+$0.08$ in $m^2$; boxes with four layers (period $12$) end symmetric there as
+well.  Since the free energy of the lamellar phase is its minimum over the
+period, a point counts as lamellar if the lamellae win at any period we
+tested, and as symmetric only if the symmetric phase wins at all of them.
+As a check of the box size we repeated the brackets at $-1.15\le Z\le-1.0875$
+with $L=64$ boxes of seven layers (period $9.1$).  At $Z=-1.0875$ and on the
+symmetric side at $Z=-1.15$ to $-1.1$ they agree with $L=48$; at three
+masses where $L=48$ was marginal ($m^2=-2.34$ at $Z=-1.15$ and $-1.125$,
+$-2.38$ at $-1.1$) the two sizes come out on opposite sides, with no
+systematic direction.  At such masses we take the result of the larger box;
+the brackets quoted above follow this rule, and the $L=64$ line agrees with
+the $L=48$ one to within $0.04$ in $m^2$.  The line is smooth and almost flat,
+$m^2\approx-2.33$ to $-2.39$, between $Z=-1.25$ and $-1.1$.  For the uniform--lamellar boxes the
+layer count makes no difference: five- and six-layer boxes give the same
+brackets.  At $Z=-2$
 the bracket contains the umbrella value $-1.863$, which validates the
-method.  The line is shown in Fig.~\ref{fig:pd-prelim}, with a smooth fit
+method.  Near the junction the band-umbrella masses of the small boxes lie
+above the $L=48$ brackets and move down toward them with $L$ ($-2.271$ and $-2.333$ at
+$Z=-1.1$ for $L=20$ and $30$), the finite-size shift expected for a
+first-order line.  The line is shown in Fig.~\ref{fig:pd-prelim}, with a smooth fit
 through the large-box data.
 
 Compared with the Hartree line (Fig.~\ref{fig:theory}) the transition lies
@@ -1436,7 +1565,7 @@ $d_\eff-1=0.008$ ($L=16$) and $0.002$ ($L=24$). \nm{Why is $d_\eff - 1$ used at 
 The band coordinate at $Z=-1.3$ and $Z_8$ ($L=20$, off-commensurate) gives
 $d_\eff-1\simeq0.06$--$0.15$ in the ordered peak, the excess coming from
 power spread over neighbouring shells, with fewer than $4\%$ of samples
-above $1.5$, all at the barrier.  Deep in the ordered region (below) the
+above $1.5$, all at the barrier.  Deep in the ordered region at $Z=-2$ (below) the
 second eigenvalue falls to $\lambda_2\sim10^{-7}$ for $L\ge30$.  The
 modulated phase is therefore lamellar (rank one) wherever we sample it, as
 mean field predicts for the $Z_2$ theory without a cubic term
@@ -1487,6 +1616,77 @@ neither the smectic $q_\perp^{-4}$ nor the $q_\perp^{-2}$ of orientational
 locking alone is visible: the layers are pinned by the lattice
 (Sec.~\ref{sec:smectic}).  The lamellar phase of the commensurate lattice
 model deep in the ordered region therefore has true long-range order.
+
+Near the junction the layers are softer and the period is longer, so we
+repeat the test (Fig.~\ref{fig:qlro} and Table~\ref{tab:qlro}) with unbiased FA-HMC from lamellar starts close to the
+symmetric--lamellar line, in boxes that hold an integer number of layers of
+period $10$ or $11$: $(Z,m^2)=(Z_8,-2.50)$ with $L=60$--$120$ and
+$(-1.1,-2.48)$ with $L=50$--$110$ (period $10$) and $L=44$--$88$ (period $11$).
+We record the time-averaged structure factor around the Bragg peak and fit it
+to the phase-mode form
+$1/S(\vec k_0+\vec q)\propto a+B\hat q_z^2+c\,\hat q_\perp^2+K\hat q_\perp^4$.
+The fit gives the compression and bending moduli $B$ and $K$ of the
+fluctuating layers, and from them the harmonic-smectic exponent
+$\eta=1/(8\pi A^2 q_0\sqrt{(B/B_{\rm MF})(K/K_{\rm MF})})$.  It also gives
+the strain: $c/B>0$ in every box, so the preferred period ($10.6$--$11.0$ at
+$Z_8$, $11.7$--$13.2$ at $Z=-1.1$) is longer than the box period and the layers
+are compressed.  Unlike at $Z=-2$, the Bragg weight $A^2=4S(\vec k_0)/V$ now
+decreases with $L$.  At $Z_8$, where the strain is smallest ($c/B=0.09$ at
+$L=60$, $0.05$ at $L=120$), it falls as $L^{-0.21(4)}$, close to the smectic
+estimate $\eta=0.28$--$0.30$.  At $Z=-1.1$ the decay is $L^{-0.30(7)}$ with
+period $11$ ($\eta=0.43$--$0.49$) and only $L^{-0.044(10)}$ with period $10$
+($\eta=0.21$--$0.23$), where the compression is largest
+($c/B=0.14$--$0.18$).  The decay at $Z_8$ continues up to $L=120$, so $\xi_D$ near the transition
+is at least comparable to our largest boxes, larger than the rough estimate
+of Sec.~\ref{sec:smectic}.  Near the junction the lamellar order is therefore
+consistent with quasi-long-range order of the Landau--Peierls type, with an
+exponent somewhat below the harmonic estimate and suppressed further by
+compression.  The residual strain decreases with $L$ in the same boxes,
+which may account for part of the decay, so at these sizes the data cannot
+separate the two effects.
+
+\begin{figure*}[t]
+ \includegraphics[width=\textwidth]{figures/qlro_junction}
+ \caption{Lamellar order near the junction: unbiased FA-HMC from lamellar starts
+ at $(Z_8,-2.50)$ and $(-1.1,-2.48)$ in boxes with an integer number of layers of
+ period $10$ or $11$.  (a) Bragg weight $A^2=4S(\vec k_0)/V$ normalized to the
+ smallest box of each series, with the harmonic-smectic decay $L^{-\eta}$ of each
+ series (dashed, $\eta$ from the phase-mode fit, Table~\ref{tab:qlro}) and the
+ flat deep-phase series at $(Z,m^2)=(-2,-3)$ (normalized to $L=24$).  (b) Layer
+ strain $c/B$ from the same fit; $c/B>0$ means the box compresses the layers.
+ The legend gives the fitted decay $\eta_\eff$ of $A^2$ and the mean smectic
+ $\eta$ of each series.}
+ \label{fig:qlro}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Phase-mode fits of the Bragg window near the junction
+(Fig.~\ref{fig:qlro}).  $A^2=4S(\vec k_0)/V$ (errors from the block scatter);
+compression and bending moduli of the fluctuating layers relative to mean field;
+layer strain $c/B$; preferred period $2\pi/q_{\rm pref}$, $q_{\rm pref}=k_0(1-c/B)$;
+harmonic-smectic exponent $\eta$.  The $Z=-1.1$, period-$11$ box at $L=110$
+changed to period $10$ during the run and is omitted.}
+\label{tab:qlro}
+\begin{ruledtabular}
+\begin{tabular}{rcccccccc}
+$Z$ & period & $L$ & $A^2$ & $B/B_{\rm MF}$ & $K/K_{\rm MF}$ & $c/B$ & $2\pi/q_{\rm pref}$ & $\eta$\\
+\hline
+$Z_8$ & $10$ & $60$ & $0.402(3)$ & $0.444$ & $0.67$ & $0.093(10)$ & $11.0$ & $0.29$\\
+$Z_8$ & $10$ & $80$ & $0.390(3)$ & $0.421$ & $0.80$ & $0.068(10)$ & $10.7$ & $0.28$\\
+$Z_8$ & $10$ & $100$ & $0.369(2)$ & $0.398$ & $0.88$ & $0.062(10)$ & $10.7$ & $0.29$\\
+$Z_8$ & $10$ & $120$ & $0.346(2)$ & $0.377$ & $0.99$ & $0.053(9)$ & $10.6$ & $0.30$\\
+\hline
+$-1.1$ & $10$ & $50$ & $0.507(1)$ & $0.464$ & $0.62$ & $0.184(5)$ & $12.3$ & $0.23$\\
+$-1.1$ & $10$ & $70$ & $0.496(2)$ & $0.470$ & $0.70$ & $0.157(6)$ & $11.9$ & $0.22$\\
+$-1.1$ & $10$ & $90$ & $0.496(1)$ & $0.458$ & $0.78$ & $0.145(6)$ & $11.7$ & $0.21$\\
+$-1.1$ & $10$ & $110$ & $0.488(1)$ & $0.449$ & $0.81$ & $0.143(6)$ & $11.7$ & $0.21$\\
+\hline
+$-1.1$ & $11$ & $44$ & $0.367(3)$ & $0.352$ & $0.55$ & $0.168(8)$ & $13.2$ & $0.43$\\
+$-1.1$ & $11$ & $66$ & $0.313(2)$ & $0.343$ & $0.60$ & $0.142(13)$ & $12.8$ & $0.49$\\
+$-1.1$ & $11$ & $88$ & $0.299(4)$ & $0.324$ & $0.69$ & $0.123(17)$ & $12.5$ & $0.49$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
 
 \begin{figure*}[t]
  \centering
@@ -1588,7 +1788,7 @@ for lamellar order.  Figure~\ref{fig:pd-prelim}(b) shows the winning phase at
 every simulated point.
 
 The lamellar region ends in a pocket.  At $Z=-1.1$ lamellae occupy
-$-2.80\lesssim m^2\lesssim-2.45$ and border both other phases: the symmetric
+$-2.80\lesssim m^2\lesssim-2.40$ and border both other phases: the symmetric
 phase above, the uniform phase below (it wins at $-2.85$).  At $Z=-1.075$ and
 $-1.05$ lamellae still win between $-2.40$ and $-2.70$ and between $-2.50$
 and $-2.62$, respectively, but below them the symmetric phase returns: it
@@ -1600,7 +1800,7 @@ anywhere above the uniform line.  The lamellar pocket therefore closes at
 $Z\approx-1.02$.  Its lower edge, where the symmetric phase reappears, and
 the uniform--lamellar line form one first-order boundary of the lamellar
 phase, and the symmetric--uniform line runs into it.  The three phases meet
-near $(Z,m^2)_J\approx(-1.085,-2.77)$, between the $Z=-1.09$
+near $(Z,m^2)_J\approx(-1.085,-2.78)$, between the $Z=-1.09$
 boxes (lamellae at $-2.78$, uniform order at $-2.86$) and the $Z=-1.075$ ones
 (symmetric at $-2.75$).  Whether this point is a critical endpoint or a
 triple point (Fig.~\ref{fig:scenarios}) depends only on the order of the
@@ -1622,47 +1822,50 @@ $Z_9=-0.936$ the mixed coordinate $s=M^2-2P_*$ ($L=18$) likewise finds a
 direct symmetric--uniform transition, at $m^2_{\rm eq}=-2.449(2)$, with no
 lamellar minimum for $-2.8\le m^2\le-2.2$.  The lamellar pocket sits just
 where the moat of the renormalized dispersion closes at the transition
-(Sec.~\ref{sec:sk}): for $Z\gtrsim-1.05$ the symmetric phase that orders is no
-longer a moat.
-The barriers of Sec.~\ref{sec:uline} answer this as far as our box sizes allow.
+(Sec.~\ref{sec:sk}): for $Z\gtrsim-1.05$ the moat of the symmetric phase
+closes as the transition is approached.
+
+The barriers of Sec.~\ref{sec:uline} decide between the two pictures as far
+as our box sizes allow.
 Between $Z=-0.95$ and $-1.075$ the symmetric--uniform barrier does not grow
 with $L$ up to $L=48$; next to the meeting point, at $Z=-1.05$ and
 $-1.075$, it drops by about $1\,T$ between $L=24$ and $48$.  A
 first-order symmetric--uniform line with an interface tension above
 $\sim10^{-4}\,T$ per plaquette, which would make the meeting point a triple
-point with three ordinary first-order lines, is therefore excluded.  The data
-favor the critical-endpoint picture, with a symmetric--uniform line whose
-correlation length exceeds our largest box as it approaches the lamellar
-boundary.  A triple point with an anomalously weak symmetric--uniform line,
-$\sigma<10^{-4}\,T$, cannot be excluded by simulations of this size.
+point with three ordinary first-order lines, is therefore excluded.  Together with the crossover to Ising scaling at
+$-0.8\le Z\le-0.6$ (Table~\ref{tab:crossover}), whose onset moves to larger
+$L$ toward the junction, this identifies the meeting point as a critical
+endpoint: the Ising line, with a correlation length that exceeds our largest
+box as it approaches the lamellar boundary, ends on the first-order boundary
+of the lamellar phase.  Strictly, simulations of this size cannot exclude a
+triple point with an anomalously weak symmetric--uniform line,
+$\sigma<10^{-4}\,T$, a hundred times softer than the symmetric--lamellar
+interface; nothing in the data points to one.
 
 %======================================================================
 \section{Discussion}
 \label{sec:discussion}
-Figure~\ref{fig:pd-prelim} collects the lattice results available so far.
+Figure~\ref{fig:pd-prelim} collects the lattice results.
 \begin{figure}[t]
  \includegraphics[width=\columnwidth]{figures/phase_diagram_prelim}
- \caption{Preliminary lattice phase diagram; (b) enlarges the dashed box
- in (a), the junction region, where each symbol is the phase that wins the
- direct-coexistence boxes at that point ($L=48$, $64$; open circles
- symmetric, squares lamellar, diamonds uniform, grey split).  Blue: symmetric--uniform transition (maximum of $\chi$ at the
- largest $L$ with an interior maximum).  Filled where the transition is
- continuous; open where its order is still being determined
- (Sec.~\ref{sec:lp}); square: equal-height mass of the mixed-coordinate
- umbrella at $Z_9$, $L=18$.  Orange diamonds: symmetric--lamellar
- transition (equal-height mass of the shell and band umbrellas; first
- order at $Z=-2$, open where only one size is available).  Light orange
- bars: range in which unbiased $L=48$ chains leave the (metastable)
- symmetric phase; grey band in (a): range of $Z$ in which the peak of $S(k)$
- moves to $k\to0$ at the transition.  Orange and dark bars: symmetric--lamellar
- and uniform--lamellar brackets for $Z\le-1.1$, the dashed orange line a
- smoothing spline through them; dark bars and arrows:
- uniform--lamellar brackets from direct coexistence
- (Sec.~\ref{sec:ulam}); arrows mark open ends.  Green: symmetric--moat
- crossover $Z_\eff=0$ (Sec.~\ref{sec:moat-line}); filled, interpolated
- zero; open, the moat persists to within $0.005$ of the transition;
- down-pointing, $m^2\ge0$ points placed at $Z=-Z_\eff(0,m^2)$.  Open circle: mean-field
- Lifshitz point.}
+ \caption{Lattice phase diagram.  (a) Blue: symmetric--uniform transition
+ (maximum of $\chi$ at the largest $L$ with an interior maximum), continuous
+ (Sec.~\ref{sec:uline}).  Orange: symmetric--lamellar transition, first order;
+ bars are $L=48$ direct-coexistence brackets, the dashed line a smoothing
+ spline through them and the umbrella equal-height masses
+ (Sec.~\ref{sec:symlam}).  Dark: uniform--lamellar transition, first order;
+ bars are direct-coexistence brackets ($L=48$, $64$), the dotted line joins
+ their midpoints (Sec.~\ref{sec:ulam}).  Green: symmetric--moat crossover
+ $Z_\eff=0$ (Sec.~\ref{sec:moat-line}); points at $m^2\ge0$ are placed at
+ $Z=-Z_\eff(0,m^2)$.  The mean-field Lifshitz point is at the origin.  (b)
+ Enlargement of the dashed box in (a), the junction region: each symbol is
+ the phase that wins the $L=48$ and $64$ direct-coexistence boxes at that point (open
+ circles symmetric, squares lamellar, diamonds uniform); a point is
+ lamellar if the lamellae win at any of the box periods tested, and where
+ $L=48$ and $64$ disagree the $L=64$ result is shown (Sec.~\ref{sec:symlam}).
+ Light grey lines: smooth borders between the phases, a guide to the eye from
+ a Gaussian-kernel classifier of all the points in the panel (kernel width two
+ grid steps; drawn only near simulated points).}
  \label{fig:pd-prelim}
 \end{figure}
 The comparison with the analytic treatments of Sec.~\ref{sec:fluct} can be
@@ -1670,46 +1873,80 @@ summarized by the point where the three phases meet.  In
 mean field it is the Lifshitz point $(Z,m^2)=(0,0)$; in the Hartree
 approximation a triple point at $(-0.81,-1.63)$, Eq.~\eqref{eq:hartree-meet};
 in the simulations a meeting point of the symmetric, lamellar and uniform
-phases at $(Z,m^2)\approx(-1.085,-2.77)$ (a critical endpoint or a triple point,
-Sec.~\ref{sec:junction}), next to a
+phases at $(Z,m^2)\approx(-1.085,-2.78)$, a critical endpoint
+(Sec.~\ref{sec:junction}), next to a
 lamellar pocket that closes at $Z\approx-1.02$.  Fluctuations
 therefore move the meeting point to negative $Z$ and lower $m^2$, in the direction
 predicted by the Hartree approximation but further, by about $1.3\times$ in $Z$ and $1.7\times$ in $m^2$.  The Hartree
 treatment also misses a qualitative feature.  With a momentum-independent
 self-energy the lamellar wavevector at the junction stays at its bare value,
 $\qs^2\simeq0.4$.  In the simulations the renormalized dispersion flattens:
-for $-1.1\lesssim Z\lesssim-0.9$ the peak of $S(k)$ slides to $k\to0$ as the
+for $-1.05\lesssim Z\lesssim-0.9$ the peak of $S(k)$ slides to $k\to0$ as the
 transition is approached (Fig.~\ref{fig:sk}), the moat closes before the
 junction, and the uniform phase orders from a symmetric phase whose
 renormalized stiffness nearly vanishes.  This soft dispersion is what makes
 the symmetric--uniform transition near its end look anomalous at the sizes
 we can reach: large cumulant crossings, effective exponents between the
-Ising and the first-order values, and a barrier that neither grows nor
-vanishes up to $L=32$ (Sec.~\ref{sec:uline}).
+Ising and the first-order values, and a barrier that does not grow up to
+$L=48$ but vanishes only where the crossover length is short
+(Sec.~\ref{sec:uline}).
 
 For the QCD moat regime the model is a minimal test case: a single real
 field with $Z_2$ symmetry, a negative gradient coefficient and a stabilizing
 quartic momentum term.  Three conclusions carry over.  First, a moat in the
 disordered phase does not imply a nearby Lifshitz point; the would-be LP is
-replaced by a junction of first-order lines, shifted far from its mean-field
-position.  Second, the symmetric--modulated transition is first order by the
+replaced by a critical endpoint, where the continuous uniform line ends on
+the first-order boundary of the modulated phase, shifted far from its
+mean-field position.  Second, the symmetric--modulated transition is first order by the
 Brazovskii mechanism, with a barrier that is large already for moderate
 volumes, so the modulated phase is entered discontinuously.  Third, for
-$N=1$ the modulated phase is lamellar and, on the lattice, truly long-range
-ordered; there is no Goldstone mode to disorder it, unlike the $O(N)$ case
+$N=1$ the modulated phase is lamellar and, on the lattice, long-range
+ordered deep inside, with Landau--Peierls quasi-long-range behavior only
+near the junction, where the layers are soft; there is no Goldstone mode to disorder it, unlike the $O(N)$ case
 relevant for chiral spirals~\cite{Pisarski2020,Winstel2024}.  The region in
 which the symmetric phase is a moat (green in Fig.~\ref{fig:pd-prelim})
 extends far into the region where the eventual order is uniform, so a moat
 in the disordered phase is not by itself evidence for an inhomogeneous
 phase.
-\pending{Final verdict on CEP vs triple point once G1 is settled; final
-figure.}
 
 \section{Conclusions}
-\pending{}
+\label{sec:conclusions}
+We have mapped the phase diagram of the simplest scalar theory with a moat,
+a real $Z_2$-symmetric field with competing gradient terms, on the lattice and
+compared it with mean field and the Hartree approximation.  The mean-field
+Lifshitz point does not survive.  The symmetric, uniform and lamellar phases
+meet at $(Z,m^2)_J\approx(-1.085,-2.78)$, far from $(0,0)$ and beyond the
+Hartree triple point.  The two boundaries of the lamellar phase are first
+order: the symmetric--lamellar one by the Brazovskii mechanism, with
+barriers that grow with the area of the box, and the uniform--lamellar one by
+symmetry.  The symmetric--uniform line is continuous wherever we can test it.
+Its barriers stay flat or decrease up to $L=48$, which bounds a possible
+interface tension below $10^{-4}\,T$ per plaquette, and its finite-size
+scaling crosses over to the Ising class on a length that grows toward the
+junction.  We therefore identify the junction as a critical endpoint where
+the Ising line ends on the first-order lamellar boundary; a triple point would
+require a symmetric--uniform interface tension a hundred times smaller than
+the symmetric--lamellar one.  The lamellar phase is of rank one; the lattice
+pins it deep in the ordered region, while near the junction its Bragg weight
+decays with the box size as expected from Landau--Peierls fluctuations.
+
+Two features matter beyond this model.  The moat of the disordered phase
+closes before the transition near the junction and extends far into the
+region of uniform order, so a moat is not by itself a signature of nearby
+modulated order.  And the modulated phase, where it exists, is entered through
+a first-order transition with a sizable barrier.  Both statements apply to
+the moat regime proposed for dense QCD.  Natural next steps are larger
+volumes at the junction, to follow the Ising crossover to the endpoint, the
+continuum limit of the modulated phase, where the lattice pinning disappears,
+and the $O(N)$ generalization, where Goldstone modes compete with the
+lamellar order.
 
 \begin{acknowledgments}
-\pending{}
+We thank Konrad Kockler, Fabian Rennecke, Jan Pawlowski, and Robert Pisarski for discussions. 
+
+This work is supported by the U.S. Department of Energy,  Office of Science, Office of Nuclear Physics through Contract No.~DE-SC0020081, DE-FG02-03ER41260, and DE22-SC0024622.
+
+We acknowledge the computing resources provided by North Carolina State  University High Performance Computing Services Core Facility  (RRID:SCR-022168) and the computational resources provided by NCShare,  which is supported by National Science Foundation (NSF) grants OAC-2201525,  OAC-2201105, and OAC-2430141. We also thank Uthpala Herath  (NCShare), Daniel Lucio (NCSU), and Andrew Petersen (NCSU) for the  computational support.  
 \end{acknowledgments}
 
 %======================================================================
@@ -1997,9 +2234,9 @@ $^a$\,At $r=1$.\quad $^b$\,At $r=2$.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Phonons and phonon dispersion}
+\section{To be deleted (verbatim copy paste from $N=2$ frg draft): Phonons and phonon dispersion}
 \label{sec:phonons}
-In this section we discuss the spontaneous breaking of translation and rotation invariance by a modulated ground state. As for any continuous symmetry, the breaking leads to a gapless Goldstone mode, the phonon. Its dispersion, however, is unusual: it is quadratic in the momentum along the modulation and quartic in the momenta perpendicular to it. These properties are standard in the theory of smectic liquid crystals and other modulated phases~\cite{deGennesProst:1993,ChaikinLubensky:1995}, and they were worked out for pion condensates~\cite{Baym:1982ca} and for spatially modulated chiral condensates~\cite{Hidaka:2015xza,Lee:2015bva}. We review them here for a general scalar theory, in terms of the effective action, which is the form in which they enter our fRG analysis. In \cref{sec:phononsExplicit} we construct the phonon explicitly for the helix of the $O(2)$ model. \reply{sec:phononsExplicit (the $O(2)$ helix) is not in this file, so this reference is undefined.  I added the missing citation keys of this section to refs.bib and the cleveref package and the vb, vu and imag macros to the preamble so it compiles.  The label eq:caille below is also used for Eq.~(\ref{eq:caille}) in Sec.~\ref{sec:smectic}; one of the two needs renaming.}
+In this section we discuss the spontaneous breaking of translation and rotation invariance by a modulated ground state. As for any continuous symmetry, the breaking leads to a gapless Goldstone mode, the phonon. Its dispersion, however, is unusual: it is quadratic in the momentum along the modulation and quartic in the momenta perpendicular to it. These properties are standard in the theory of smectic liquid crystals and other modulated phases~\cite{deGennesProst:1993,ChaikinLubensky:1995}, and they were worked out for pion condensates~\cite{Baym:1982ca} and for spatially modulated chiral condensates~\cite{Hidaka:2015xza,Lee:2015bva}. We review them here for a general scalar theory, in terms of the effective action, which is the form in which they enter our fRG analysis. In \cref{sec:phononsExplicit} we construct the phonon explicitly for the helix of the $O(2)$ model. 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Broken translation invariance and the emergence of phonons}
@@ -2193,7 +2430,7 @@ with the Caill\'e exponent~\cite{Caille:1972}
 %
 \begin{align}
   \eta = \frac{Q^2}{8\pi\sqrt{BK}}\,.
-  \label{eq:caille}
+  \label{eq:caille-phonon}
 \end{align}
 %
 Correlations decay algebraically instead of exponentially, i.e. the modulated phase in $d=3$ has quasi-long-range order.

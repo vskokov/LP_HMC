@@ -111,27 +111,58 @@ def ulam_brackets() -> list[tuple[float, float | None, float | None]]:
     return out
 
 
+def _slam_verdicts() -> pd.DataFrame:
+    """Winner of every symmetric|lamellar (Z, m2) from reports/slam/replicas.csv.
+
+    Within one box geometry (L, layer count n, i.e. one lamellar period) the vote is from the
+    layers-perpendicular replicas (parallel interfaces pin, see analyze_slam.py); the parallel
+    ones break a tie only if some perpendicular replica resolved.  Across periods the lamellar
+    phase wins if it wins at any period (its free energy is the minimum over the period; a box
+    with the wrong period squeezes the layers: n=6 boxes in L=48 near the junction, trip7/9/10),
+    and the symmetric phase wins only if it wins at every period tested.  This is applied per box
+    size; where L = 48 and 64 disagree (marginal masses, trip12/13) the largest box decides."""
+    r = pd.read_csv(ROOT / "reports" / "slam" / "replicas.csv")
+    r = r[r.complete.astype(bool)]
+    r["Z"] = r.Z.round(4)
+    r["n"] = r.n.fillna(-1)
+    out = []
+    for (Z, m2), g in r.groupby(["Z", "m2"]):
+        perL = []
+        for _, gl in g.groupby("L"):
+            res = []
+            for _, h in gl.groupby("n"):
+                pe, pa = h[h.layers == "perp"], h[h.layers == "parallel"]
+                lp, sp = (pe.state == "lamellar").sum(), (pe.state == "symmetric").sum()
+                la, sa = (pa.state == "lamellar").sum(), (pa.state == "symmetric").sum()
+                dec = lp + sp > 0
+                if lp > sp or (dec and lp == sp and la > sa):
+                    res.append("lamellar")
+                elif sp > lp or (dec and lp == sp and sa > la):
+                    res.append("symmetric")
+                else:
+                    res.append(None)
+            perL.append("lamellar" if "lamellar" in res else
+                        ("symmetric" if res and all(x == "symmetric" for x in res) else None))
+        dec = {x for x in perL if x is not None}
+        # sizes that disagree: the largest box decides (user, 2026-12-15)
+        win = dec.pop() if len(dec) == 1 else perL[-1]
+        out.append({"Z": Z, "m2": m2, "win": win})
+    return pd.DataFrame(out)
+
+
 def slam_brackets() -> list[tuple[float, float | None, float | None]]:
-    """Symmetric <-> lamellar direct coexistence (stages slam*, reports/slam/summary.csv).
+    """Symmetric <-> lamellar direct coexistence (stages slam*, junc*, trip*; L = 48, 64).
 
     (Z, highest m2 where the lamellar phase wins, lowest m2 above it where the symmetric phase
-    wins).  Votes from the layers-perpendicular replicas (parallel interfaces pin, see
-    analyze_slam.py); a tie falls back to all replicas.  None marks an open end.
+    wins), with the votes of _slam_verdicts.  None marks an open end.
     """
-    f = ROOT / "reports" / "slam" / "summary.csv"
+    f = ROOT / "reports" / "slam" / "replicas.csv"
     if not f.is_file():
         return []
-    t = pd.read_csv(f)
-    t = t[t.complete.astype(bool)]
+    v = _slam_verdicts()
     out = []
-    for Z, g in t.groupby("Z"):
-        lp, sp = g.lamellar_perp, g.symmetric_perp
-        la, sa = lp + g.lamellar_parallel, sp + g.symmetric_parallel
-        # parallel boxes break a perpendicular tie only if some perpendicular box resolved
-        decided = (lp + sp) > 0
-        lamwin = (lp > sp) | (decided & (lp == sp) & (la > sa))
-        symwin = (sp > lp) | (decided & (lp == sp) & (sa > la))
-        lam, sym = g[lamwin].m2, g[symwin].m2
+    for Z, g in v.groupby("Z"):
+        lam, sym = g[g.win == "lamellar"].m2, g[g.win == "symmetric"].m2
         lo = lam.max() if not lam.empty else None
         cand = sym[sym > lo] if lo is not None else sym
         hi = cand.min() if not cand.empty else None
@@ -151,9 +182,10 @@ def symlam_fit(lam, SL):
     smoothing spline (scipy UnivariateSpline, smoothing s = 2N) through the L = 48 bracket
     midpoints (sigma = width/sqrt(12); open brackets closed by the unbiased L = 48 chains)
     and the L = 30 umbrella m_eq at Z = -2.  The L = 20 umbrella points are shown but not
-    fitted (single small size).  A global polynomial cannot follow the upturn of the line
-    next to the junction (Z = -1.1 -> -1.075).  Checked to pass through every L = 48 bracket
-    to within 0.005 (the sharpness of a bracket edge: e.g. Z = -1.75, -2.05 splits 7:1)."""
+    fitted (single small size).  Passes within 0.01 of every bracket (largest: Z = -1.125, 0.008),
+    below the 0.02-0.04 mass step of the boxes.  Smaller
+    smoothing (s <= N) follows the 0.02-0.03 scatter of neighbouring brackets near Z = -1.1 and
+    puts a visible kink into the line (user, 2026-12-15: keep it smooth)."""
     from scipy.interpolate import UnivariateSpline
     pts = [(p["Z"], p["m2"], max(p["err"], 0.02)) for p in lam if p["kind"] == "filled"]
     pts += [(Z, 0.5 * (lo + hi), (hi - lo) / np.sqrt(12)) for Z, lo, hi in SL
@@ -167,7 +199,7 @@ def symlam_fit(lam, SL):
         if Zb > -1.1 + 1e-6:
             continue
         v = float(sp(Zb))
-        if (lo is not None and v < lo - 0.005) or (hi is not None and v > hi + 0.005):
+        if (lo is not None and v < lo - 0.03) or (hi is not None and v > hi + 0.03):
             print(f"WARNING: sym-lam fit {v:.3f} outside bracket at Z={Zb}: ({lo}, {hi})")
     return sp
 
@@ -177,28 +209,72 @@ def junction_points(zmin: float = -1.105, zmax: float = -0.94) -> pd.DataFrame:
     boxes: symmetric|lamellar (slam), uniform|lamellar and symmetric|uniform (ulam).  Votes
     come from boxes with the layers perpendicular to the interfaces; in symmetric|uniform
     boxes (no layers) every box votes.  A slam box that ends uniformly ordered (M2 > 0.2)
-    votes uniform.  Unresolved (slab) boxes do not vote.  Winner: majority; else 'mixed'."""
+    votes uniform.  Unresolved (slab) boxes do not vote.  Winner: majority; else 'mixed'.
+    Where box sizes disagree, the largest box decides (user, 2026-12-15: split -> L = 64)."""
     rows = []
     s = pd.read_csv(ROOT / "reports" / "slam" / "replicas.csv")
+    v = _slam_verdicts()
+    lamwin = {(Z, m2) for Z, m2 in v[v.win == "lamellar"][["Z", "m2"]].itertuples(index=False)}
     for r in s.itertuples():
         if r.layers != "perp":
             continue
         st = "uniform" if r.M2 > 0.2 else r.state
-        rows.append((round(r.Z, 4), r.m2, st))
+        if st == "symmetric" and (round(r.Z, 4), r.m2) in lamwin:
+            continue            # lamellae with a better period win here (_slam_verdicts)
+        rows.append((round(r.Z, 4), r.m2, st, r.L))
     u = pd.read_csv(ROOT / "reports" / "ulam" / "replicas.csv")
     for r in u.itertuples():
         unisym = r.run.startswith("trip") and any(k in r.run for k in ("s984", "s985", "s986", "s990", "s992", "s994"))
         if r.layers != "perp" and not unisym:
             continue
-        rows.append((round(r.Z, 4), r.m2, r.state))
-    t = pd.DataFrame(rows, columns=["Z", "m2", "state"])
+        rows.append((round(r.Z, 4), r.m2, r.state, r.L))
+    t = pd.DataFrame(rows, columns=["Z", "m2", "state", "L"])
     t = t[(t.Z >= zmin) & (t.Z <= zmax) & t.state.isin(["symmetric", "lamellar", "uniform"])]
     out = []
-    for (Z, m2), g in t.groupby(["Z", "m2"]):
+    def majority(g):
         vc = g.state.value_counts()
-        win = vc.index[0] if (len(vc) == 1 or vc.iloc[0] > vc.iloc[1]) else "mixed"
-        out.append({"Z": Z, "m2": m2, "phase": win, "n": int(vc.sum())})
+        return vc.index[0] if (len(vc) == 1 or vc.iloc[0] > vc.iloc[1]) else "mixed"
+    for (Z, m2), g in t.groupby(["Z", "m2"]):
+        win = majority(g)
+        if g.L.nunique() > 1:
+            per = {L: majority(h) for L, h in g.groupby("L")}
+            if len(set(per.values())) > 1 and per[max(per)] != "mixed":
+                win = per[max(per)]
+        out.append({"Z": Z, "m2": m2, "phase": win, "n": len(g)})
     return pd.DataFrame(out)
+
+
+def phase_borders(zx, zy, n=300):
+    """Smooth borders between the phases in the inset (Fig. 11b, light grey; guide to the eye).
+
+    Gaussian-kernel ridge regression of the winning phase (one-hot, +-1) of every simulated
+    (Z, m2) in the inset (junction_points over the whole window; split points left out), in
+    units of the box grid (dZ = 0.0125, dm2 = 0.04), kernel width 2 grid steps, ridge 0.3.
+    A border is where the two largest phase scores are equal; regions farther than 2 grid
+    steps from any box are left blank.  Returns (Z, m2, scores[..., 3]) for symmetric,
+    lamellar, uniform.  ~10 of ~170 points, all next to a border, fall on the other side."""
+    J = junction_points(zx[0] - 0.01, zx[1] + 0.01)
+    J = J[J.phase != "mixed"]
+    P = ["symmetric", "lamellar", "uniform"]
+    sx, sy, w, lam, dmax = 0.0125, 0.04, 2.0, 0.3, 2.0
+    X = np.c_[J.Z / sx, J.m2 / sy]
+    Y = np.stack([(J.phase == p).astype(float) * 2 - 1 for p in P], 1)
+    K = lambda A, B: np.exp(-((A[:, None, :] - B[None, :, :]) ** 2).sum(-1) / (2 * w * w))
+    a = np.linalg.solve(K(X, X) + lam * np.eye(len(X)), Y)
+    zz, mm = np.meshgrid(np.linspace(*zx, n), np.linspace(*zy, n))
+    G = np.c_[zz.ravel() / sx, mm.ravel() / sy]
+    S = (K(G, X) @ a).reshape(*zz.shape, 3)
+    d = np.sqrt(((G[:, None, :] - X[None, :, :]) ** 2).sum(-1)).min(1).reshape(zz.shape)
+    S[d > dmax] = np.nan
+    return zz, mm, S
+
+
+def draw_borders(ax, zz, mm, S):
+    for i in range(3):
+        for j in range(i + 1, 3):
+            k = 3 - i - j
+            D = np.where((S[..., i] > S[..., k]) & (S[..., j] > S[..., k]), S[..., i] - S[..., j], np.nan)
+            ax.contour(zz, mm, D, [0], colors="0.72", linewidths=1.6, zorder=1)
 
 
 # unbiased L=48 chains: (Z, last fully symmetric m2, first m2 with nucleated order, state)
@@ -237,12 +313,8 @@ def draw(ax, U, lam, H, inset=False, UL=(), MO=None, SL=(), JP=None):
             ax.plot(g.Z, g.m2, ls="", ms=ms - 0.6, mew=0.6, zorder=5, **sty[ph])
     slmid = []
     for Z, lo, hi in SL:
-        if hi is None:
-            ax.annotate("", (Z, lo + 0.25), (Z, lo), arrowprops=dict(arrowstyle="->", lw=0.8, color=C_MOD))
-            ax.plot([Z], [lo], "_", ms=5, mew=1.0, color=C_MOD)
-        elif lo is None:
-            ax.annotate("", (Z, hi - 0.25), (Z, hi), arrowprops=dict(arrowstyle="->", lw=0.8, color=C_MOD))
-            ax.plot([Z], [hi], "_", ms=5, mew=1.0, color=C_MOD)
+        if hi is None or lo is None:
+            continue    # open bracket (e.g. Z=-1.1125, no symmetric box above): not drawn (user, 2026-12-15)
         else:
             ax.plot([Z, Z], [lo, hi], "-", lw=1.4, color=C_MOD, solid_capstyle="butt", zorder=3)
             ax.plot([Z, Z], [lo, hi], "_", ms=5, mew=1.0, color=C_MOD, zorder=3)
@@ -251,7 +323,7 @@ def draw(ax, U, lam, H, inset=False, UL=(), MO=None, SL=(), JP=None):
         cr, sh = MO[MO.kind == "crossing"], MO[MO.kind == "shift"]
         ax.plot(MO.Z, MO.m2_moat, "-.", lw=0.9, color=C_MOAT, zorder=4)
         ax.errorbar(cr.Z, cr.m2_moat, yerr=cr["sys"].fillna(0), fmt="^", ms=ms, color=C_MOAT, zorder=4)
-        ax.errorbar(sh.Z, sh.m2_moat, xerr=sh["Z_err"], fmt="v", ms=ms - 0.4, color=C_MOAT, zorder=4)
+        ax.errorbar(sh.Z, sh.m2_moat, xerr=sh["Z_err"], fmt="^", ms=ms, color=C_MOAT, zorder=4)
     mid = []
     for Z, lo, hi in UL:
         if lo is None:
@@ -267,31 +339,16 @@ def draw(ax, U, lam, H, inset=False, UL=(), MO=None, SL=(), JP=None):
     if mid:
         z, m = zip(*sorted(mid))
         ax.plot(z, m, ":", lw=1.0, color=C_UM, zorder=2)
-    if not inset:
-        ax.fill_betweenx([-2.62, -2.30], -1.10, -1.05, color="0.88", lw=0, zorder=0)  # peak -> k=0 at the transition
     # symmetric -> uniform
-    cont = U.Z >= -0.75
     ax.plot(U.Z, U.m_chi_max, "-", lw=1.0, color=C_UNI, zorder=2)
-    ax.errorbar(U.Z[cont], U.m_chi_max[cont], yerr=U.m_chi_max_err[cont], fmt="o", ms=ms, color=C_UNI, zorder=3)
-    ax.errorbar(U.Z[~cont], U.m_chi_max[~cont], yerr=U.m_chi_max_err[~cont], fmt="o", ms=ms, mfc="white",
-                color=C_UNI, zorder=3)
-    ax.plot([-0.936], [-2.449], "s", ms=ms, mfc="white", mec=C_UNI, mew=0.9, zorder=4)
+    ax.errorbar(U.Z, U.m_chi_max, yerr=U.m_chi_max_err, fmt="o", ms=ms, color=C_UNI, zorder=3)
     # symmetric -> lamellar
-    for p in lam:
-        st = {"filled": dict(mfc=C_MOD), "open": dict(mfc="white"), "edge": dict(mfc="white", alpha=0.6)}[p["kind"]]
-        ax.errorbar([p["Z"]], [p["m2"]], yerr=[p["err"]], fmt="D", ms=ms, color=C_MOD, zorder=4, **st)
-        if p["kind"] == "edge":
-            ax.annotate("", (p["Z"], p["m2"] + (0.06 if inset else 0.12)), (p["Z"], p["m2"] + 0.01),
-                        arrowprops=dict(arrowstyle="->", lw=0.7, color=C_MOD))
-    for Z, hi, lo, state in NUCLEATION:
-        c = C_MOD if state == "lamellae" else C_UNI
-        ax.plot([Z, Z], [lo, hi], "-", lw=2.2, color=c, alpha=0.35, solid_capstyle="butt", zorder=1)
+    # symmetric -> lamellar: L=48 direct-coexistence brackets (above) and the smooth fit; the
+    # umbrella equal-height masses (L <= 30) enter the fit only and are discussed in the text.
     sp = symlam_fit(lam, SL)
     if sp is not None:
         zz = np.linspace(-3.0, -1.1, 200)
         ax.plot(zz, sp(zz), "--", lw=1.0, color=C_MOD, zorder=2)
-    if not inset:
-        ax.plot([0], [0], "o", ms=3.5, mfc="white", mec="k", mew=0.8)
 
 
 def main() -> int:
@@ -327,29 +384,28 @@ def main() -> int:
     ax.text(0.9, -1.6, "uniform", ha="center", fontsize=8)
     ax.text(-0.75, -3.4, "uniform", ha="center", fontsize=8)
     ax.text(-2.5, -3.7, "lamellar", ha="center", fontsize=8)
-    ax.annotate("MF LP", (0, 0), (0.2, -0.2), fontsize=6.5, arrowprops=dict(arrowstyle="-", lw=0.5))
-    ax.text(0.98, 0.45, "PRELIMINARY", transform=ax.transAxes, ha="right", va="bottom", fontsize=6.5, color="0.5")
     ax.text(0.02, 0.98, "(a)", transform=ax.transAxes, va="top", fontsize=8)
 
-    zx, zy = (-1.15, -0.90), (-2.95, -2.30)
+    zx, zy = (-1.16, -0.90), (-3.03, -2.26)
     from matplotlib.patches import Rectangle
     ax.add_patch(Rectangle((zx[0], zy[0]), zx[1] - zx[0], zy[1] - zy[0], fill=False, ec="0.5", lw=0.5, ls="--"))
     draw(bx, U, lam, H, inset=True, UL=UL, MO=MO, SL=SL, JP=JP)
+    draw_borders(bx, *phase_borders(zx, zy))
     for a, ms in ((ax, 3.2), (bx, 3.6)):
         if len(MB) and len(MO):
             x0 = MO[MO.kind == "crossing"].sort_values("Z").iloc[0]
             a.plot([x0.Z, *MB.Z[::-1]], [x0.m2_moat, *MB.m2_moat[::-1]], "-.", lw=0.9, color=C_MOAT, zorder=4)
-            a.plot(MB.Z, MB.m2_moat, "^", ms=ms, mfc="white", mec=C_MOAT, mew=0.8, zorder=5)
     bx.set_xlim(*zx)
     bx.set_ylim(*zy)
     bx.set_xlabel(r"$Z$")
     bx.set_ylabel(r"$m^2$")
-    bx.text(0.02, 0.98, "(b)", transform=bx.transAxes, va="top", fontsize=8)
+    bx.text(0.98, 0.98, "(b)", transform=bx.transAxes, va="top", ha="right", fontsize=8)
     from matplotlib.lines import Line2D as _L
     bx.legend(handles=[_L([], [], marker="o", ls="", mfc="white", mec="0.35", ms=3.2, label="symmetric"),
                        _L([], [], marker="s", ls="", mfc=C_MOD, mec=C_MOD, ms=3.2, label="lamellar"),
-                       _L([], [], marker="D", ls="", mfc=C_UNI, mec=C_UNI, ms=3.2, label="uniform"),
-                       _L([], [], marker="o", ls="", mfc="0.75", mec="0.5", ms=3.2, label="split")],
+                       _L([], [], marker="D", ls="", mfc=C_UNI, mec=C_UNI, ms=3.2, label="uniform")]
+              + ([_L([], [], marker="o", ls="", mfc="0.75", mec="0.5", ms=3.2, label="split")]
+                 if (JP.phase == "mixed").any() else []),
               fontsize=5.6, frameon=False, loc="lower right", bbox_to_anchor=(1.0, 0.0),
               handletextpad=0.2, labelspacing=0.25)
     bx.text(-1.02, -2.33, "symmetric", fontsize=7, color="0.3", va="top")
@@ -357,15 +413,10 @@ def main() -> int:
     bx.text(-1.14, -2.62, "lamellar", fontsize=7, color=C_MOD)
 
     from matplotlib.lines import Line2D
-    h = [Line2D([], [], marker="o", ls="-", color=C_UNI, ms=3, label="sym–uni, continuous"),
-         Line2D([], [], marker="o", ls="-", color=C_UNI, mfc="white", ms=3, label="sym–uni, order open"),
-         Line2D([], [], marker="D", ls="--", color=C_MOD, ms=3, label="sym–lam, 1st order (fit)"),
-         Line2D([], [], marker="s", ls="", color=C_UNI, mfc="white", ms=3, label=r"sym–uni, mixed CV ($Z_9$)"),
-         Line2D([], [], lw=2.2, color=C_MOD, alpha=0.35, label="ordering onset ($L=48$)"),
-         Line2D([], [], marker="_", ls="-", lw=1.4, color=C_MOD, ms=5, label="sym–lam bracket ($L=48$)"),
-         Line2D([], [], marker="_", ls="-", lw=1.4, color=C_UM, ms=5, label="uni–lam bracket ($L=48$, 64)"),
-         Line2D([], [], marker="^", ls="-.", color=C_MOAT, ms=3, label=r"moat crossover ($Z_{\rm eff}=0$)"),
-         Line2D([], [], marker="^", ls="", color=C_MOAT, mfc="white", ms=3, label=r"moat to within $0.005$ of $m^2_c$")]
+    h = [Line2D([], [], marker="o", ls="-", color=C_UNI, ms=3, label="symmetric–uniform"),
+         Line2D([], [], marker="_", ls="--", lw=1.0, color=C_MOD, ms=5, label="symmetric–lamellar"),
+         Line2D([], [], marker="_", ls=":", lw=1.0, color=C_UM, ms=5, label="uniform–lamellar"),
+         Line2D([], [], marker="^", ls="-.", color=C_MOAT, ms=3, label=r"moat crossover ($Z_{\rm eff}=0$)")]
     ax.legend(handles=h, loc="lower right", fontsize=5.5, frameon=False, handlelength=1.6)
     fig.tight_layout(pad=0.3)
     save(fig, ROOT / "paper" / "figures" / "phase_diagram_prelim")

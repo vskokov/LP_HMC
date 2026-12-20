@@ -66,7 +66,7 @@ def main() -> int:
         tag = run.relative_to(RUNS).as_posix()
         for r, row in late.iterrows():
             reps.append({"run": tag, "Z": meta["Z"], "L": meta["L"], "m2": meta["m2"], "replica": r,
-                         "layers": "parallel" if r % 2 else "perp", "P_start": early.get(r),
+                         "layers": "parallel" if r % 2 else "perp", "n": meta.get("init_n"), "P_start": early.get(r),
                          "P_end": row.P_max, "M2": row.M2, "q_max": row.q_max,
                          "samples": n, "complete": (run / "complete.json").is_file()})
     if not reps:

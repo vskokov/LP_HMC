@@ -1,0 +1,98 @@
+{
+  "run_dir": "/home/vskokov/Binder/LP_HMC/runs/umbrella_binder_termination/Zm0p92/L12",
+  "L": 12,
+  "Z": -0.92,
+  "masses": [
+    -2.39669
+  ],
+  "files": [
+    "/home/vskokov/Binder/LP_HMC/runs/_analysis_cache/umbrella_binder_termination/Zm0p92/L12/statistics/L12_Z-0.92_m2-2.39669_r0_disordered.npz",
+    "/home/vskokov/Binder/LP_HMC/runs/_analysis_cache/umbrella_binder_termination/Zm0p92/L12/statistics/L12_Z-0.92_m2-2.39669_r1_ordered.npz"
+  ],
+  "groups": {
+    "all": {
+      "n_grid_good": 241,
+      "U4_min": -2.4372269381941996,
+      "m_U4_min": -2.37669,
+      "chi_max": 152.13643416547387,
+      "m_chi_max": -2.41669,
+      "cq_max": 2.347211115835274,
+      "m_cq_max": -2.41669,
+      "kind_at_chi_max": "ordered",
+      "n_three_peak": 215,
+      "ess_at_chi_max": 119178.04760561675,
+      "U4_min_at_edge": true,
+      "chi_max_at_edge": true,
+      "equal_height": {
+        "m_eq": -2.4081335982737553,
+        "barrier": 5.91869593182029,
+        "M0": 0.6657393259258422,
+        "Mmin": 0.47820712143968946,
+        "latent_q": 0.06618855092890628
+      },
+      "thin": 1,
+      "n_files": 2
+    },
+    "disordered": {
+      "n_grid_good": 241,
+      "U4_min": -2.479576393961524,
+      "m_U4_min": -2.37669,
+      "chi_max": 151.42812402147385,
+      "m_chi_max": -2.41669,
+      "cq_max": 2.3321799328566217,
+      "m_cq_max": -2.41669,
+      "kind_at_chi_max": "three-peak",
+      "n_three_peak": 241,
+      "ess_at_chi_max": 58930.51860840417,
+      "U4_min_at_edge": true,
+      "chi_max_at_edge": true,
+      "equal_height": {
+        "m_eq": -2.408833696522598,
+        "barrier": 5.923036842319613,
+        "M0": 0.665056575719287,
+        "Mmin": 0.4714720325521705,
+        "latent_q": 0.06624185003152235
+      },
+      "thin": 1,
+      "n_files": 1
+    },
+    "ordered": {
+      "n_grid_good": 241,
+      "U4_min": -2.388368379073456,
+      "m_U4_min": -2.37669,
+      "chi_max": 152.81463988223692,
+      "m_chi_max": -2.41669,
+      "cq_max": 2.363588102668837,
+      "m_cq_max": -2.41669,
+      "kind_at_chi_max": "ordered",
+      "n_three_peak": 0,
+      "ess_at_chi_max": 60319.29587164298,
+      "U4_min_at_edge": true,
+      "chi_max_at_edge": true,
+      "thin": 1,
+      "n_files": 1
+    }
+  },
+  "bootstrap": {
+    "draws": 40,
+    "block": 50
+  },
+  "errors": {
+    "U4_min": 0.31025953837319015,
+    "m_U4_min": 0.0,
+    "chi_max": 4.910583880524738,
+    "m_chi_max": 0.0,
+    "cq_max": 0.07139774991186802,
+    "m_cq_max": 0.0,
+    "equal_height_fraction": 0.525,
+    "eq_m_eq": 0.002178587946163457,
+    "eq_barrier": 0.08601101066878485,
+    "eq_latent_q": 0.00023599166369240023
+  },
+  "source_difference": {
+    "m_chi_max": 0.0,
+    "U4_min": 0.09120801488806807,
+    "chi_max": 1.386515860763069
+  },
+  "elapsed_s": 1337.8444068431854
+}

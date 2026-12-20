@@ -1,0 +1,43 @@
+{
+  "dir": "/home/vskokov/Binder/LP_HMC/runs/cv_umbrella/bline11c/Zm1p1/L30",
+  "L": 30,
+  "Z": -1.100000023841858,
+  "masses": [
+    -2.43,
+    -2.4,
+    -2.35,
+    -2.33
+  ],
+  "cv": "band(0.36,0.62)",
+  "runs": [
+    "/home/vskokov/Binder/LP_HMC/runs/cv_umbrella/bline11c/Zm1p1/L30/m2m2p33_s11140/statistics.csv",
+    "/home/vskokov/Binder/LP_HMC/runs/cv_umbrella/bline11c/Zm1p1/L30/m2m2p35_s11150/statistics.csv",
+    "/home/vskokov/Binder/LP_HMC/runs/cv_umbrella/bline11c/Zm1p1/L30/m2m2p43_s11060/statistics.csv",
+    "/home/vskokov/Binder/LP_HMC/runs/cv_umbrella/bline11c/Zm1p1/L30/m2m2p4_s11050/statistics.csv"
+  ],
+  "summary": {
+    "n_good": 78,
+    "chi_s_max": 105.74901152575934,
+    "m_chi_s_max": -2.33625,
+    "chi_at_edge": false,
+    "n_twopeak": 44,
+    "coexistence": {
+      "m_eq": -2.3334221002621263,
+      "barrier": 2.9852434523660967,
+      "s_lo": 0.15591107706625176,
+      "s_hi": 0.2830618583630008,
+      "s_min": 0.22223745622402144,
+      "latent_q": 0.009436210412643184,
+      "deff_ordered": 1.2244664804070795
+    }
+  },
+  "errors": {
+    "chi_s_max": 1.7093733789096033,
+    "m_chi_s_max": 0.0016693021363753014,
+    "coexistence_fraction": 1.0,
+    "m_eq": 0.0016369392713887997,
+    "barrier": 0.10045810782491195,
+    "latent_q": 0.00027120258810832296
+  },
+  "elapsed_s": 2087.1591353416443
+}

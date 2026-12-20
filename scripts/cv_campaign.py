@@ -62,7 +62,7 @@ BASE = Path(os.environ.get("LP_HMC_RUNS", ROOT / "runs")) / "cv_umbrella"
 SCRIPT = ROOT / "scripts" / "cv_umbrella.jl"
 SK_SCRIPT = ROOT / "scripts" / "sk_symmetric.jl"
 SCRIPT_OF = {"zeff": SK_SCRIPT, "zeff2": SK_SCRIPT, "ulam": SK_SCRIPT, "ulam2": SK_SCRIPT, "zeff3": SK_SCRIPT, "zeff4": SK_SCRIPT,
-             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "junc3": SK_SCRIPT, "junc4": SK_SCRIPT, "junc5": SK_SCRIPT, "junc6": SK_SCRIPT, "trip": SK_SCRIPT, "snap": SK_SCRIPT, "trip2": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT, "qlro": SK_SCRIPT, "qlro0": SK_SCRIPT, "qlro10": SK_SCRIPT, "trip3": SK_SCRIPT,
+             "zeff5": SK_SCRIPT, "zeff6": SK_SCRIPT, "ulam3": SK_SCRIPT, "zeff8": SK_SCRIPT, "ulam4": SK_SCRIPT, "zeff9": SK_SCRIPT, "ulam5": SK_SCRIPT, "ulam6": SK_SCRIPT, "zeff10": SK_SCRIPT, "zeff11": SK_SCRIPT, "junc": SK_SCRIPT, "junc2": SK_SCRIPT, "junc3": SK_SCRIPT, "junc4": SK_SCRIPT, "junc5": SK_SCRIPT, "junc6": SK_SCRIPT, "trip": SK_SCRIPT, "snap": SK_SCRIPT, "trip2": SK_SCRIPT, "ulam7": SK_SCRIPT, "slam": SK_SCRIPT, "slam2": SK_SCRIPT, "slam3": SK_SCRIPT, "qlro": SK_SCRIPT, "qlro0": SK_SCRIPT, "qlro10": SK_SCRIPT, "trip3": SK_SCRIPT, "trip4": SK_SCRIPT, "trip5": SK_SCRIPT, "trip6": SK_SCRIPT, "trip7": SK_SCRIPT, "trip8": SK_SCRIPT, "trip9": SK_SCRIPT, "trip10": SK_SCRIPT, "trip11": SK_SCRIPT, "trip12": SK_SCRIPT, "trip13": SK_SCRIPT, "trip14": SK_SCRIPT, "trip15": SK_SCRIPT,
              "zeffL": SK_SCRIPT, "ulamL": SK_SCRIPT}          # stages not driven by cv_umbrella.jl
 Z_P8 = -8 * math.sin(math.pi / 8) ** 2           # -1.171573
 Q_P8 = 4 * math.sin(math.pi / 8) ** 2            # 0.585786
@@ -758,6 +758,132 @@ def stage_rows(stage: str) -> list[dict]:
                 rows.append(sk_row(stage, Z, 48, m2, seed, samples=4000, skip=25, therm=2000,
                                    init=("slab", n), fa=FA))
         return rows
+    if stage == "trip15":
+        # NCSHARE gpu (user, 2026-12-15): the split point of Fig. 11b, (Z, m2) = (-1.0625, -2.74), at L=64
+        # (split points default to L=64).  Same three starts as trip3 there: symslab, unisym, slab;
+        # n=7 (period 9.14), 8000 samples as trip12/13.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        return [sk_row(stage, -1.0625, 64, -2.74, 14500 + k + 1, samples=8000, skip=25, therm=2000,
+                       init=(init, 7), fa=FA) for k, init in enumerate(("symslab", "unisym", "slab"))]
+    if stage == "trip14":
+        # NCSHARE gpu (user, 2026-12-15): close the open sym-lam bracket at Z=-1.1125 (lamellar at -2.36,
+        # no symmetric box above).  symslab n=5, L=48, protocol as trip9.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        return [sk_row(stage, -1.1125, 48, m2, 14400 + k + 1, samples=4000, skip=25, therm=2000,
+                       init=("symslab", 5), fa=FA) for k, m2 in enumerate((-2.32, -2.34))]
+    if stage in ("trip12", "trip13"):
+        # User, 2026-12-14: second box size for the period-checked sym-lam line near the junction.
+        # L=64, n=7 (period 9.14, closest to the n=5 L=48 period 9.6), symslab, FA-HMC, 8000 samples
+        # as junc5.  trip12 LOCAL (Z=-1.1, -1.0875), trip13 (Z=-1.125, -1.15) LOCAL after the NCShare group QOS cap (216000 billing-min) was hit 2026-12-14; masses = the
+        # L=48 brackets.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        if stage == "trip12":
+            pts, seed = ((-1.1, -2.38), (-1.1, -2.34), (-1.0875, -2.40), (-1.0875, -2.36)), 14200
+        else:
+            pts, seed = ((-1.125, -2.34), (-1.125, -2.30), (-1.15, -2.34), (-1.15, -2.30)), 14300
+        return [sk_row(stage, Z, 64, m2, seed + k + 1, samples=8000, skip=25, therm=2000,
+                       init=("symslab", 7), fa=FA) for k, (Z, m2) in enumerate(pts)]
+    if stage in ("trip10", "trip11"):
+        # 2026-12-14, after trip7/trip9: n=5 (period 9.6) lamellae beat the symmetric phase where the
+        # n=6 (period 8) boxes lost (Z=-1.0875..-1.125), so near the junction the n=6 boxes were
+        # period-frustrated.  trip10 (LOCAL): n=5 upper bounds still missing, plus n=4 (period 12)
+        # checks at the same points (does a longer period move the line further?).
+        # trip11 (NCSHARE): n=5 repeats of the trip8 uniform|lamellar boxes on the uniform side
+        # (do the lamellae with the better period win there?).  L=48, FA-HMC, protocol as trip4.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        spec = []
+        if stage == "trip10":
+            for Z, ms in ((-1.0875, (-2.36, -2.32)), (-1.1, (-2.34, -2.30)), (-1.125, (-2.30,))):
+                spec += [(Z, m2, "symslab", 5) for m2 in ms]
+            for Z, ms in ((-1.0875, (-2.40, -2.36)), (-1.1, (-2.38, -2.34)), (-1.0625, (-2.42, -2.38))):
+                spec += [(Z, m2, "symslab", 4) for m2 in ms]
+            seed = 14000
+        else:
+            for Z, ms in ((-1.1075, (-2.87, -2.90)), (-1.1225, (-2.925, -2.955)), (-1.1375, (-2.97, -3.00)), (-1.16, (-3.02, -3.05))):
+                spec += [(Z, m2, "slab", 5) for m2 in ms]
+            seed = 14100
+        rows = []
+        for Z, m2, init, n in spec:
+            seed += 1
+            rows.append(sk_row(stage, Z, 48, m2, seed, samples=4000, skip=25, therm=2000, init=(init, n), fa=FA))
+        return rows
+    if stage in ("trip8", "trip9"):
+        # User, 2026-12-14: more Fig. 11b boxes along three lines.  L=48, FA-HMC, protocol as trip4.
+        # trip8 (NCSHARE): (i) symmetric-uniform line for Z > -0.95, unisym starts at the line
+        #   m2_line = -2.488 + 2.02 (Z + 0.95) (U4 crossings) +-0.04, +-0.08;
+        #   (ii) uniform-lamellar line below the junction, slab starts, n=6 as trip5 (consistent
+        #   with the existing brackets), at the trip5 line (-2.85 .. -3.00) +-0.02, +-0.05.
+        # trip9 (LOCAL): symmetric-lamellar line for Z < -1.1, symslab starts with n=5 as trip7.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        rows, spec = [], []
+        if stage == "trip8":
+            for Z in (-0.9375, -0.925, -0.9125, -0.9):
+                ml = -2.488 + 2.02 * (Z + 0.95)
+                spec += [(Z, round(ml + d, 3), "unisym", 5) for d in (0.08, 0.04, -0.04, -0.08)]
+            for Z, ml in ((-1.1075, -2.85), (-1.1225, -2.905), (-1.1375, -2.95), (-1.16, -3.00)):
+                spec += [(Z, round(ml + d, 3), "slab", 6) for d in (0.05, 0.02, -0.02, -0.05)]
+            seed = 13800
+        else:
+            for Z, ms in ((-1.1125, (-2.36, -2.40, -2.44)), (-1.1375, (-2.32, -2.36, -2.40)), (-1.16, (-2.30, -2.34))):
+                spec += [(Z, m2, "symslab", 5) for m2 in ms]
+            seed = 13900
+        for Z, m2, init, n in spec:
+            seed += 1
+            rows.append(sk_row(stage, Z, 48, m2, seed, samples=4000, skip=25, therm=2000, init=(init, n), fa=FA))
+        return rows
+    if stage == "trip7":
+        # LOCAL (2026-12-14): commensurability check of the upper sym-lam line.  trip4/trip6 (and slam2/3)
+        # at Z <= -1.0875 start with n=6 layers in L=48 (period 8), while the junc boxes at Z=-1.075 used
+        # n=5 (period 9.6); the preferred period here is ~11-12 (qlro fits), so n=6 squeezes the layers and
+        # can push the apparent line down (Z=-1.0875 symmetric to -2.48 next to lamellar -2.40 at -1.075).
+        # Same points with n=5.  symslab, L=48, as trip4.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        grid = {-1.0875: (-2.40, -2.44, -2.48), -1.1: (-2.38, -2.42), -1.125: (-2.34, -2.38), -1.15: (-2.30, -2.34)}
+        rows, seed = [], 13700
+        for Z, ms in grid.items():
+            for m2 in ms:
+                seed += 1
+                rows.append(sk_row(stage, Z, 48, m2, seed, samples=4000, skip=25, therm=2000,
+                                   init=("symslab", 5), fa=FA))
+        return rows
+    if stage == "trip6":
+        # LOCAL (2026-12-14, follow-up of trip4 in the user's Fig. 11b request): close the remaining
+        # gaps on the symmetric-lamellar line.  Z=-1.0875 was symmetric up to -2.44 while its
+        # neighbours are lamellar at -2.45: repeat -2.44 (new seed) and add -2.48/-2.52; Z=-1.15
+        # split at -2.36: add -2.32; Z=-1.125: -2.38 between sym -2.36 and lam -2.40; Z=-1.0625:
+        # -2.54 between lam -2.50 and slab -2.58.  symslab starts, L=48, as trip4.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        grid = {-1.0875: (-2.44, -2.48, -2.52), -1.15: (-2.32,), -1.125: (-2.38,), -1.0625: (-2.54,)}
+        rows, seed = [], 13600
+        for Z, ms in grid.items():
+            n = 6 if Z <= -1.07 else 5
+            for m2 in ms:
+                seed += 1
+                rows.append(sk_row(stage, Z, 48, m2, seed, samples=4000, skip=25, therm=2000,
+                                   init=("symslab", n), fa=FA))
+        return rows
+    if stage in ("trip4", "trip5"):
+        # User, 2026-12-13: more boxes along the two first-order lines inside the Fig. 11b inset.
+        # trip4 (LOCAL): symmetric-lamellar line, symslab starts -- the upper boundary from Z=-1.0625
+        # to -1.15 near m2=-2.4, and the right (pocket) boundary at Z=-1.0375/-1.0625.
+        # trip5 (NCSHARE): uniform-lamellar line below the junction, slab (uniform/lamellar) starts,
+        # Z=-1.115..-1.15.  L=48, FA-HMC, protocol as trip3.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        if stage == "trip4":
+            grid, init, seed = {-1.0375: (-2.46, -2.52, -2.58, -2.64, -2.70), -1.0625: (-2.38, -2.42, -2.46, -2.50, -2.58),
+                                -1.0875: (-2.36, -2.40, -2.44), -1.1: (-2.38, -2.42), -1.125: (-2.36, -2.40, -2.44),
+                                -1.15: (-2.36, -2.40, -2.44)}, "symslab", 13000
+        else:
+            grid, init, seed = {-1.115: (-2.83, -2.87, -2.91), -1.13: (-2.86, -2.90, -2.94),
+                                -1.15: (-2.92, -2.96, -3.00)}, "slab", 13500
+        rows = []
+        for Z, ms in grid.items():
+            n = 6 if Z <= -1.07 else 5
+            for m2 in ms:
+                seed += 1
+                rows.append(sk_row(stage, Z, 48, m2, seed, samples=4000, skip=25, therm=2000,
+                                   init=(init, n), fa=FA))
+        return rows
     if stage == "trip3":
         # LOCAL (user, 2026-12-12): denser grid where the symmetric, lamellar and uniform phases
         # meet (Fig. 11b): between Z = -1.09 (lam -2.82 / uni -2.86) and -1.08 (sym -2.76 / uni
@@ -1075,14 +1201,32 @@ def stage_rows(stage: str) -> list[dict]:
             r.update({"CVU_BAND_LO": 0.36, "CVU_BAND_HI": 0.62})
             rows.append(r)
         return rows
+    if stage == "bline11b":
+        # NCSHARE (2026-12-13, follow-up of the user-approved bline11): the bline11 masses were below
+        # the transition -- chi_s peaks at m2 = -2.299 (L20) and -2.344 (L30), at the edge of the
+        # reweighting reach, with no equal-height point.  Rows at those masses, same protocol as
+        # bline11, transport gate 0.1 as approved for the bline11 L30 rows.  Combined with bline11
+        # per L in the analysis.
+        FA = (1.0, -1.0, 0.5, 0.12, 13)
+        pts = ((20, -2.30), (30, -2.33), (30, -2.35))
+        caps = {20: 600000, 30: 1100000}
+        rows = []
+        for i, (L, m2) in enumerate(pts):
+            r = umbrella_row(stage, -1.1, 0.382, L, m2, 11100 + 10 * i + L, smax=0.5, min_rt=0.1,
+                             max_therm=caps[L], kind="band", fa=FA)
+            r.update({"CVU_BAND_LO": 0.36, "CVU_BAND_HI": 0.62})
+            rows.append(r)
+        return rows
     if stage == "bline11":
+        # 2026-12-13 (user): both L30 rows hit the 1.1M cap at 16% / 10% round-trip walkers; their gate
+        # was lowered by hand in job.sh to CVU_MIN_RT=0.1 (m2=-2.40) and 0.09 (m2=-2.43) and they collected.
         # NCSHARE (user, 2026-12-12): symmetric->lamellar barrier vs L at Z = -1.1, right at the
         # junction, to contrast with the flat symmetric->uniform barriers of Fig. 6.  Protocol and
         # band exactly as bline3 (Z8): band CV k2 in [0.36, 0.62], start shell 0.382, boxes that
         # hold period-10 lamellae (L20 n=2, L30 n=3), FA-HMC, transport gate min_rt 0.3.  Masses:
         # the L=48 coexistence bracket moves from (-2.38, -2.30) at Z8 to (-2.45, -2.40) at -1.1,
         # and m_eq(Z8) = -2.301 (L20), -2.291 (L28), so m_eq(-1.1) ~ -2.42 +- 0.03.  L40 follows
-        # (Hazel) once L20/L30 fix m_eq.
+        # (Hazel) once L20/L30 fix m_eq.  Decided 2026-12-14 (user): no L40 row.
         FA = (1.0, -1.0, 0.5, 0.12, 13)
         pts = ((20, -2.39), (20, -2.44), (30, -2.40), (30, -2.43))
         caps = {20: 600000, 30: 1100000}
@@ -1150,7 +1294,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC", "ulineS", "uline36", "uline07", "uline07L", "qlro10", "ulineR", "trip3", "uline64", "bline11")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC", "ulineS", "uline36", "uline07", "uline07L", "qlro10", "ulineR", "trip3", "uline64", "bline11", "trip4", "trip5", "bline11b", "trip6", "trip7", "trip8", "trip9", "trip10", "trip11", "trip12", "trip13", "trip14", "trip15")
 
 
 def manifest(stage: str) -> Path:
