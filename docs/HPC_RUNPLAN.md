@@ -1,6 +1,6 @@
 # Hazel run plan — which stages to run
 
-**Revision:** 32 (2026-12-15). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
+**Revision:** 33 (2026-12-20). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
 
 **GPU budget:** unlimited. Throughput is limited only by the queue, so keep every ACTIVE stage fully submitted. Escalation for failures, wrong-looking data, or a run hitting its caps still applies.
 
@@ -105,6 +105,20 @@ Report in `$LP_HMC_RUNS/OPS_JOURNAL.md`, and to the user when asked, in these ca
 - (done) for `p9_pilot` and `p9_mixed`, also run `python3 scripts/analyze_cv_umbrella.py --dir $LP_HMC_RUNS/cv_umbrella/p9_pilot/Zm0p9358/L18 --bootstrap 20 --span 0.3` and report the `summary` block. Do not interpret it beyond reporting.
 
 ## Revision log
+
+- **r33 (2026-12-20):** requested by the user. **One-off cross-GPU benchmark (`bench_gpu`)**, one short job per GPU type, to compare H200 with the other cards on our code. It is not a campaign stage: no `prepare`, no chains, no resubmission, and it does not change any running stage. `bline3` keeps its priority; the benchmark jobs are 1 h `short_gpu` jobs, about 20 min of GPU time each.
+  1. `git pull`. New files: `scripts/bench_gpu_types.jl`, `scripts/bench_gpu_types.sh`, `scripts/bench_gpu_types_hazel.sh`.
+  2. Unpack the Dynamics code snapshot from research storage and instantiate it once on the login node (package versions are the same as LP_HMC's, so this is mostly precompilation):
+     ```
+     mkdir -p $LP_HMC_RUNS/bench_gpu/Dynamics && cd $LP_HMC_RUNS/bench_gpu/Dynamics
+     tar xzf /rsstu/users/v/vskokov/gluon/2026/lp_hmc_sync/dynamics_bench/Dynamics_eaa1ff5.tgz
+     module load julia/1.12.6; JULIA_DEPOT_PATH=/usr/local/usrapps/$(id -gn)/$USER/julia_depot julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
+     ```
+     If instantiate fails, skip the Dynamics part (submit anyway; `bench_gpu_types.sh` skips it when `$LP_HMC_RUNS/bench_gpu/Dynamics` has no usable project) and journal the error.
+  3. Check the GPU types: `sinfo -p gpu_partners -o "%G" | tr ',' '\n' | sort -u`. Submit one job per type, including `a100` if it is listed:
+     `bash scripts/bench_gpu_types_hazel.sh l40s h100 h200 rtx_6000_pro [a100]`
+     If more than one H100 variant exists (PCIe and NVL), submit a second `h100` job and note in the journal which card each job got (the log's first line). Jobs waiting on group limits may simply wait; do not move them to scavenger.
+  4. When all have finished: copy `$LP_HMC_RUNS/bench_gpu/` (CSV files and `slurm/` logs, no checkpoints exist) to `/rsstu/users/v/vskokov/gluon/2026/lp_hmc_sync/bench_gpu/`, and journal the job ids, GPU per job, and the per-workload `Gsite-lf/s` lines from each log.
 
 - **r28 (2026-12-13):** requested by the user. **Cancel `uline64`** (row 5q): `scancel` both chains (Zm0p6/L64 s6400, s7400), remove it from auto_resubmit.sh, heartbeat.sh and priority.sh, do not resubmit. Keep all checkpoints and data; do not delete anything. Reason: about 3.5k sweeps per 2-h job, so the 350k warm-up would take weeks. Give the freed GPUs to `bline3` L40. New stages `trip4` (LOCAL) and `trip5` (NCSHARE) exist in `cv_campaign.py`: never prepare or submit them on Hazel.
 
