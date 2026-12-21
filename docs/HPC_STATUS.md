@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-21 12:06 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-21 13:05 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -123,7 +123,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
 | Zm1p1716/L40/m2m2p285_s2360 | complete | collect | 1809000 | 4000 | 0.801 / 0.689 | 0.396 | 0 | 0.08372 | 129 |
 | Zm1p1716/L40/m2m2p3_s2370 | complete | collect | 1809000 | 4000 | 0.802 / 0.707 | 0.390 | 0 | 0.08372 | 126 |
-| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 2484000 | 0 | 0.800 / 0.782 | 0.404 | 15 | 0.08372 | 184 |
+| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 2488000 | 0 | 0.800 / 0.784 | 0.404 | 15 | 0.08372 | 185 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -603,9 +603,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-## 2026-12-17 15:09 UTC
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/bline3/Zm1p1716/L40/m2m2p285_s2360
-
 ## 2026-12-17 23:15 UTC
 - exit3 rule bline3/Zm1p1716/L40/m2m2p315_s2380: rt 6->7 rising at 1800000; CVU_MAX_THERM 1800000 -> 2700000 (raise 1/2); resubmitted (bline3: submit   cvu_bline3_Zm1p1716_L40_m2m2p315_s2380  gpu=l40s)
 
@@ -662,4 +659,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## 2026-12-20 22:54 UTC
 - Correction: auto_resubmit.sh does handle 'exit=75 + Batch job submission failed'; in both cases (13:11, 17:50) I resubmitted by hand within its 10-min cycle, so the keeper never got the chance. No gap in the keeper; nothing to fix.
+
+## 2026-12-21 12:22 UTC
+- bline3 L40 -2.315: job 2993536 (requeued after preemption at ~05:30) finished exit=75 at 07:21 and submitted 2995299 (h100), but 2993536 reappeared PENDING (BeginTime) as a stale requeue. Cancelled 2993536 by hand (dedupe rule: keep newest pending).
 
