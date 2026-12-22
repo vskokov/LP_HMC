@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-22 13:12 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-22 14:02 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -33,7 +33,7 @@ Generated 2026-12-22 13:12 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `p9_L27` | 0/2 | 0 | 2 |
 | `p9_mixed` | 4/4 | 0 | 0 |
 | `p9_pilot` | 2/4 | 0 | 2 |
-| `qlroS` | 0/5 | 5 | 0 |
+| `qlroS` | 5/5 | 0 | 0 |
 | `s2_zm1172_prod` | 4/6 | 0 | 2 |
 | `s2_zm2_ext` | 4/4 | 0 | 0 |
 | `ulamL` | 12/12 | 0 | 0 |
@@ -49,7 +49,7 @@ Generated 2026-12-22 13:12 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, l40s 1
+Running GPUs: N/A 1
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -124,7 +124,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
 | Zm1p1716/L40/m2m2p285_s2360 | complete | collect | 1809000 | 4000 | 0.801 / 0.689 | 0.396 | 0 | 0.08372 | 129 |
 | Zm1p1716/L40/m2m2p3_s2370 | complete | collect | 1809000 | 4000 | 0.802 / 0.707 | 0.390 | 0 | 0.08372 | 126 |
-| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 2694000 | 0 | 0.800 / 0.786 | 0.404 | 18 | 0.08372 | 197 |
+| Zm1p1716/L40/m2m2p315_s2380 | PD l40s | therm | 2700000 | 0 | 0.800 / 0.783 | 0.404 | 18 | 0.08372 | 197 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -172,15 +172,15 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm0p9358/L18/m2m2p5_s902 | IDLE | therm | 450000 | 0 | 0.800 / 0.789 | 0.358 | 0 | 0.02767 | 0 |
 | Zm0p9358/L18/m2m2p65_s903 | IDLE | therm | 300000 | 0 | 0.739 / 0.624 | 0.395 | 0 | | 0 |
 
-### `qlroS` (0/5 complete)
+### `qlroS` (5/5 complete)
 
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
-| Zm1p1/L20/m2m2p48_s9901 | PD l40s | not started | | | | | | | 0 |
-| Zm1p1/L30/m2m2p48_s9902 | PD l40s | not started | | | | | | | 0 |
-| Zm1p1/L40/m2m2p48_s9903 | PD l40s | not started | | | | | | | 0 |
-| Zm1p1/L22/m2m2p48_s9904 | PD l40s | not started | | | | | | | 0 |
-| Zm1p1/L33/m2m2p48_s9905 | PD l40s | not started | | | | | | | 0 |
+| Zm1p1/L20/m2m2p48_s9901 | complete | collect | 120000 | 4000 | 0.793 / 0.753 | nan |  | 0.1437 | 0 |
+| Zm1p1/L30/m2m2p48_s9902 | complete | collect | 120000 | 4000 | 0.812 / 0.783 | nan |  | 0.09924 | 0 |
+| Zm1p1/L40/m2m2p48_s9903 | complete | collect | 120000 | 4000 | 0.790 / 0.756 | nan |  | 0.08628 | 0 |
+| Zm1p1/L22/m2m2p48_s9904 | complete | collect | 120000 | 4000 | 0.824 / 0.787 | nan |  | 0.12 | 0 |
+| Zm1p1/L33/m2m2p48_s9905 | complete | collect | 120000 | 4000 | 0.784 / 0.758 | nan |  | 0.09825 | 0 |
 
 ### `s2_zm1172_prod` (4/6 complete)
 
@@ -614,34 +614,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-- bline3 L40 -2.315 job 2952823 spent its first hour recompiling the Julia package cache (depot .ji files rewritten 01:00+); checkpoint intact.
-
-## 2026-12-20 07:14 UTC
-- r33 applied: merged origin/phase-diagram-paper (4ba3ae4d) into hazel-ops, pushed. Dynamics_eaa1ff5 unpacked to bench_gpu/Dynamics; Pkg.instantiate on login (no precompile, all packages present); precompile as CPU job 2953840. bench_gpu jobs (short_gpu, afterany:2953840): l40s 2953841, h100 2953842, h200 2953843, rtx_6000_pro 2953844 (gpu42 excluded, ECC), a30 2953845, a10 2953846. GPU types listed by sinfo: a10 a30 h100 h200 l40s rtx_6000_pro (no a100); one H100 model (gpu32/33).
-
-## 2026-12-20 07:15 UTC
-- gpu_fill.sh now only retypes cvu_ jobs (bench_gpu jobs keep their GPU type; backup gpu_fill.sh.bak_bench). User 2026-12-20: benchmark runs are the priority; production Dynamics jobs will not run on Hazel (not yet).
-
-## 2026-12-20 08:00 UTC
-- r33 bench_gpu complete; results copied to lp_hmc_sync/bench_gpu/ (CSV + slurm logs). Jobs (all COMPLETED, short_gpu): l40s 2953841 gpu21 NVIDIA L40S 15:20; h100 2953842 gpu32 NVIDIA H100 PCIe 15:25 (only H100 variant on gpu_partners); h200 2953843 gpu36 NVIDIA H200 NVL 14:00; rtx_6000_pro 2953844 gpu40 NVIDIA RTX PRO 6000 Blackwell Server Edition 13:55; a30 2953845 gpu06 NVIDIA A30 15:07; a10 2953846 gpu10 NVIDIA A10 15:29. No a100 on gpu_partners (A100 nodes gpu13/gpu26 are in partition gpu only).
-- Dynamics bench_engines ran out of GPU memory at the largest L/B on L40S (126 rows), A30 and A10 (125 rows); H100/H200/RTX complete (129 rows).
-- LP_HMC Gsite-lf/s lines:
-  - NVIDIA H200 NVL L=32 NW=344 nlf=57 fa=none 71.81 ms/sweep 13.926 sweeps/s 8.95 Gsite-lf/s
-  - NVIDIA H200 NVL L=40 NW=484 nlf=20 fa=1,-1,0.5 140.53 ms/sweep 7.116 sweeps/s 4.41 Gsite-lf/s
-  - NVIDIA H200 NVL L=48 NW=632 nlf=78 fa=none 632.94 ms/sweep 1.580 sweeps/s 8.61 Gsite-lf/s
-  - NVIDIA H200 NVL L=48 NW=632 nlf=22 fa=1,-1,0.5 343.51 ms/sweep 2.911 sweeps/s 4.48 Gsite-lf/s
-  - NVIDIA RTX PRO 6000 Blackwell Server Edition L=32 NW=344 nlf=57 fa=none 43.02 ms/sweep 23.247 sweeps/s 14.94 Gsite-lf/s
-  - NVIDIA RTX PRO 6000 Blackwell Server Edition L=40 NW=484 nlf=20 fa=1,-1,0.5 127.76 ms/sweep 7.827 sweeps/s 4.85 Gsite-lf/s
-  - NVIDIA RTX PRO 6000 Blackwell Server Edition L=48 NW=632 nlf=78 fa=none 324.25 ms/sweep 3.084 sweeps/s 16.81 Gsite-lf/s
-  - NVIDIA RTX PRO 6000 Blackwell Server Edition L=48 NW=632 nlf=22 fa=1,-1,0.5 287.78 ms/sweep 3.475 sweeps/s 5.34 Gsite-lf/s
-  - NVIDIA A30 L=32 NW=344 nlf=57 fa=none 197.67 ms/sweep 5.059 sweeps/s 3.25 Gsite-lf/s
-  - NVIDIA A30 L=40 NW=484 nlf=20 fa=1,-1,0.5 429.86 ms/sweep 2.326 sweeps/s 1.44 Gsite-lf/s
-  - NVIDIA A30 L=48 NW=632 nlf=78 fa=none 1773.14 ms/sweep 0.564 sweeps/s 3.07 Gsite-lf/s
-  - NVIDIA A30 L=48 NW=632 nlf=22 fa=1,-1,0.5 1068.62 ms/sweep 0.936 sweeps/s 1.44 Gsite-lf/s
-  - NVIDIA L40S L=32 NW=344 nlf=57 fa=none 66.86 ms/sweep 14.957 sweeps/s 9.61 Gsite-lf/s
-  - NVIDIA L40S L=40 NW=484 nlf=20 fa=1,-1,0.5 247.71 ms/sweep 4.037 sweeps/s 2.50 Gsite-lf/s
-  - NVIDIA L40S L=48 NW=632 nlf=78 fa=none 549.07 ms/sweep 1.821 sweeps/s 9.93 Gsite-lf/s
-  - NVIDIA L40S L=48 NW=632 nlf=22 fa=1,-1,0.5 600.84 ms/sweep 1.664 sweeps/s 2.56 Gsite-lf/s
   - NVIDIA H100 PCIe L=32 NW=344 nlf=57 fa=none 93.87 ms/sweep 10.653 sweeps/s 6.84 Gsite-lf/s
   - NVIDIA H100 PCIe L=40 NW=484 nlf=20 fa=1,-1,0.5 194.17 ms/sweep 5.150 sweeps/s 3.19 Gsite-lf/s
   - NVIDIA H100 PCIe L=48 NW=632 nlf=78 fa=none 760.78 ms/sweep 1.314 sweeps/s 7.17 Gsite-lf/s
@@ -673,4 +645,32 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 - r34 applied (merged origin/phase-diagram-paper 2c4a60f6 into hazel-ops, pushed ab3758b9). prepare --stage qlroS (once; 5 rows Z -1.1, m2 -2.48, L20/30/40 period 10, L22/33 period 11; sk_symmetric FA-HMC lamellar starts, 8 reps, therm 20000, 4000 samples, SK_GCORR=1, SK_SPEC=4), manifest.orig.csv copied. Submitted with hazel_scavenger.json: jobs 3019863-3019867 (l40s). qlroS added to auto_resubmit.sh, heartbeat.sh, priority.sh (Nice 150, after bline3 at 100); backups *.bak_r34.
 - Repo purge check: 1 file deleted (reports/cv_umbrella/validate/Zm2/L12/curves.csv), restored with git checkout.
 - bline3 L40 -2.315 at 2.688M sweeps (cap 2.7M after raise 1/2), rt_walkers 18/440, min_swap 0.404.
+
+## 2026-12-22 13:14 UTC
+- User: prioritize qlroS. priority.sh: cvu_qlroS_* Nice 0 (was 150), now ahead of bline3 (100); applied to the 5 pending qlroS jobs at once. Note: run plan r34 said bline3 keeps its priority; overridden by the user's direct instruction.
+
+## 2026-12-22 13:38 UTC
+- NEW COMPLETE qlroS/Zm1p1/L20/m2m2p48_s9901: job 3019863 (gpu46 L40S), wall 00:08:12, 0 continuations; 120000 sweeps, 4000 samples x 8 replicas, HMC acc mean 0.793 / min 0.753, eps median 0.144, n_lf 11. Layer count: all 8 replicas stayed at n=2 (dominant q_hat2 0.382) in 31999/32000 samples; 1 transient sample in replica 4 at q_hat2 0.480 (not a layer change).
+
+## 2026-12-22 13:38 UTC
+- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/qlroS/Zm1p1/L20/m2m2p48_s9901
+
+## 2026-12-22 13:50 UTC
+- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/qlroS/Zm1p1/L30/m2m2p48_s9902
+
+## 2026-12-22 13:50 UTC
+- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/qlroS/Zm1p1/L40/m2m2p48_s9903
+
+## 2026-12-22 13:51 UTC
+- NEW COMPLETE qlroS/Zm1p1/L30/m2m2p48_s9902: job 3019864 (gpu22 L40S), wall 00:14:59, 0 cont; 120000 sweeps, HMC 0.812/0.783, eps med 0.0992. All 8 replicas stayed at n=3 (q_hat2 0.382) in all 32000 samples.
+- NEW COMPLETE qlroS/Zm1p1/L40/m2m2p48_s9903: job 3019865 (gpu46 L40S), wall 00:12:12, 0 cont; 120000 sweeps, HMC 0.790/0.756, eps med 0.0863. All 8 replicas stayed at n=4 (q_hat2 0.382) in all 32000 samples.
+
+## 2026-12-22 14:01 UTC
+- exit3 rule bline3/Zm1p1716/L40/m2m2p315_s2380: rt 16->18 rising at 2700000; CVU_MAX_THERM 2700000 -> 4050000 (raise 2/2); resubmitted (bline3: submit   cvu_bline3_Zm1p1716_L40_m2m2p315_s2380  gpu=l40s)
+
+## 2026-12-22 14:01 UTC
+- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/qlroS/Zm1p1/L22/m2m2p48_s9904
+
+## 2026-12-22 14:01 UTC
+- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/qlroS/Zm1p1/L33/m2m2p48_s9905
 
