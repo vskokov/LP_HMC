@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-22 20:14 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-22 21:04 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -50,7 +50,7 @@ Generated 2026-12-22 20:14 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, h100 1, l40s 8, rtx_6000_pro 2
+Running GPUs: N/A 1, h100 2, l40s 4
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -125,7 +125,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
 | Zm1p1716/L40/m2m2p285_s2360 | complete | collect | 1809000 | 4000 | 0.801 / 0.689 | 0.396 | 0 | 0.08372 | 129 |
 | Zm1p1716/L40/m2m2p3_s2370 | complete | collect | 1809000 | 4000 | 0.802 / 0.707 | 0.390 | 0 | 0.08372 | 126 |
-| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 2762000 | 0 | 0.800 / 0.784 | 0.405 | 19 | 0.08372 | 200 |
+| Zm1p1716/L40/m2m2p315_s2380 | PD l40s | therm | 2764558 | 0 | 0.800 / 0.765 | 0.405 | 19 | 0.08372 | 201 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -344,46 +344,46 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 |---|---|---|---|---|---|---|---|---|---|
 | Z2/L32/m2m0p616_s9950_disordered | PD l40s | therm | 55270 | 0 | 0.800 / 0.752 | 0.539 | 13 | 0.01531 | 1 |
 | Z2/L32/m2m0p616_s9951_ordered | PD l40s | therm | 55234 | 0 | 0.800 / 0.739 | 0.538 | 16 | 0.01546 | 1 |
-| Z2/L32/m2m0p596_s9960_disordered | PD rtx_6000_pro | therm | 102822 | 0 | 0.799 / 0.780 | 0.538 | 86 | 0.01531 | 2 |
+| Z2/L32/m2m0p596_s9960_disordered | PD l40s | therm | 102822 | 0 | 0.799 / 0.780 | 0.538 | 86 | 0.01531 | 2 |
 | Z2/L32/m2m0p596_s9961_ordered | PD l40s | therm | 55079 | 0 | 0.802 / 0.671 | 0.535 | 9 | 0.01562 | 1 |
 | Z2/L32/m2m0p576_s9970_disordered | PD l40s | therm | 55133 | 0 | 0.798 / 0.684 | 0.537 | 9 | 0.01501 | 1 |
 | Z2/L32/m2m0p576_s9971_ordered | PD l40s | therm | 55048 | 0 | 0.793 / 0.521 | 0.539 | 9 | 0.01562 | 1 |
 | Z1p25/L32/m2m0p748_s9950_disordered | PD l40s | therm | 51564 | 0 | 0.802 / 0.777 | 0.533 | 6 | 0.01594 | 1 |
-| Z1p25/L32/m2m0p748_s9951_ordered | PD rtx_6000_pro | therm | 35000 | 0 | 0.800 / 0.785 | 0.538 | 1 | 0.01594 | 0 |
-| Z1p25/L32/m2m0p728_s9960_disordered | PD rtx_6000_pro | therm | 25000 | 0 | 0.801 / 0.784 | 0.538 | 0 | 0.01626 | 0 |
-| Z1p25/L32/m2m0p728_s9961_ordered | PD rtx_6000_pro | therm | 25000 | 0 | 0.800 / 0.787 | 0.538 | 0 | 0.01594 | 0 |
+| Z1p25/L32/m2m0p748_s9951_ordered | PD l40s | therm | 35000 | 0 | 0.800 / 0.785 | 0.538 | 1 | 0.01594 | 0 |
+| Z1p25/L32/m2m0p728_s9960_disordered | PD l40s | therm | 25000 | 0 | 0.801 / 0.784 | 0.538 | 0 | 0.01626 | 0 |
+| Z1p25/L32/m2m0p728_s9961_ordered | PD l40s | therm | 25000 | 0 | 0.800 / 0.787 | 0.538 | 0 | 0.01594 | 0 |
 | Z1p25/L32/m2m0p708_s9970_disordered | PD l40s | therm | 20000 | 0 | 0.800 / 0.782 | 0.538 | 0 | 0.01594 | 0 |
-| Z1p25/L32/m2m0p708_s9971_ordered | PD rtx_6000_pro | therm | 20000 | 0 | 0.800 / 0.785 | 0.534 | 0 | 0.01594 | 0 |
+| Z1p25/L32/m2m0p708_s9971_ordered | PD l40s | therm | 20000 | 0 | 0.800 / 0.785 | 0.534 | 0 | 0.01594 | 0 |
 | Z1/L32/m2m0p808_s9950_disordered | PD l40s | therm | 47955 | 0 | 0.800 / 0.783 | 0.537 | 5 | 0.01626 | 1 |
-| Z1/L32/m2m0p808_s9951_ordered | R l40s | therm | 36000 | 0 | 0.800 / 0.784 | 0.537 | 5 | 0.01594 | 0 |
-| Z1/L32/m2m0p788_s9960_disordered | R l40s | therm | 28000 | 0 | 0.800 / 0.784 | 0.537 | 1 | 0.01626 | 0 |
-| Z1/L32/m2m0p788_s9961_ordered | R rtx_6000_pro | therm | 24000 | 0 | 0.800 / 0.783 | 0.533 | 0 | 0.01626 | 0 |
+| Z1/L32/m2m0p808_s9951_ordered | PD l40s | therm | 48941 | 0 | 0.800 / 0.785 | 0.537 | 5 | 0.01626 | 1 |
+| Z1/L32/m2m0p788_s9960_disordered | PD l40s | therm | 47934 | 0 | 0.800 / 0.778 | 0.538 | 8 | 0.01626 | 1 |
+| Z1/L32/m2m0p788_s9961_ordered | PD l40s | therm | 51041 | 0 | 0.796 / 0.512 | 0.533 | 9 | 0.01626 | 1 |
 | Z1/L32/m2m0p768_s9970_disordered | PD l40s | therm | 35000 | 0 | 0.800 / 0.785 | 0.540 | 1 | 0.01626 | 0 |
-| Z1/L32/m2m0p768_s9971_ordered | R h100 | therm | 15000 | 0 | 0.800 / 0.785 | 0.539 | 0 | 0.01626 | 0 |
+| Z1/L32/m2m0p768_s9971_ordered | R h100 | therm | 37000 | 0 | 0.800 / 0.785 | 0.536 | 1 | 0.01626 | 0 |
 | Z0p5/L32/m2m0p971_s9950_disordered | PD l40s | therm | 28000 | 0 | 0.801 / 0.784 | 0.539 | 0 | 0.01659 | 0 |
-| Z0p5/L32/m2m0p971_s9951_ordered | R l40s | therm | 26000 | 0 | 0.800 / 0.785 | 0.536 | 0 | 0.01659 | 0 |
-| Z0p5/L32/m2m0p951_s9960_disordered | R rtx_6000_pro | therm | 73000 | 0 | 0.800 / 0.783 | 0.536 | 16 | 0.01659 | 1 |
-| Z0p5/L32/m2m0p951_s9961_ordered | R l40s | therm | 17000 | 0 | 0.800 / 0.784 | 0.534 | 0 | 0.01659 | 0 |
-| Z0p5/L32/m2m0p931_s9970_disordered | PD rtx_6000_pro | therm | 49287 | 0 | 0.798 / 0.746 | 0.536 | 5 | 0.01626 | 1 |
-| Z0p5/L32/m2m0p931_s9971_ordered | R l40s | therm | 13000 | 0 | 0.800 / 0.785 | 0.535 | 0 | 0.01659 | 0 |
-| Z0/L32/m2m1p248_s9950_disordered | R l40s | therm | 27000 | 0 | 0.800 / 0.784 | 0.537 | 0 | 0.01692 | 0 |
-| Z0/L32/m2m1p248_s9951_ordered | PD h100 | not started | | | | | | | 0 |
-| Z0/L32/m2m1p228_s9960_disordered | R l40s | therm | 3000 | 0 | 0.800 / 0.783 | 0.538 | 0 | 0.01692 | 0 |
-| Z0/L32/m2m1p228_s9961_ordered | PD h100 | not started | | | | | | | 0 |
-| Z0/L32/m2m1p208_s9970_disordered | PD l40s | not started | | | | | | | 0 |
-| Z0/L32/m2m1p208_s9971_ordered | PD h100 | not started | | | | | | | 0 |
-| Zm0p25/L32/m2m1p47_s9950_disordered | PD l40s | not started | | | | | | | 0 |
-| Zm0p25/L32/m2m1p47_s9951_ordered | PD h100 | not started | | | | | | | 0 |
-| Zm0p25/L32/m2m1p45_s9960_disordered | PD l40s | not started | | | | | | | 0 |
-| Zm0p25/L32/m2m1p45_s9961_ordered | PD h100 | not started | | | | | | | 0 |
-| Zm0p25/L32/m2m1p43_s9970_disordered | PD l40s | not started | | | | | | | 0 |
-| Zm0p25/L32/m2m1p43_s9971_ordered | PD h100 | not started | | | | | | | 0 |
+| Z0p5/L32/m2m0p971_s9951_ordered | PD l40s | therm | 44000 | 0 | 0.800 / 0.783 | 0.538 | 3 | 0.01659 | 0 |
+| Z0p5/L32/m2m0p951_s9960_disordered | PD l40s | therm | 93926 | 0 | 0.800 / 0.781 | 0.536 | 37 | 0.01626 | 2 |
+| Z0p5/L32/m2m0p951_s9961_ordered | PD l40s | therm | 31000 | 0 | 0.800 / 0.785 | 0.533 | 0 | 0.01659 | 0 |
+| Z0p5/L32/m2m0p931_s9970_disordered | PD l40s | therm | 49287 | 0 | 0.798 / 0.746 | 0.536 | 5 | 0.01626 | 1 |
+| Z0p5/L32/m2m0p931_s9971_ordered | PD l40s | therm | 28000 | 0 | 0.800 / 0.784 | 0.537 | 0 | 0.01659 | 0 |
+| Z0/L32/m2m1p248_s9950_disordered | PD l40s | therm | 44000 | 0 | 0.800 / 0.786 | 0.537 | 2 | 0.01692 | 0 |
+| Z0/L32/m2m1p248_s9951_ordered | R h100 | therm | 4000 | 0 | 0.800 / 0.784 | 0.524 | 0 | 0.01726 | 0 |
+| Z0/L32/m2m1p228_s9960_disordered | PD l40s | therm | 19000 | 0 | 0.800 / 0.784 | 0.536 | 0 | 0.01692 | 0 |
+| Z0/L32/m2m1p228_s9961_ordered | PD l40s | not started | | | | | | | 0 |
+| Z0/L32/m2m1p208_s9970_disordered | R l40s | therm | 24000 | 0 | 0.800 / 0.786 | 0.529 | 0 | 0.01692 | 0 |
+| Z0/L32/m2m1p208_s9971_ordered | PD l40s | not started | | | | | | | 0 |
+| Zm0p25/L32/m2m1p47_s9950_disordered | R l40s | therm | 8000 | 0 | 0.800 / 0.786 | 0.528 | 0 | 0.01726 | 0 |
+| Zm0p25/L32/m2m1p47_s9951_ordered | PD l40s | not started | | | | | | | 0 |
+| Zm0p25/L32/m2m1p45_s9960_disordered | R l40s | therm | 7000 | 0 | 0.800 / 0.786 | 0.530 | 0 | 0.01726 | 0 |
+| Zm0p25/L32/m2m1p45_s9961_ordered | PD l40s | not started | | | | | | | 0 |
+| Zm0p25/L32/m2m1p43_s9970_disordered | R l40s | therm | 8000 | 0 | 0.800 / 0.786 | 0.529 | 0 | 0.01726 | 0 |
+| Zm0p25/L32/m2m1p43_s9971_ordered | PD l40s | not started | | | | | | | 0 |
 | Zm0p5/L32/m2m1p759_s9950_disordered | PD l40s | not started | | | | | | | 0 |
-| Zm0p5/L32/m2m1p759_s9951_ordered | PD h100 | not started | | | | | | | 0 |
+| Zm0p5/L32/m2m1p759_s9951_ordered | PD l40s | not started | | | | | | | 0 |
 | Zm0p5/L32/m2m1p739_s9960_disordered | PD l40s | not started | | | | | | | 0 |
-| Zm0p5/L32/m2m1p739_s9961_ordered | PD h100 | not started | | | | | | | 0 |
+| Zm0p5/L32/m2m1p739_s9961_ordered | PD l40s | not started | | | | | | | 0 |
 | Zm0p5/L32/m2m1p719_s9970_disordered | PD l40s | not started | | | | | | | 0 |
-| Zm0p5/L32/m2m1p719_s9971_ordered | PD h100 | not started | | | | | | | 0 |
+| Zm0p5/L32/m2m1p719_s9971_ordered | PD l40s | not started | | | | | | | 0 |
 | Zm0p75/L32/m2m2p135_s9950_disordered | PD l40s | not started | | | | | | | 0 |
 | Zm0p75/L32/m2m2p135_s9951_ordered | PD l40s | not started | | | | | | | 0 |
 | Zm0p75/L32/m2m2p115_s9960_disordered | PD l40s | not started | | | | | | | 0 |
