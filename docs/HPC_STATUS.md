@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-22 12:02 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-22 13:12 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -33,6 +33,7 @@ Generated 2026-12-22 12:02 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `p9_L27` | 0/2 | 0 | 2 |
 | `p9_mixed` | 4/4 | 0 | 0 |
 | `p9_pilot` | 2/4 | 0 | 2 |
+| `qlroS` | 0/5 | 5 | 0 |
 | `s2_zm1172_prod` | 4/6 | 0 | 2 |
 | `s2_zm2_ext` | 4/4 | 0 | 0 |
 | `ulamL` | 12/12 | 0 | 0 |
@@ -48,7 +49,7 @@ Generated 2026-12-22 12:02 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, rtx_6000_pro 1
+Running GPUs: N/A 1, l40s 1
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -123,7 +124,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
 | Zm1p1716/L40/m2m2p285_s2360 | complete | collect | 1809000 | 4000 | 0.801 / 0.689 | 0.396 | 0 | 0.08372 | 129 |
 | Zm1p1716/L40/m2m2p3_s2370 | complete | collect | 1809000 | 4000 | 0.802 / 0.707 | 0.390 | 0 | 0.08372 | 126 |
-| Zm1p1716/L40/m2m2p315_s2380 | R rtx_6000_pro | therm | 2682000 | 0 | 0.800 / 0.784 | 0.404 | 18 | 0.08372 | 196 |
+| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 2694000 | 0 | 0.800 / 0.786 | 0.404 | 18 | 0.08372 | 197 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -170,6 +171,16 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm0p9358/L18/m2m2p35_s901 | complete | collect | 108000 | 4000 | 0.771 / 0.343 | 0.380 | 0 | | 1 |
 | Zm0p9358/L18/m2m2p5_s902 | IDLE | therm | 450000 | 0 | 0.800 / 0.789 | 0.358 | 0 | 0.02767 | 0 |
 | Zm0p9358/L18/m2m2p65_s903 | IDLE | therm | 300000 | 0 | 0.739 / 0.624 | 0.395 | 0 | | 0 |
+
+### `qlroS` (0/5 complete)
+
+| run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
+|---|---|---|---|---|---|---|---|---|---|
+| Zm1p1/L20/m2m2p48_s9901 | PD l40s | not started | | | | | | | 0 |
+| Zm1p1/L30/m2m2p48_s9902 | PD l40s | not started | | | | | | | 0 |
+| Zm1p1/L40/m2m2p48_s9903 | PD l40s | not started | | | | | | | 0 |
+| Zm1p1/L22/m2m2p48_s9904 | PD l40s | not started | | | | | | | 0 |
+| Zm1p1/L33/m2m2p48_s9905 | PD l40s | not started | | | | | | | 0 |
 
 ### `s2_zm1172_prod` (4/6 complete)
 
@@ -603,11 +614,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-## 2026-12-18 10:20 UTC
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/bline3/Zm1p1716/L40/m2m2p3_s2370
-
-## 2026-12-20 07:12 UTC
-- Repo damage found 2026-12-20: 2034 tracked files (reports/ 2004, tests/, paper/generated/, top-level md, src/initialize.jl, src/modelA.jl) gone from disk and git objects missing, consistent with the 30-day /share purge. Run data/checkpoints intact. Repaired in place (user approved): added GitHub pack from a fresh bare clone to .git/objects/pack, fsck clean, restored deleted files from HEAD, pushed 109 pending status commits (login-node pusher had stopped 2026-12-15 ~13:00 when the operator session ended). Restored files have fresh mtimes; a purge will hit them again after 30 days without access.
 - bline3 L40 -2.315 job 2952823 spent its first hour recompiling the Julia package cache (depot .ji files rewritten 01:00+); checkpoint intact.
 
 ## 2026-12-20 07:14 UTC
@@ -662,4 +668,9 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## 2026-12-22 11:01 UTC
 - dedupe cvu_bline3_Zm1p1716_L40_m2m2p315_s2380: stale requeued job 3016737 pending while 3018811 runs; cancelled 3016737
+
+## 2026-12-22 13:08 UTC
+- r34 applied (merged origin/phase-diagram-paper 2c4a60f6 into hazel-ops, pushed ab3758b9). prepare --stage qlroS (once; 5 rows Z -1.1, m2 -2.48, L20/30/40 period 10, L22/33 period 11; sk_symmetric FA-HMC lamellar starts, 8 reps, therm 20000, 4000 samples, SK_GCORR=1, SK_SPEC=4), manifest.orig.csv copied. Submitted with hazel_scavenger.json: jobs 3019863-3019867 (l40s). qlroS added to auto_resubmit.sh, heartbeat.sh, priority.sh (Nice 150, after bline3 at 100); backups *.bak_r34.
+- Repo purge check: 1 file deleted (reports/cv_umbrella/validate/Zm2/L12/curves.csv), restored with git checkout.
+- bline3 L40 -2.315 at 2.688M sweeps (cap 2.7M after raise 1/2), rt_walkers 18/440, min_swap 0.404.
 
