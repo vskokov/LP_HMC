@@ -1,6 +1,6 @@
 # Hazel run plan — which stages to run
 
-**Revision:** 34 (2026-12-22). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
+**Revision:** 35 (2026-12-22). Maintained from the workstation. Hazel agent: read this after every `git pull`. It is the only authority on *what* to run. `docs/HPC_AGENT.md` says *how*.
 
 **GPU budget:** unlimited. Throughput is limited only by the queue, so keep every ACTIVE stage fully submitted. Escalation for failures, wrong-looking data, or a run hitting its caps still applies.
 
@@ -41,7 +41,8 @@ Submit ACTIVE stages in the order listed. When the queue is congested, earlier r
 | — | `p9_mixed` | DONE | 4 | — | complete 2026-11-21; analysed on the workstation (r5 log). |
 | 5l | `ulineJ` | **ACTIVE (new, r17; replaces `uline40`)** | 4 | G1 at Z = −1.0, L = 48: the symmetric side right next to the junction | M² CV like `uline48`: m² −2.588, −2.596 × disordered/ordered; 632 windows; fixed warm-up 200k sweeps, `min_rt` 0, cap 400k; 8000 samples. Long rows: submit with `--config configs/hpc/hazel_scavenger.json` once scavenger_gpu works (else short_gpu). Priority right after `uline_ext`. |
 | 5n | `ulineM` | **ACTIVE (new, r18), first priority** | 12 | order of the symmetric→uniform line at the meeting point of the three phases (critical endpoint vs triple point) | M² CV, **Fourier-accelerated HMC** (`CVU_FA=1,-1,0.5`, ε 0.12, n_lf 13; adapts as usual). Z = −1.075: L32 (m² −2.77, −2.79), L40 (−2.775, −2.795); Z = −1.05: L40 (−2.700, −2.710); disordered/ordered starts. Fixed warm-up 300k (L32) / 200k (L40) sweeps, `min_rt` 0, cap +200k; 8000 samples. Submit on `short_gpu` until the r19 scavenger re-test passes, then the scavenger config. |
-| 5r | `qlroS` | **ACTIVE (new, r34)** | 5 | small boxes of the Z = −1.1 lamellar QLRO series (paper Fig. 8 starts at L = 44/50) | `sk_symmetric.jl` like `zeff` (selected automatically): unbiased **FA-HMC** from lamellar starts (`SK_INIT=lamellar`, `SK_FA=1,-1,0.5`, ε 0.12, n_lf 13), Z = −1.1, m² = −2.48, 8 replicas, therm 20000, 4000 samples, skip 25, `SK_GCORR=1`, `SK_SPEC=4`. L = 20, 30, 40 (period 10) and 22, 33 (period 11). No umbrella, no swaps, no transport gate. Short rows (L ≤ 40); continuations (exit 75) as usual. Priority right after `bline3`; `bline3` keeps its priority. Scavenger config allowed (r16 rule). |
+| 5r | `qlroS` | DONE (r35) | 5 | small boxes of the Z = −1.1 lamellar QLRO series (paper Fig. 8 starts at L = 44/50) | `sk_symmetric.jl` like `zeff` (selected automatically): unbiased **FA-HMC** from lamellar starts (`SK_INIT=lamellar`, `SK_FA=1,-1,0.5`, ε 0.12, n_lf 13), Z = −1.1, m² = −2.48, 8 replicas, therm 20000, 4000 samples, skip 25, `SK_GCORR=1`, `SK_SPEC=4`. L = 20, 30, 40 (period 10) and 22, 33 (period 11). No umbrella, no swaps, no transport gate. Short rows (L ≤ 40); continuations (exit 75) as usual. Priority right after `bline3`; `bline3` keeps its priority. Scavenger config allowed (r16 rule). |
+| 5s | `ulineI` | **ACTIVE (new, r35)** | 48 | L = 32 on the Ising side of the uniform line, so the Binder crossing L = 24/32 exists at every Z of paper Fig. 5(b) | M² CV, **plain HMC**, profile exactly as `uline` (min_rt 0.3, max_therm 600k, 8000 samples, windows ×1.1); L = 32 only; Z = 2, 1.25, 1, 0.5, 0, −0.25, −0.5, −0.75; 3 masses (L20/24 crossing mass + −0.02, 0, +0.02) × ordered/disordered starts; smax 0.4 (0.55 at Z = −0.75). Priority right after `bline3`; `bline3` keeps its priority. Scavenger config allowed (r16 rule). |
 | — | `qlro10` | **NCSHARE (r27)** | 4 | — | Z = −1.1 lamellar QLRO series at period 10. Never submit on Hazel. |
 | — | `ulineR` | **NCSHARE (r27)** | 10 | — | independent barrier repeats. Never submit on Hazel. |
 | — | `bline11` | **NCSHARE (r27)** | 4 | — | Z = −1.1 symmetric→lamellar barrier, L20/L30. Never submit on Hazel. No L40 row (user, 2026-12-14: L20→L30 growth suffices). |
@@ -86,6 +87,8 @@ python3 scripts/cv_campaign.py --config configs/hpc/hazel_scavenger.json --lmin 
 python3 scripts/cv_campaign.py --config configs/hpc/hazel_scavenger.json --lmin 48 --match Zm0p6/ submit --stage ulineC   # r25: Z=-0.6 L48
 # r25: NEVER submit ulineC Zm1p075/L48 or Zm1p05/L48 on Hazel (they run on NCShare); do not run a plain `submit --stage ulineC`
 python3 scripts/cv_campaign.py --config configs/hpc/hazel_scavenger.json submit --stage bline3   # r23 (short_gpu config if scavenger is blocked)
+python3 scripts/cv_campaign.py prepare --stage ulineI                              # once (r35)
+python3 scripts/cv_campaign.py --config configs/hpc/hazel_scavenger.json submit --stage ulineI   # r35 (short_gpu config if scavenger is blocked)
 python3 scripts/cv_campaign.py prepare --stage uline64                             # once (r27)
 # uline64: cancelled in r28, do not submit
 python3 scripts/cv_campaign.py --config configs/hpc/hazel_scavenger.json submit --stage ulineM ulineJ b15   # r16-r18 (short_gpu config if scavenger is not granted)
@@ -106,6 +109,11 @@ Report in `$LP_HMC_RUNS/OPS_JOURNAL.md`, and to the user when asked, in these ca
 - (done) for `p9_pilot` and `p9_mixed`, also run `python3 scripts/analyze_cv_umbrella.py --dir $LP_HMC_RUNS/cv_umbrella/p9_pilot/Zm0p9358/L18 --bootstrap 20 --span 0.3` and report the `summary` block. Do not interpret it beyond reporting.
 
 ## Revision log
+
+- **r35 (2026-12-22):** requested by the user. `qlroS` is DONE (all 5 rows received and used in the paper; thank you). **New stage `ulineI`** (48 rows, table row 5s): L = 32 umbrella rows on the Ising side of the symmetric→uniform line (Z = 2 … −0.5 and −0.75), so that the paper's Binder-crossing panel can use the same pair L = 24/32 at every Z. L = 24 already exists (`umbrella_binder_Z*`); only L = 32 runs here.
+  1. `git pull`, then `python3 scripts/cv_campaign.py prepare --stage ulineI` once and submit it (scavenger config, or `short_gpu` if scavenger is blocked). Add the stage to auto_resubmit/heartbeat/priority below `bline3`; take `qlroS` out of them.
+  2. These are ordinary `uline`-type rows (same profile, same transport gate min_rt 0.3, same caps). Handle caps and escalations exactly as for `uline`.
+  3. Report every completed row as usual. When all 48 rows are complete, write "stage ulineI complete" in the journal and make sure `cv_umbrella/ulineI` (statistics/sample CSVs and `complete.json` as for `uline`; checkpoints not needed) is in the next push to `lp_hmc_sync`.
 
 - **r34 (2026-12-22):** requested by the user. **New stage `qlroS`** (5 rows, table row 5r): small boxes for the Z = −1.1 lamellar QLRO series, so that the Bragg-weight series in the paper reaches small L, as the deep-phase series does.
   1. `git pull`, then `python3 scripts/cv_campaign.py prepare --stage qlroS` once and `python3 scripts/cv_campaign.py submit --stage qlroS` (add the stage to auto_resubmit/heartbeat/priority like the other ACTIVE stages, below `bline3`).

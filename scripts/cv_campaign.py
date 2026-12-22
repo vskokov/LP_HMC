@@ -1278,6 +1278,24 @@ def stage_rows(stage: str) -> list[dict]:
                     r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
                     rows.append(r)
         return rows
+    if stage == "ulineI":
+        # HAZEL (user, 2026-12-22): L=32 on the Ising side of the uniform line, so that the
+        # Binder crossing L=24/32 exists at every Z of Fig. 5(b) (L=24 is in umbrella_binder_Z*).
+        # Same profile as "uline" (M^2 CV, plain HMC, min_rt 0.3, 8000 samples, windows x1.1),
+        # 3 masses = L20/24 crossing mass + (-0.02, 0, +0.02), ordered/disordered starts;
+        # smax 0.4 as in the umbrella_binder campaigns at these Z (0.55 at Z=-0.75).
+        rows = []
+        for Z, mc in ULINEI_CENTERS.items():
+            for k, dm in enumerate((-0.02, 0.0, 0.02)):
+                m2 = round(mc + dm, 4)
+                for init in ("disordered", "ordered"):
+                    r = umbrella_row(stage, Z, 0.0, 32, m2, 9950 + 10 * k + (init == "ordered"),
+                                     smax=0.55 if Z == -0.75 else 0.4, min_rt=0.3, max_therm=600000,
+                                     samples=8000, kind="M2", init=init, therm=20000)
+                    r.pop("CVU_SHELL_Q")
+                    r["CVU_WINDOWS"] = str(int(round(int(r["CVU_WINDOWS"]) * 1.1 / 4) * 4))
+                    rows.append(r)
+        return rows
     if stage == "uline":
         # Uniform-line gap fill (G1): M^2 umbrella, 3 masses around the extrapolated
         # chi_max location x 2 starts (ordered/disordered), L=24 and 32.  Profile from
@@ -1303,6 +1321,9 @@ def stage_rows(stage: str) -> list[dict]:
 
 
 # m2 at chi_max, extrapolated from L=12-24 (reports/transition_order/summary.csv).
+# L20/L24 Binder crossing masses (binder_crossings.csv, 2026-12-22), centres of the ulineI rows.
+ULINEI_CENTERS = {2.0: -0.596, 1.25: -0.728, 1.0: -0.788, 0.5: -0.951, 0.0: -1.228,
+                  -0.25: -1.450, -0.5: -1.739, -0.75: -2.115}
 ULINE_CENTERS = {-0.80: {24: -2.195, 32: -2.200}, -0.85: {24: -2.290, 32: -2.297},
                  -0.90: {24: -2.384, 32: -2.388}, -0.95: {24: -2.487, 32: -2.490}}
 
@@ -1310,7 +1331,7 @@ STAGES = ("s2_zm2", "s2_zm1172", "lro", "lro2")
 ALL_STAGES = STAGES + ("validate", "uline", "s2_zm1172_prod", "s2_zm2_ext", "p9_pilot", "p9_mixed",
                        "p8_shift", "p8_mixed", "p9_L27", "zeff",
                        "b8", "b13", "b8_mixed", "uline_ext", "zeff2", "bline", "bline2", "ulam", "ulam2", "zeff3", "zeff4",
-                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC", "ulineS", "uline36", "uline07", "uline07L", "qlro10", "qlroS", "ulineR", "trip3", "uline64", "bline11", "trip4", "trip5", "bline11b", "trip6", "trip7", "trip8", "trip9", "trip10", "trip11", "trip12", "trip13", "trip14", "trip15")
+                       "zeff5", "zeff6", "ulam3", "zeffL", "ulamL", "zeff8", "ulam4", "zeff9", "ulam5", "ulam6", "zeff10", "slam", "slam2", "slam3", "zeff11", "junc", "junc2", "junc3", "junc4", "junc5", "junc6", "trip", "trip2", "uline1075", "uline28", "lro3", "snap", "bJ", "ulam7", "uline48", "uline40", "ulineJ", "ulineM", "b15", "qlro", "qlro0", "bline3", "ulineC", "ulineS", "uline36", "uline07", "uline07L", "qlro10", "qlroS", "ulineI", "ulineR", "trip3", "uline64", "bline11", "trip4", "trip5", "bline11b", "trip6", "trip7", "trip8", "trip9", "trip10", "trip11", "trip12", "trip13", "trip14", "trip15")
 
 
 def manifest(stage: str) -> Path:
