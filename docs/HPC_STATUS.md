@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-22 01:06 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-22 02:11 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -48,7 +48,7 @@ Generated 2026-12-22 01:06 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, l40s 1
+Running GPUs: N/A 1
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -123,7 +123,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
 | Zm1p1716/L40/m2m2p285_s2360 | complete | collect | 1809000 | 4000 | 0.801 / 0.689 | 0.396 | 0 | 0.08372 | 129 |
 | Zm1p1716/L40/m2m2p3_s2370 | complete | collect | 1809000 | 4000 | 0.802 / 0.707 | 0.390 | 0 | 0.08372 | 126 |
-| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 2581000 | 0 | 0.800 / 0.786 | 0.404 | 16 | 0.08372 | 190 |
+| Zm1p1716/L40/m2m2p315_s2380 | PD l40s | therm | 2590228 | 0 | 0.798 / 0.746 | 0.404 | 16 | 0.08372 | 191 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -603,9 +603,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-## 2026-12-17 23:15 UTC
-- exit3 rule bline3/Zm1p1716/L40/m2m2p315_s2380: rt 6->7 rising at 1800000; CVU_MAX_THERM 1800000 -> 2700000 (raise 1/2); resubmitted (bline3: submit   cvu_bline3_Zm1p1716_L40_m2m2p315_s2380  gpu=l40s)
-
 ## 2026-12-18 08:52 UTC
 - exit3 rule bline3/Zm1p1716/L40/m2m2p3_s2370: rt 4->4 flat at cap 1800000; r21/r23 fixed warm-up: CVU_MIN_RT -> 0, resubmitted (bline3: submit   cvu_bline3_Zm1p1716_L40_m2m2p3_s2370  gpu=l40s)
 
@@ -662,4 +659,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## 2026-12-21 12:22 UTC
 - bline3 L40 -2.315: job 2993536 (requeued after preemption at ~05:30) finished exit=75 at 07:21 and submitted 2995299 (h100), but 2993536 reappeared PENDING (BeginTime) as a stale requeue. Cancelled 2993536 by hand (dedupe rule: keep newest pending).
+
+## 2026-12-22 02:09 UTC
+- dedupe cvu_bline3_Zm1p1716_L40_m2m2p315_s2380: stale requeued job 3003302 pending next to newer 3013143 (none running); cancelled 3003302
 
