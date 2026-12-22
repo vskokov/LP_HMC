@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-22 14:02 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-22 15:16 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -49,7 +49,7 @@ Generated 2026-12-22 14:02 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1
+Running GPUs: N/A 1, l40s 1
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -124,7 +124,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm1p1716/L30/m2m2p31_s2340 | complete | collect | 712000 | 4000 | 0.799 / 0.690 | 0.385 | 0 | 0.1043 | 17 |
 | Zm1p1716/L40/m2m2p285_s2360 | complete | collect | 1809000 | 4000 | 0.801 / 0.689 | 0.396 | 0 | 0.08372 | 129 |
 | Zm1p1716/L40/m2m2p3_s2370 | complete | collect | 1809000 | 4000 | 0.802 / 0.707 | 0.390 | 0 | 0.08372 | 126 |
-| Zm1p1716/L40/m2m2p315_s2380 | PD l40s | therm | 2700000 | 0 | 0.800 / 0.783 | 0.404 | 18 | 0.08372 | 197 |
+| Zm1p1716/L40/m2m2p315_s2380 | R l40s | therm | 2709000 | 0 | 0.800 / 0.786 | 0.404 | 18 | 0.08372 | 197 |
 
 ### `p8_mixed` (0/6 complete)
 
@@ -614,12 +614,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-  - NVIDIA H100 PCIe L=32 NW=344 nlf=57 fa=none 93.87 ms/sweep 10.653 sweeps/s 6.84 Gsite-lf/s
-  - NVIDIA H100 PCIe L=40 NW=484 nlf=20 fa=1,-1,0.5 194.17 ms/sweep 5.150 sweeps/s 3.19 Gsite-lf/s
-  - NVIDIA H100 PCIe L=48 NW=632 nlf=78 fa=none 760.78 ms/sweep 1.314 sweeps/s 7.17 Gsite-lf/s
-  - NVIDIA H100 PCIe L=48 NW=632 nlf=22 fa=1,-1,0.5 466.94 ms/sweep 2.142 sweeps/s 3.29 Gsite-lf/s
-  - NVIDIA A10 L=32 NW=344 nlf=57 fa=none 193.39 ms/sweep 5.171 sweeps/s 3.32 Gsite-lf/s
-  - NVIDIA A10 L=40 NW=484 nlf=20 fa=1,-1,0.5 490.84 ms/sweep 2.037 sweeps/s 1.26 Gsite-lf/s
   - NVIDIA A10 L=48 NW=632 nlf=78 fa=none 1550.09 ms/sweep 0.645 sweeps/s 3.52 Gsite-lf/s
   - NVIDIA A10 L=48 NW=632 nlf=22 fa=1,-1,0.5 1102.34 ms/sweep 0.907 sweeps/s 1.39 Gsite-lf/s
 
@@ -673,4 +667,10 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## 2026-12-22 14:01 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/qlroS/Zm1p1/L33/m2m2p48_s9905
+
+## 2026-12-22 14:05 UTC
+- NEW COMPLETE qlroS/Zm1p1/L22/m2m2p48_s9904: job 3019866 (gpu30 L40S), wall 00:12:50, 0 cont; 120000 sweeps, HMC 0.824/0.787, eps med 0.120. Dominant mode q_hat2 0.3175 (n=2 along an axis) in 7 replicas; replica 1 switched to q_hat2 0.3985 (= (2,1,0)-type tilted lamellae) at sample 2140 and stayed there to the end (1868/4000 samples); brief visits in the other replicas. Per r34 item 3 this is a result, not a failure: not rerun.
+- NEW COMPLETE qlroS/Zm1p1/L33/m2m2p48_s9905: job 3019867 (gpu22 L40S), wall 00:15:09, 0 cont; 120000 sweeps, HMC 0.784/0.758, eps med 0.098. All 8 replicas at n=3 (q_hat2 0.3175); only brief visits (<=64/4000 samples) to q_hat2 0.3536 ((3,1,0)-type tilt).
+- **stage qlroS complete** (5/5 rows). Sync push submitted for the share.
+- bline3 L40 -2.315: exit3 at 2700000 (rt 16->18 rising); keeper raised CVU_MAX_THERM 2700000 -> 4050000 = raise 2/2 and resubmitted. The next exit3 on this row is escalated to the user (no third raise).
 
