@@ -1,0 +1,5 @@
+device,host,date,L,windows,nlf,fa,ms_per_sweep,sweeps_per_s,Gsite_lf_per_s,n_sweeps,gpu_mem_GB
+NVIDIA H200,compute-gpu-02,2026-12-20T08:37,32,344,57,none,65.626,15.2379,9.7906,610,0.47
+NVIDIA H200,compute-gpu-02,2026-12-20T08:39,40,484,20,1;-1;0.5,128.870,7.7598,4.8073,311,61.74
+NVIDIA H200,compute-gpu-02,2026-12-20T08:40,48,632,78,none,570.450,1.7530,9.5569,71,2.88
+NVIDIA H200,compute-gpu-02,2026-12-20T08:41,48,632,22,1;-1;0.5,310.419,3.2215,4.9535,129,9.64

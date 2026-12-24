@@ -1,0 +1,5 @@
+device,host,date,L,windows,nlf,fa,ms_per_sweep,sweeps_per_s,Gsite_lf_per_s,n_sweeps,gpu_mem_GB
+NVIDIA RTX PRO 6000 Blackwell Server Edition,gpu40,2026-12-20T02:29,32,344,57,none,43.017,23.2465,14.9362,930,0.47
+NVIDIA RTX PRO 6000 Blackwell Server Edition,gpu40,2026-12-20T02:30,40,484,20,1;-1;0.5,127.759,7.8272,4.8491,314,38.32
+NVIDIA RTX PRO 6000 Blackwell Server Edition,gpu40,2026-12-20T02:31,48,632,78,none,324.247,3.0841,16.8136,124,2.87
+NVIDIA RTX PRO 6000 Blackwell Server Edition,gpu40,2026-12-20T02:32,48,632,22,1;-1;0.5,287.782,3.4748,5.3432,139,4.95

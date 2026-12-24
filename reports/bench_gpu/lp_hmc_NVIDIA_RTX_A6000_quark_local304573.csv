@@ -1,0 +1,5 @@
+device,host,date,L,windows,nlf,fa,ms_per_sweep,sweeps_per_s,Gsite_lf_per_s,n_sweeps,gpu_mem_GB
+NVIDIA RTX A6000,quark.physics.ncsu.edu,2026-12-20T02:48,32,344,57,none,126.957,7.8767,5.0609,316,0.46
+NVIDIA RTX A6000,quark.physics.ncsu.edu,2026-12-20T02:49,40,484,20,1;-1;0.5,313.090,3.1940,1.9787,128,2.31
+NVIDIA RTX A6000,quark.physics.ncsu.edu,2026-12-20T02:50,48,632,78,none,930.889,1.0742,5.8565,43,2.87
+NVIDIA RTX A6000,quark.physics.ncsu.edu,2026-12-20T02:51,48,632,22,1;-1;0.5,697.502,1.4337,2.2045,58,16.15
