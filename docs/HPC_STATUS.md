@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-24 04:09 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-24 05:11 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -41,7 +41,7 @@ Generated 2026-12-24 04:09 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `uline48` | 0/16 | 0 | 16 |
 | `uline64` | 0/2 | 0 | 2 |
 | `ulineC` | 24/32 | 0 | 8 |
-| `ulineI` | 42/48 | 6 | 0 |
+| `ulineI` | 43/48 | 5 | 0 |
 | `ulineJ` | 4/4 | 0 | 0 |
 | `ulineM` | 12/12 | 0 | 0 |
 | `uline_ext` | 24/24 | 0 | 0 |
@@ -50,7 +50,7 @@ Generated 2026-12-24 04:09 UTC by `scripts/hpc_status_report.py` on the cluster 
 | `zeff2` | 11/11 | 0 | 0 |
 | `zeffL` | 17/17 | 0 | 0 |
 
-Running GPUs: N/A 1, h100 2, l40s 4
+Running GPUs: N/A 1, l40s 5
 
 During thermalization the HMC columns show the last check interval (ε adapts per window); for completed/collecting rows they show the whole collect phase. Round-trip walkers reset when collection starts.
 
@@ -338,7 +338,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm0p6/L48/m2m1p88_s5670_disordered | complete | collect | 266000 | 8000 | 0.802 / 0.699 | 0.381 | 0 | 0.06993 | 30 |
 | Zm0p6/L48/m2m1p88_s6670_ordered | complete | collect | 266000 | 8000 | 0.799 / 0.716 | 0.387 | 0 | 0.07134 | 26 |
 
-### `ulineI` (42/48 complete)
+### `ulineI` (43/48 complete)
 
 | run | state | phase | sweeps | collected | HMC acc (mean / min window) | min swap | round-trip walkers | ε median | cont |
 |---|---|---|---|---|---|---|---|---|---|
@@ -384,12 +384,12 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 | Zm0p5/L32/m2m1p739_s9961_ordered | complete | collect | 243000 | 8000 | 0.798 / 0.680 | 0.526 | 0 | 0.01761 | 5 |
 | Zm0p5/L32/m2m1p719_s9970_disordered | complete | collect | 240000 | 8000 | 0.801 / 0.691 | 0.531 | 0 | 0.01761 | 5 |
 | Zm0p5/L32/m2m1p719_s9971_ordered | complete | collect | 230000 | 8000 | 0.798 / 0.711 | 0.528 | 0 | 0.01761 | 4 |
-| Zm0p75/L32/m2m2p135_s9950_disordered | R h100 | collect | 516200 | 100 | 0.799 / 0.655 | 0.290 | 0 | 0.01761 | 10 |
-| Zm0p75/L32/m2m2p135_s9951_ordered | R l40s | therm | 487000 | 0 | 0.800 / 0.784 | 0.396 | 76 | 0.01761 | 9 |
-| Zm0p75/L32/m2m2p115_s9960_disordered | R l40s | therm | 390000 | 0 | 0.800 / 0.786 | 0.397 | 63 | 0.01761 | 8 |
-| Zm0p75/L32/m2m2p115_s9961_ordered | R l40s | therm | 468000 | 0 | 0.800 / 0.783 | 0.396 | 82 | 0.01761 | 9 |
-| Zm0p75/L32/m2m2p095_s9970_disordered | R h100 | therm | 315000 | 0 | 0.800 / 0.781 | 0.395 | 32 | 0.01761 | 6 |
-| Zm0p75/L32/m2m2p095_s9971_ordered | R l40s | therm | 377000 | 0 | 0.801 / 0.784 | 0.396 | 46 | 0.01761 | 8 |
+| Zm0p75/L32/m2m2p135_s9950_disordered | complete | collect | 532000 | 8000 | 0.801 / 0.710 | 0.389 | 0 | 0.01761 | 10 |
+| Zm0p75/L32/m2m2p135_s9951_ordered | R l40s | therm | 520000 | 0 | 0.800 / 0.784 | 0.397 | 86 | 0.01761 | 10 |
+| Zm0p75/L32/m2m2p115_s9960_disordered | R l40s | therm | 419000 | 0 | 0.800 / 0.782 | 0.397 | 71 | 0.01779 | 8 |
+| Zm0p75/L32/m2m2p115_s9961_ordered | R l40s | therm | 495000 | 0 | 0.800 / 0.788 | 0.396 | 95 | 0.01726 | 10 |
+| Zm0p75/L32/m2m2p095_s9970_disordered | R l40s | therm | 343000 | 0 | 0.800 / 0.786 | 0.395 | 47 | 0.01761 | 7 |
+| Zm0p75/L32/m2m2p095_s9971_ordered | R l40s | therm | 406000 | 0 | 0.800 / 0.784 | 0.396 | 59 | 0.01761 | 8 |
 
 ### `ulineJ` (4/4 complete)
 
@@ -669,9 +669,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
 ## 2026-12-23 17:49 UTC
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineI/Z2/L32/m2m0p576_s9971_ordered
-
-## 2026-12-23 17:49 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineI/Zm0p25/L32/m2m1p45_s9960_disordered
 
 ## 2026-12-23 18:27 UTC
@@ -727,4 +724,7 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## 2026-12-24 01:23 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineI/Zm0p5/L32/m2m1p739_s9960_disordered
+
+## 2026-12-24 04:58 UTC
+- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineI/Zm0p75/L32/m2m2p135_s9950_disordered
 
