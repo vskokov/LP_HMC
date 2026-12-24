@@ -5,8 +5,8 @@
     reports/transition_order/*/L*/hist_all.npz) for Z = -0.6 ... -1.05, and symmetric ->
     lamellar at Z = -2 (shell umbrella; reports/cv_umbrella/combined/Zm2/L*/analysis.json),
     with the first-order L^2 law through the Z = -2 point at L = 30.
-(b) F(|M|) = -ln P(|M|) at the equal-weight mass for Z = -1.0, L = 12 ... 48 (minimum of
-    the disordered peak set to 0).
+(b) F(|M|) = -ln P(|M|) at the equal-weight mass for Z = Z_B (= -0.6 since 2026-12-22, was
+    -1.0), L = 12 ... 48 (minimum of the disordered peak set to 0).
 
 The equal-height mass is where min F(|M| < 0.2) = min F(|M| > 0.5); the barrier is the
 maximum of F between the two minima, measured from them.
@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from paper_style import OKABE_ITO, figsize, lstyle, save, use_prd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+Z_B = -0.7   # Z of panel (b)
 REP = ROOT / "reports" / "transition_order"
 
 # Z -> {L: campaign}; the largest-statistics campaign at each (Z, L)
@@ -124,20 +125,21 @@ def main() -> int:
     ax.legend(fontsize=5.6, frameon=False, loc="upper left", bbox_to_anchor=(0.06, 1.0), ncol=2, handlelength=1.6)
     ax.text(0.03, 0.04, "(a)", transform=ax.transAxes, ha="left", va="bottom", fontsize=8)
 
-    for L, camp in sorted(SOURCES[-1.0].items()):
+    for L, camp in sorted(SOURCES[Z_B].items()):
         if L == 40:                       # same palette slot as L = 24; omitted for clarity
             continue
         ew = equal_weight(REP / camp / f"L{L}" / "hist_all.npz")
         m, _, bar, c, F = ew
+        print(f"panel b Z={Z_B} L={L}: m2_eq={m:.4f} barrier={bar:.2f} ordered peak |M|={c[np.argmin(np.where(c > 0.3, F, np.inf))]:.3f}")
         o = np.argsort(c)
         col = "0.0" if L == 48 else lstyle(L)["color"]
         bx.plot(c[o], F[o], "-", lw=1.0, color=col, label=fr"$L={L}$")
-    bx.set_xlim(0, 1.0)
-    bx.set_ylim(-1, 9)
+    bx.set_xlim(0, 0.7)
+    bx.set_ylim(-0.3, 4.0)
     bx.set_xlabel(r"$|M|$")
     bx.set_ylabel(r"$-\ln P(|M|)$")
-    bx.legend(fontsize=6.5, frameon=False, loc="center right")
-    bx.text(0.02, 0.97, r"(b) $Z=-1$", transform=bx.transAxes, va="top", fontsize=8)
+    bx.legend(fontsize=6.5, frameon=False, loc="upper center", bbox_to_anchor=(0.5, 0.99), ncol=2)
+    bx.text(0.02, 0.97, fr"(b) $Z={Z_B:g}$", transform=bx.transAxes, va="top", fontsize=8)
     fig.tight_layout(pad=0.3)
     save(fig, ROOT / "paper" / "figures" / "barriers")
     return 0

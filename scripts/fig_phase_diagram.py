@@ -300,7 +300,7 @@ def moat_bounds() -> pd.DataFrame:
 
 
 def draw(ax, U, lam, H, inset=False, UL=(), MO=None, SL=(), JP=None):
-    ms = 3.2 if not inset else 3.6
+    ms = 3.2 if not inset else 2.9
     ZJ = -1.1 + 1e-6            # brackets for Z <= -1.1; the junction region is drawn point by point
     UL = [b for b in UL if b[0] <= ZJ]
     SL = [b for b in SL if b[0] <= ZJ]
@@ -369,8 +369,9 @@ def main() -> int:
         print(p)
 
     use_prd()
-    fig, (ax, bx) = plt.subplots(2, 1, figsize=figsize("single", 1.75),
-                                 gridspec_kw={"height_ratios": [1.45, 1]})
+    # (b) is an inset of (a), placed in the uniform phase above the legend (NM, 2026-12-22)
+    fig, ax = plt.subplots(figsize=figsize("single", 1.08))
+    bx = ax.inset_axes([0.485, 0.235, 0.505, 0.40])
     JP = junction_points()
     print(JP.sort_values(["Z", "m2"]).to_string(index=False))
     draw(ax, U, lam, H, UL=UL, MO=MO, SL=SL)
@@ -382,35 +383,36 @@ def main() -> int:
     ax.text(1.2, -0.4, "symmetric", ha="center", fontsize=8)
     ax.text(-2.2, -0.45, "symmetric\n(moat)", ha="center", fontsize=7, color="0.3")
     ax.text(0.9, -1.6, "uniform", ha="center", fontsize=8)
-    ax.text(-0.75, -3.4, "uniform", ha="center", fontsize=8)
     ax.text(-2.5, -3.7, "lamellar", ha="center", fontsize=8)
     ax.text(0.02, 0.98, "(a)", transform=ax.transAxes, va="top", fontsize=8)
 
     zx, zy = (-1.16, -0.90), (-3.03, -2.26)
     from matplotlib.patches import Rectangle
-    ax.add_patch(Rectangle((zx[0], zy[0]), zx[1] - zx[0], zy[1] - zy[0], fill=False, ec="0.5", lw=0.5, ls="--"))
     draw(bx, U, lam, H, inset=True, UL=UL, MO=MO, SL=SL, JP=JP)
     draw_borders(bx, *phase_borders(zx, zy))
-    for a, ms in ((ax, 3.2), (bx, 3.6)):
+    for a, ms in ((ax, 3.2), (bx, 2.9)):
         if len(MB) and len(MO):
             x0 = MO[MO.kind == "crossing"].sort_values("Z").iloc[0]
             a.plot([x0.Z, *MB.Z[::-1]], [x0.m2_moat, *MB.m2_moat[::-1]], "-.", lw=0.9, color=C_MOAT, zorder=4)
     bx.set_xlim(*zx)
     bx.set_ylim(*zy)
-    bx.set_xlabel(r"$Z$")
-    bx.set_ylabel(r"$m^2$")
-    bx.text(0.98, 0.98, "(b)", transform=bx.transAxes, va="top", ha="right", fontsize=8)
+    bx.tick_params(labelsize=5, pad=1.5, length=2)
+    bx.set_xticks([-1.15, -1.1, -1.05, -1.0, -0.95])
+    bx.set_xticklabels(["", "$-1.1$", "", "$-1.0$", ""])
+    bx.set_yticks([-3.0, -2.8, -2.6, -2.4])
+    bx.text(0.98, 0.98, "(b)", transform=bx.transAxes, va="top", ha="right", fontsize=6.5)
+    ax.indicate_inset_zoom(bx, edgecolor="0.5", lw=0.5)
     from matplotlib.lines import Line2D as _L
     bx.legend(handles=[_L([], [], marker="o", ls="", mfc="white", mec="0.35", ms=3.2, label="symmetric"),
                        _L([], [], marker="s", ls="", mfc=C_MOD, mec=C_MOD, ms=3.2, label="lamellar"),
                        _L([], [], marker="D", ls="", mfc=C_UNI, mec=C_UNI, ms=3.2, label="uniform")]
               + ([_L([], [], marker="o", ls="", mfc="0.75", mec="0.5", ms=3.2, label="split")]
                  if (JP.phase == "mixed").any() else []),
-              fontsize=5.6, frameon=False, loc="lower right", bbox_to_anchor=(1.0, 0.0),
-              handletextpad=0.2, labelspacing=0.25)
-    bx.text(-1.02, -2.33, "symmetric", fontsize=7, color="0.3", va="top")
-    bx.text(-0.93, -2.62, "uniform", fontsize=7, ha="right")
-    bx.text(-1.14, -2.62, "lamellar", fontsize=7, color=C_MOD)
+              fontsize=4.6, frameon=False, loc="lower right", bbox_to_anchor=(1.0, 0.0),
+              handletextpad=0.1, labelspacing=0.15, borderpad=0.2, markerscale=0.8)
+    bx.text(-1.02, -2.31, "symmetric", fontsize=5.5, color="0.3", va="top")
+    bx.text(-0.93, -2.66, "uniform", fontsize=5.5, ha="right")
+    bx.text(-1.158, -2.655, "lamellar", fontsize=5, color=C_MOD)
 
     from matplotlib.lines import Line2D
     h = [Line2D([], [], marker="o", ls="-", color=C_UNI, ms=3, label="symmetric–uniform"),

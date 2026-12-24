@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Lamellar order near the junction (qlro0, qlro10): Bragg weight A^2(L) and layer strain c/B(L).
+"""Order of the lamellar phase: true LRO deep in the phase, QLRO near the junction.
+(Since 2026-12-22 this figure also replaces the former lamellar_order figure, panel (a).)
 
 (a) A^2 = 4 S(k0)/V from the time-averaged Bragg window (spec.csv) versus L, normalized to the
     smallest box of each series, with the harmonic-smectic slope L^-eta of each series (eta from the
-    phase-mode fit, mean over the series) and the flat deep-phase series at (Z, m2) = (-2, -3).
+    phase-mode fit, mean over the series), and the deep-phase series at (Z, m2) = (-2, -3)
+    (shell power P_*, L = 12-72, normalized to L = 12; fig_lamellar_order.deep) with its
+    harmonic-smectic expectation eta = 0.030.
 (b) c/B from the same fit: c/B > 0 means the box compresses the layers.
 Also writes reports/qlro/junction_table.csv and prints LaTeX rows for the paper table.
 The phase-mode fit is scripts/fit_lamellar_spec_online.py (parsed from its output).
@@ -18,15 +21,15 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from paper_style import OKABE_ITO, figsize, save, use_prd  # noqa: E402
-from fig_lamellar_order import deep  # noqa: E402
+from fig_lamellar_order import ETA_SMECTIC, deep  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "runs" / "cv_umbrella"
 Z8 = -8 * np.sin(np.pi / 8) ** 2
 SERIES = [  # (label, Z, m2, glob, nominal period)
     (r"$Z_8$, period 10", Z8, -2.50, "qlro0/Zm1p1716/L*/*", 10),
-    (r"$Z=-1.1$, period 10", -1.1, -2.48, "qlro10/Zm1p1/L*/*", 10),
-    (r"$Z=-1.1$, period 11", -1.1, -2.48, "qlro0/Zm1p1/L*/*", 11),
+    (r"$Z=-1.1$, period 10", -1.1, -2.48, ("qlroS/Zm1p1/L*/*", "qlro10/Zm1p1/L*/*"), 10),
+    (r"$Z=-1.1$, period 11", -1.1, -2.48, ("qlroS/Zm1p1/L*/*", "qlro0/Zm1p1/L*/*"), 11),
 ]
 PAT = re.compile(r"L=\s*(\d+) n0=\s*(\d+) per=\s*([\d.]+) .*A2=([\d.]+) B/BMF=([\d.]+)\((\d+)\) "
                  r"K/KMF=([\d.]+)\((\d+)\) c/B=([+-][\d.]+)\((\d+)\) q_pref=([\d.]+) per_pref=([\d.]+) eta=([\d.]+)")
@@ -50,7 +53,7 @@ def peak_sem(run: Path) -> float:
 def table() -> pd.DataFrame:
     rows = []
     for lab, Z, m2, g, per in SERIES:
-        runs = sorted(RUNS.glob(g))
+        runs = sorted(r for gg in ((g,) if isinstance(g, str) else g) for r in RUNS.glob(gg))
         out = subprocess.run([sys.executable, str(ROOT / "scripts/fit_lamellar_spec_online.py"), *map(str, runs)],
                              capture_output=True, text=True, check=True).stdout
         for run, line in zip([r for r in runs if (r / "spec.csv").exists()], out.strip().splitlines()):
@@ -76,42 +79,42 @@ def main() -> int:
     t.to_csv(out / "junction_table.csv", index=False)
 
     use_prd()
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=figsize("double", 0.34))
+    # One panel since 2026-12-22 (user): the Z = -1.1 series and the deep phase only; the Z_8
+    # series and the strain panel c/B are dropped from the figure (still in junction_table.csv).
+    fig, ax = plt.subplots(figsize=figsize("single", 0.78))
     cols, marks = [OKABE_ITO[0], OKABE_ITO[1], OKABE_ITO[2]], ["o", "s", "D"]
     for (lab, Z, m2, g, per), c, mk in zip(SERIES, cols, marks):
         s = t[t.series == lab]
         L, A, dA = s.L.values, s.A2.values, s.dA2.values
         p, cov = np.polyfit(np.log(L), np.log(A), 1, cov=True) if len(L) > 2 else (np.polyfit(np.log(L), np.log(A), 1), np.zeros((2, 2)))
         print(f"{lab}: eta_eff = {-p[0]:.3f}({np.sqrt(cov[0, 0]):.3f}), smectic eta = {s.eta.mean():.2f}")
-        ax.errorbar(L, A / A[0], yerr=dA / A[0], fmt=mk + "-", ms=3.5, lw=0.9, color=c)
+        if Z != -1.1:
+            continue
+        ax.errorbar(L, A / A[0], yerr=dA / A[0], fmt=mk + "-", ms=3.5, lw=0.9, color=c,
+                    label=lab + fr" ($\eta_{{\rm eff}}={-p[0]:.2f}$, $\eta={s.eta.mean():.2f}$)")
         x = np.linspace(L[0], L[-1], 50)
         ax.plot(x, (x / L[0]) ** (-s.eta.mean()), "--", lw=0.8, color=c)
-        bx.errorbar(L, s.cB, yerr=s.dcB, fmt=mk + "-", ms=3.5, lw=0.9, color=c,
-                    label=lab + fr" ($\eta_{{\rm eff}}={-p[0]:.2f}$, $\eta={s.eta.mean():.2f}$)")
     z2 = deep("Zm2")
-    z2 = z2[z2.L >= 24]
-    ax.errorbar(z2.L, z2.P / z2.P.iloc[0], yerr=z2.dP / z2.P.iloc[0], fmt="v:", ms=3.2, lw=0.8, color="0.45",
-                label=r"deep phase, $(Z,m^2)=(-2,-3)$")
-    ax.plot([], [], "--", color="0.3", lw=0.8, label=r"harmonic smectic $L^{-\eta}$")
-    for a in (ax, bx):
-        a.set_xscale("log")
-        a.minorticks_off()
-        a.set_xticks([24, 36, 48, 72, 100, 120])
-        a.set_xticklabels(["24", "36", "48", "72", "100", "120"])
-        a.set_xlabel(r"$L$")
+    z2 = z2[z2.L >= 24].reset_index(drop=True)   # user 2026-12-22: deep series from L=24
+    q, qc = np.polyfit(np.log(z2.L), np.log(z2.P), 1, cov=True)
+    print(f"deep (-2,-3): eta_eff = {-q[0]:.4f}({np.sqrt(qc[0, 0]):.4f})")
+    ax.errorbar(z2.L, z2.P / z2.P.iloc[0], yerr=z2.dP / z2.P.iloc[0], fmt="v-", ms=3.2, lw=0.9, color="0.3",
+                label=fr"deep phase, $(-2,-3)$ ($\eta={ETA_SMECTIC:.3f}$)")
+    x = np.linspace(z2.L.iloc[0], z2.L.iloc[-1], 50)
+    ax.plot(x, (x / z2.L.iloc[0]) ** (-ETA_SMECTIC), "--", lw=0.8, color="0.3")
+    ax.plot([], [], "--", color="0.5", lw=0.8, label=r"harmonic smectic $L^{-\eta}$")
+    ax.set_xscale("log")
+    ax.minorticks_off()
+    ax.set_xticks([20, 30, 40, 60, 80, 110])
+    ax.set_xticklabels(["20", "30", "40", "60", "80", "110"])
+    ax.set_xlabel(r"$L$")
     ax.set_yscale("log")
     ax.set_ylabel(r"$A^2(L)/A^2(L_{\min})$")
-    ax.set_yticks([0.7, 0.8, 0.9, 1.0])
-    ax.set_yticklabels(["0.7", "0.8", "0.9", "1.0"])
-    ax.legend(fontsize=5.8, frameon=False, loc="lower left")
-    bx.set_ylabel(r"layer strain $c/B$")
-    bx.set_ylim(-0.02, 0.2)
-    bx.axhline(0, color="0.6", lw=0.5)
-    bx.set_xlim(40, 130)
-    bx.legend(fontsize=5.6, frameon=False, loc="lower left")
-    ax.text(0.97, 0.95, "(a)", transform=ax.transAxes, ha="right", va="top", fontsize=8)
-    bx.text(0.03, 0.95, "(b)", transform=bx.transAxes, ha="left", va="top", fontsize=8)
-    fig.tight_layout()
+    ax.set_yticks([0.5, 0.6, 0.7, 0.8, 0.9, 1.0])
+    ax.set_yticklabels(["0.5", "0.6", "0.7", "0.8", "0.9", "1.0"])
+    ax.set_ylim(0.44, 1.04)
+    ax.legend(fontsize=5.6, frameon=False, loc="lower left")
+    fig.tight_layout(pad=0.3)
     save(fig, ROOT / "paper" / "figures" / "qlro_junction")
 
     for _, r in t.iterrows():
