@@ -1,6 +1,6 @@
 # Hazel campaign status
 
-Generated 2026-12-24 12:11 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
+Generated 2026-12-24 13:11 UTC by `scripts/hpc_status_report.py` on the cluster (branch `hazel-ops`). Run data are not in git; copy completed stages with rsync (docs/HPC.md §4).
 
 ## Operator notes
 
@@ -668,7 +668,6 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 
 ## Operations journal (last 60 lines of `$LP_HMC_RUNS/OPS_JOURNAL.md`)
 
-- COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineI/Zm0p25/L32/m2m1p47_s9950_disordered
 
 ## 2026-12-23 22:09 UTC
 - COMPLETE /share/gluonsaturation/vskokov/lp_hmc_runs/cv_umbrella/ulineI/Z0p5/L32/m2m0p971_s9951_ordered
@@ -728,3 +727,4 @@ During thermalization the HMC columns show the last check interval (ε adapts pe
 - Sweeps: Z>=0 ~128-182k (1-3 cont); Z=-0.25 198-216k; Z=-0.5 230-290k (4-5 cont); Z=-0.75 484-583k (10-11 cont, all under 600k max_therm).
 - Diagnostics: hmc mean 0.80 all rows, min 0.66-0.72; swap median ~0.61-0.62 (Z>=0), ~0.60 (Z=-0.25), ~0.59 (Z=-0.5), ~0.46 (Z=-0.75; min 0.38-0.39, above 0.2 floor).
 - Ops: dedupe cancelled ~20 stale requeues; I cancelled 6 stale requeues of already-complete rows by hand.
+- 2026-12-24 07:5x: purge deleted 3 repo files (paper/figures/lamellar_profiles.{pdf,png}, reports/profiles/lro_profiles.csv); restored via git checkout
